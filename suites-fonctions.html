@@ -187,8 +187,7 @@ th{background:var(--pen-bg);font-weight:700}
   <nav class="side" id="side" aria-label="Sommaire du parcours">
     <p class="brand">Parcours Suites et fonctions</p>
     <p class="brand-sub">Chapitre II · ECG 1</p>
-    <p class="brand-sub"><a href="index.html">Aller au parcours Algèbre linéaire →</a></p>
-    <p class="brand-sub"><a href="limites.html">Aller au parcours Limites de suites →</a></p>
+    <p class="brand-sub"><a href="index.html">← Tous les parcours</a></p>
     <div class="prog">
       <div class="prog-bar"><div class="prog-fill" id="prog-fill"></div></div>
       <p class="prog-txt" id="prog-txt"></p>
@@ -342,7 +341,7 @@ th{background:var(--pen-bg);font-weight:700}
 <div class="prof"><p class="lab">Ce qui rapporte les points</p><ul><li>\(A\) se met toujours <strong>à gauche</strong> : \(X_{n+1}=AX_n\), et \(X_n=A^nX_0\).</li>
 <li>Avant le binôme, écris « \(\lambda I\) et \(N\) commutent » : sans cette phrase, la formule n'est pas justifiée.</li>
 <li>Vérifie avec \(n=1\) : \(A^1X_0\) doit redonner \(u_1\) et \(v_1\) calculés avec les relations.</li>
-<li>Les méthodes de calcul de \(A^n\) sont détaillées dans le <a href="index.html">parcours Algèbre linéaire</a> (puissances de matrices).</li></ul></div><h3 class="exos-h">Vérifie que tu as compris</h3><article class="exo"><p class="exo-n">Exercice 1</p><div class="exo-q"><p>Écris sous la forme \(X_{n+1}=AX_n\) le système \(u_{n+1}=u_n-v_n\), \(v_{n+1}=2u_n+4v_n\).</p></div><details class="tex2jax_ignore"><summary>Voir la correction</summary><div class="copie"><p class="lab">Correction</p><p>Avec \(X_n=\begin{pmatrix}u_n\\v_n\end{pmatrix}\) : \(X_{n+1}=AX_n\) où \(A=\begin{pmatrix}1&amp;-1\\2&amp;4\end{pmatrix}\).</p></div><div class="prof"><p class="lab">Remarque</p><p>Ligne 1 : coefficients de \(u_n\) et \(v_n\) dans \(u_{n+1}\). Ligne 2 : ceux de \(v_{n+1}\). Attention au signe \(-1\).</p></div></details></article><article class="exo"><p class="exo-n">Exercice 2</p><div class="exo-q"><p>Soit \(u_0=1\), \(v_0=2\) et, pour tout \(n\), \(u_{n+1}=3u_n+v_n\), \(v_{n+1}=3v_n\).</p>
+<li>Les méthodes de calcul de \(A^n\) sont détaillées dans le <a href="algebre-lineaire.html">parcours Algèbre linéaire</a> (puissances de matrices).</li></ul></div><h3 class="exos-h">Vérifie que tu as compris</h3><article class="exo"><p class="exo-n">Exercice 1</p><div class="exo-q"><p>Écris sous la forme \(X_{n+1}=AX_n\) le système \(u_{n+1}=u_n-v_n\), \(v_{n+1}=2u_n+4v_n\).</p></div><details class="tex2jax_ignore"><summary>Voir la correction</summary><div class="copie"><p class="lab">Correction</p><p>Avec \(X_n=\begin{pmatrix}u_n\\v_n\end{pmatrix}\) : \(X_{n+1}=AX_n\) où \(A=\begin{pmatrix}1&amp;-1\\2&amp;4\end{pmatrix}\).</p></div><div class="prof"><p class="lab">Remarque</p><p>Ligne 1 : coefficients de \(u_n\) et \(v_n\) dans \(u_{n+1}\). Ligne 2 : ceux de \(v_{n+1}\). Attention au signe \(-1\).</p></div></details></article><article class="exo"><p class="exo-n">Exercice 2</p><div class="exo-q"><p>Soit \(u_0=1\), \(v_0=2\) et, pour tout \(n\), \(u_{n+1}=3u_n+v_n\), \(v_{n+1}=3v_n\).</p>
 <p><strong>a.</strong> Donne \(A\) telle que \(X_{n+1}=AX_n\). <strong>b.</strong> Montre que \(X_n=A^nX_0\). <strong>c.</strong> Calcule \(A^n\) avec le binôme. <strong>d.</strong> En déduis \(u_n\) et \(v_n\).</p></div><details class="tex2jax_ignore"><summary>Voir la correction</summary><div class="copie"><p class="lab">Correction</p><p>a. \(A=\begin{pmatrix}3&amp;1\\0&amp;3\end{pmatrix}\).</p>
 <p>b. Récurrence identique à celle du cours.</p>
 <p>c. \(A=3I+N\) avec \(N=\begin{pmatrix}0&amp;1\\0&amp;0\end{pmatrix}\), \(N^2=0\). \(3I\) et \(N\) commutent, donc par le binôme \(A^n=3^nI+n3^{n-1}N=\begin{pmatrix}3^n&amp;n3^{n-1}\\0&amp;3^n\end{pmatrix}\).</p>

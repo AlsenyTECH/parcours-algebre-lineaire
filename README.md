@@ -5,7 +5,8 @@ explications, vidéos, exercices corrigés et évaluations chronométrées.
 
 Site : https://alsenytech.github.io/parcours-algebre-lineaire/
 
-- `index.html` : la page du parcours (22 étapes)
+- `index.html` : la page d'accueil, qui mène à chaque parcours
+- `algebre-lineaire.html` : le parcours Algèbre linéaire (22 étapes)
 - `videos/` : les 13 vidéos tutos
 - `assets/` : MathJax et les polices, pour que le site fonctionne aussi sans connexion
 
@@ -17,7 +18,7 @@ Site : https://alsenytech.github.io/parcours-algebre-lineaire/
 
 ## Utilisation hors ligne
 
-Télécharger le dépôt (ou le zip), puis ouvrir `index.html` dans un navigateur. Aucune connexion n'est nécessaire.
+Télécharger le dépôt (ou le zip), puis ouvrir `index.html` (page d'accueil) dans un navigateur. Aucune connexion n'est nécessaire.
 
 ## Licences des fichiers tiers
 
