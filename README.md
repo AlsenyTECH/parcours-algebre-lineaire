@@ -27,3 +27,7 @@ Télécharger le dépôt (ou le zip), puis ouvrir `index.html` dans un navigateu
 ## Parcours Suites et fonctions (chapitre II)
 
 Page `suites-fonctions.html` : 19 étapes, exercices corrigés, 8 vidéos commentées, deux évaluations chronométrées.
+
+## Parcours Limites de suites (chapitre IV)
+
+Page `limites.html` : partie A (10 étapes), 9 vidéos commentées, deux évaluations chronométrées. Parties B et C à venir.
