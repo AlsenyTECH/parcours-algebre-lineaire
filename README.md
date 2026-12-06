@@ -31,8 +31,8 @@ Page `suites-fonctions.html` : 19 étapes, exercices corrigés, 8 vidéos commen
 
 ## Parcours Limites de suites (chapitre IV)
 
-Page `limites.html` : 24 étapes.
+Page `limites.html` : 33 étapes.
 
 - **Partie A, limite d'une suite** : 10 étapes, 9 vidéos commentées, deux évaluations chronométrées.
 - **Partie B, théorèmes de convergence** : test d'entrée, 8 étapes (limite monotone, pairs et impairs, suites adjacentes, composition, suites récurrentes et implicites, exercices C-75 à C-86 de la fiche), deux évaluations chronométrées. Vidéos à venir.
-- **Partie C, comparaison de suites** : à venir.
+- **Partie C, comparaison de suites** : test d'entrée, 6 étapes (négligeabilité, croissances comparées, calcul avec les petits o, suites équivalentes, règles de calcul, équivalents usuels ; exercices C-87 à C-89 de la fiche corrigés en détail), deux évaluations chronométrées. Vidéos à venir.
