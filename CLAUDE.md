@@ -16,7 +16,10 @@ Site statique (GitHub Pages), une page HTML par parcours, sans build. Sera conve
 | Suites et fonctions (ch. II) | toutes | publié | 8 + démonstrations |
 | Limites (ch. IV) | A | publié | 9 |
 | Limites (ch. IV) | B (test d'entrée, b1–b8, 2 évaluations) | publié (calculs contrôlés par script, rendu contrôlé) | à faire |
-| Limites (ch. IV) | C (négligeabilité, équivalents, C-87 à C-89) | à écrire | — |
+| Limites (ch. IV) | C (test d'entrée, c1–c6, 2 évaluations ; C-87 à C-89) | vérifié (calculs contrôlés par script, rendu contrôlé) | à faire |
 
 ## Vidéos à faire pour la partie B
 Limite monotone (IV-10), termes pairs et impairs (IV-12), suites adjacentes (IV-14), suite récurrente C-86.
+
+## Vidéos à faire pour la partie C
+Définition des petits o et règles IV-17 (c3), suites équivalentes et IV-19/IV-22 (c4), règles IV-20 et les deux interdits (c5), équivalents usuels et exemples du cours (c6), exercice C-88.
