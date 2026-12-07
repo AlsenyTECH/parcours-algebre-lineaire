@@ -1,0 +1,18 @@
+<p class="objectif">Connaître les matrices \(E_{i,j}\) et savoir donner leur produit en une ligne.</p>
+
+<h3>Ce que c'est</h3>
+<p>\(E_{i,j}\) est une matrice remplie de zéros avec <strong>un seul 1</strong>. Le premier indice donne la ligne du 1, le second sa colonne. Dans \(\mathcal M_2(\R)\), il y en a quatre :</p>
+\[E_{1,1}=\begin{pmatrix}1&amp;0\\0&amp;0\end{pmatrix}\qquad E_{1,2}=\begin{pmatrix}0&amp;1\\0&amp;0\end{pmatrix}\]
+\[E_{2,1}=\begin{pmatrix}0&amp;0\\1&amp;0\end{pmatrix}\qquad E_{2,2}=\begin{pmatrix}0&amp;0\\0&amp;1\end{pmatrix}\]
+<p>Ce sont les briques de base : toute matrice s'écrit avec elles.</p>
+\[\begin{pmatrix}a&amp;b\\c&amp;d\end{pmatrix}=a\,E_{1,1}+b\,E_{1,2}+c\,E_{2,1}+d\,E_{2,2}\]
+
+<h3>Le produit, sur un exemple</h3>
+<p>Calculons \(E_{1,2}E_{2,1}\) avec la règle ligne × colonne.</p>
+<ul>
+<li>Case \((1,1)\) : la ligne \((0\ \ 1)\) rencontre la colonne \((0\ \ 1)\) : \(0\times0+1\times1=1\). Les deux 1 sont face à face.</li>
+<li>Case \((1,2)\) : la ligne \((0\ \ 1)\) rencontre la colonne \((0\ \ 0)\) : cela donne 0.</li>
+<li>La ligne 2 de \(E_{1,2}\) est nulle : elle donne 0 partout.</li>
+</ul>
+\[E_{1,2}\,E_{2,1}=\begin{pmatrix}1&amp;0\\0&amp;0\end{pmatrix}=E_{1,1}\]
+<figure class="video"><video crossorigin="anonymous" controls preload="metadata" playsinline src="https://alsenytech.github.io/parcours-algebre-lineaire/videos/a3-produit-eij.mp4"><track kind="subtitles" srclang="fr" label="Français" src="https://alsenytech.github.io/parcours-algebre-lineaire/videos/a3-produit-eij.vtt"></video><figcaption><span class="tag">Vidéo</span> Le produit des matrices E(i,j), et l'image des dominos <span class="dur">3 min 34</span></figcaption><p class="hint">Sur téléphone : passe la vidéo en plein écran et tourne l'écran.</p></figure><div class="retenir"><p class="lab">À connaître par cœur</p>\[E_{i,j}\,E_{k,\ell}=E_{i,\ell}\quad\text{si } j=k\]\[E_{i,j}\,E_{k,\ell}=0\quad\text{si } j\neq k\]</div><div class="prof"><p class="lab">Pour retenir</p><p>Pense aux dominos : \((i,j)(k,\ell)\) ne se collent que si les deux indices du milieu sont égaux, et il reste alors les deux bouts. L'ordre compte : \(E_{1,2}E_{2,1}=E_{1,1}\) mais \(E_{2,1}E_{1,2}=E_{2,2}\).</p><p>Quand l'énoncé dit « sans démonstration », on écrit seulement la règle. Ce sont des points rapides : commence par là.</p></div><h3 class="exos-h">Vérifie que tu as compris</h3><article class="exo"><p class="exo-n">Exercice 1</p><div class="exo-q"><p>Dans \(\mathcal M_3(\R)\), donne sans démonstration : \(E_{1,3}E_{3,2}\), \(E_{2,1}E_{2,1}\), \(E_{3,3}E_{3,1}\), \(E_{1,2}E_{3,2}\).</p></div><details class="tex2jax_ignore"><summary>Voir la correction</summary><div class="copie"><p class="lab">Correction</p><p>\(E_{1,3}E_{3,2}=E_{1,2}\) &nbsp;&nbsp; \(E_{2,1}E_{2,1}=0\) &nbsp;&nbsp; \(E_{3,3}E_{3,1}=E_{3,1}\) &nbsp;&nbsp; \(E_{1,2}E_{3,2}=0\)</p></div></details></article><article class="exo"><p class="exo-n">Exercice 2</p><div class="exo-q"><p>Écris \(\begin{pmatrix}0&amp;5\\-2&amp;0\end{pmatrix}\) comme combinaison linéaire des matrices \(E_{i,j}\) de \(\mathcal M_2(\R)\).</p></div><details class="tex2jax_ignore"><summary>Voir la correction</summary><div class="copie"><p class="lab">Correction</p>\[\begin{pmatrix}0&amp;5\\-2&amp;0\end{pmatrix}=5\,E_{1,2}-2\,E_{2,1}\]</div></details></article>

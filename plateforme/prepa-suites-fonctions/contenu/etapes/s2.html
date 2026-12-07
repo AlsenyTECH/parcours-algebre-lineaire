@@ -1,0 +1,21 @@
+<p class="objectif">Savoir montrer qu'une suite est bornée, et savoir montrer qu'elle ne l'est pas.</p>
+<div class="retenir"><p class="lab">À connaître par cœur</p><ul>
+<li>\(u\) est <strong>majorée</strong> s'il existe un réel \(M\) tel que \(u_n\leq M\) pour tout \(n\).</li>
+<li>\(u\) est <strong>minorée</strong> s'il existe un réel \(m\) tel que \(m\leq u_n\) pour tout \(n\).</li>
+<li>\(u\) est <strong>bornée</strong> si elle est majorée et minorée, c'est-à-dire s'il existe \(K\geq0\) tel que \(|u_n|\leq K\) pour tout \(n\).</li>
+</ul></div>
+<p>Le point essentiel : \(m\) et \(M\) sont des <strong>constantes</strong>. Elles ne dépendent pas de \(n\).</p>
+<h3>Montrer qu'une suite est bornée</h3>
+<p>On encadre \(u_n\) étape par étape, en justifiant chaque opération sur les inégalités. Avec \(u_n=\dfrac3{2^n}\) :</p>
+<div class="copie"><p class="lab">Sur la copie</p><p>Pour tout \(n\in\N\), \(2^n\geq1\), donc \(0&lt;\dfrac1{2^n}\leq1\).</p>
+<p>On multiplie par \(3&gt;0\) : \(0&lt;\dfrac3{2^n}\leq3\).</p>
+<p>Donc pour tout \(n\in\N\), \(0&lt;u_n\leq3\) : <u>la suite \(u\) est bornée</u>.</p></div>
+<h3>Montrer qu'une suite n'est pas majorée</h3>
+<p>Il faut montrer que <em>pour tout</em> réel \(M\), un terme dépasse \(M\). Avec \(u_n=\big((-1)^n+1\big)n\) : les termes pairs valent \(u_{2p}=4p\). Pour \(M\) quelconque, on choisit un entier \(p&gt;M\) (propriété d'Archimède) ; alors \(u_{2p}=4p&gt;M\). La suite n'est pas majorée, donc pas bornée, même si elle revient à 0 une fois sur deux.</p>
+<div class="prof"><p class="lab">Les pièges</p><ul><li>Quand on multiplie une inégalité par un nombre, on vérifie son signe : par un nombre négatif, le sens change.</li>
+<li>Passer à l'inverse renverse le sens, et seulement entre nombres de même signe.</li>
+<li>Une suite est bornée si et seulement si elle l'est à partir d'un certain rang : les premiers termes, en nombre fini, ne gênent pas.</li></ul></div><h3 class="exos-h">Vérifie que tu as compris</h3><article class="exo"><p class="exo-n">Exercice 1</p><div class="exo-q"><p>Montre que la suite \(u_n=\dfrac{2n+1}{n+1}\) vérifie \(1\leq u_n&lt;2\) pour tout \(n\in\N\).</p></div><details class="tex2jax_ignore"><summary>Voir la correction</summary><div class="copie"><p class="lab">Correction</p><p>Pour tout \(n\in\N\), \(u_n=\dfrac{2(n+1)-1}{n+1}=2-\dfrac1{n+1}\).</p>
+<p>Comme \(n+1\geq1\), on a \(0&lt;\dfrac1{n+1}\leq1\), donc \(-1\leq-\dfrac1{n+1}&lt;0\).</p>
+<p>En ajoutant 2 : \(1\leq u_n&lt;2\). Donc \(u\) est bornée.</p></div><div class="prof"><p class="lab">Remarque</p><p>L'astuce : écrire la fraction comme « constante moins petit morceau ». C'est plus simple que d'encadrer le numérateur et le dénominateur séparément.</p></div></details></article><article class="exo"><p class="exo-n">Exercice 2</p><div class="exo-q"><p>Soit \(v_n=\dfrac{\sin(n)}{n+1}\). Montre que \(v\) est bornée.</p></div><details class="tex2jax_ignore"><summary>Voir la correction</summary><div class="copie"><p class="lab">Correction</p><p>Pour tout \(n\in\N\), \(|\sin(n)|\leq1\) et \(n+1\geq1\), donc \(|v_n|=\dfrac{|\sin(n)|}{n+1}\leq1\).</p><p>Donc \(-1\leq v_n\leq1\) : la suite \(v\) est bornée.</p></div></details></article><article class="exo"><p class="exo-n">Exercice 3</p><div class="exo-q"><p>Montre que la suite \(w_n=n^2-3n\) n'est pas majorée.</p></div><details class="tex2jax_ignore"><summary>Voir la correction</summary><div class="copie"><p class="lab">Correction</p><p>Pour \(n\geq4\) : \(w_n-n=n^2-4n=n(n-4)\geq0\), donc \(w_n\geq n\).</p>
+<p>Soit \(M\in\R\). Il existe un entier \(n\geq4\) tel que \(n&gt;M\) (Archimède). Alors \(w_n\geq n&gt;M\).</p>
+<p>Aucun réel \(M\) ne majore la suite : \(w\) n'est pas majorée.</p></div></details></article>

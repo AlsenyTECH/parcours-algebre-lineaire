@@ -1,0 +1,16 @@
+<p class="objectif">Savoir lire une matrice : sa taille, ses coefficients, et reconnaître les matrices particulières.</p>
+
+<h3>Une matrice, c'est un tableau de nombres</h3>
+<p>Une matrice de \(\mathcal M_{n,p}(\R)\) est un tableau de réels à \(n\) lignes et \(p\) colonnes. Le coefficient situé à la ligne \(i\) et à la colonne \(j\) se note \(a_{i,j}\) : <strong>la ligne d'abord, la colonne ensuite</strong>.</p>
+\[A=\begin{pmatrix}1&amp;2&amp;3\\4&amp;5&amp;6\end{pmatrix}\in\mathcal M_{2,3}(\R),\qquad a_{2,1}=4,\qquad a_{1,3}=3.\]
+
+<h3>Les matrices particulières</h3>
+<ul>
+  <li><strong>Carrée</strong> : autant de lignes que de colonnes. On note \(\mathcal M_n(\R)\).</li>
+  <li><strong>Diagonale</strong> : des zéros partout sauf, peut-être, sur la diagonale.</li>
+  <li><strong>Triangulaire supérieure</strong> : des zéros sous la diagonale.</li>
+  <li><strong>Identité</strong> \(I_n\) : des 1 sur la diagonale, des 0 ailleurs.</li>
+  <li><strong>Transposée</strong> \({}^tA\) : on échange les lignes et les colonnes. Une matrice est <strong>symétrique</strong> quand \({}^tA=A\).</li>
+</ul>
+\[I_3=\begin{pmatrix}1&amp;0&amp;0\\0&amp;1&amp;0\\0&amp;0&amp;1\end{pmatrix}\qquad {}^t\!\begin{pmatrix}1&amp;2&amp;3\\4&amp;5&amp;6\end{pmatrix}=\begin{pmatrix}1&amp;4\\2&amp;5\\3&amp;6\end{pmatrix}\]
+<h3 class="exos-h">Vérifie que tu as compris</h3><article class="exo"><p class="exo-n">Exercice 1</p><div class="exo-q"><p>Soit \(A=\begin{pmatrix}2&amp;-1&amp;0\\3&amp;5&amp;4\end{pmatrix}\). Donne la taille de \(A\), les coefficients \(a_{1,2}\) et \(a_{2,3}\), puis \({}^tA\).</p></div><details class="tex2jax_ignore"><summary>Voir la correction</summary><div class="copie"><p class="lab">Correction</p><p>\(A\in\mathcal M_{2,3}(\R)\) : 2 lignes, 3 colonnes. \(a_{1,2}=-1\) et \(a_{2,3}=4\).</p>\[{}^tA=\begin{pmatrix}2&amp;3\\-1&amp;5\\0&amp;4\end{pmatrix}\]</div><div class="prof"><p class="lab">Remarque</p><p>Les lignes deviennent les colonnes : \({}^tA\) est de taille \((3,2)\).</p></div></details></article><article class="exo"><p class="exo-n">Exercice 2</p><div class="exo-q"><p>Vrai ou faux ? Justifie en une ligne.</p><p><strong>a.</strong> \(\begin{pmatrix}1&amp;2\\2&amp;5\end{pmatrix}\) est symétrique. <strong>b.</strong> \(\begin{pmatrix}1&amp;2\\0&amp;3\end{pmatrix}\) est diagonale.</p></div><details class="tex2jax_ignore"><summary>Voir la correction</summary><div class="copie"><p class="lab">Correction</p><p>a. Vrai : les coefficients \((1,2)\) et \((2,1)\) sont égaux, donc \({}^tA=A\).</p><p>b. Faux : le coefficient \((1,2)\) vaut \(2\neq0\). Elle est triangulaire supérieure, pas diagonale.</p></div></details></article>

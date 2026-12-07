@@ -1,0 +1,23 @@
+<p class="objectif">Traiter en entier les exercices C-84 et C-85, deux sujets de concours classiques sur les suites adjacentes.</p>
+<p>Ces deux exercices combinent tout ce qui précède : monotonie, adjacence, termes pairs et impairs. Fais-les d'abord seule, en t'aidant de la méthode de l'étape précédente, puis compare.</p>
+<h3 class="exos-h">Vérifie que tu as compris</h3>
+<article class="exo"><p class="exo-n">Exercice C-84 (fiche)</p><div class="exo-q"><p>Pour \(n\geq1\), on pose \(S_n=\displaystyle\sum_{k=1}^n\frac{(-1)^{k+1}}k=1-\frac12+\frac13-\dots\) Montrer que \((S_{2n})\) et \((S_{2n+1})\) sont adjacentes. Que peut-on en déduire ?</p></div><details class="tex2jax_ignore"><summary>Voir la correction</summary><div class="copie"><p class="lab">Correction</p><p>Posons \(a_n=S_{2n}\) et \(b_n=S_{2n+1}\).</p>
+<p><u>\(a\) croissante.</u> \(a_{n+1}-a_n=S_{2n+2}-S_{2n}\) : ce sont les termes \(k=2n+1\) et \(k=2n+2\) :</p>\[a_{n+1}-a_n=\frac1{2n+1}-\frac1{2n+2}&gt;0.\]
+<p><u>\(b\) décroissante.</u> Termes \(k=2n+2\) et \(k=2n+3\) :</p>\[b_{n+1}-b_n=-\frac1{2n+2}+\frac1{2n+3}&lt;0.\]
+<p><u>Écart.</u> \(b_n-a_n=\dfrac{(-1)^{2n+2}}{2n+1}=\dfrac1{2n+1}\to0\).</p>
+<p>\((S_{2n})\) et \((S_{2n+1})\) sont adjacentes : elles convergent vers une même limite \(\ell\).</p>
+<p><u>Conséquence.</u> Les termes pairs et impairs de \(S\) ont la même limite \(\ell\) : par la proposition IV-12, <u>\((S_n)\) converge vers \(\ell\)</u>. De plus \(S_{2n}\leq\ell\leq S_{2n+1}\) : avec \(n=1\), \(\frac12\leq\ell\leq\frac56\).</p></div><div class="prof"><p class="lab">Remarque</p><p>Le signe de \((-1)^{k+1}\) : \(+\) quand \(k\) est impair, \(-\) quand \(k\) est pair. Écris les deux termes ajoutés avant de calculer. (La limite vaut \(\ln2\approx0{,}693\) : on le montrera plus tard avec les intégrales.)</p></div></details></article>
+<article class="exo"><p class="exo-n">Exercice C-85 (fiche) : la constante d'Euler</p><div class="exo-q"><p>Pour \(n\geq1\), on pose \(u_n=\displaystyle\sum_{k=1}^n\frac1k-\ln n\) et \(v_n=u_n-\ln\left(1+\frac1n\right)\).</p><p><strong>1.</strong> Montrer que pour tout \(n\geq1\), \(\dfrac1{n+1}\leq\ln(n+1)-\ln n\leq\dfrac1n\).</p><p><strong>2.</strong> Montrer que \(u\) et \(v\) sont adjacentes.</p><p><strong>3.</strong> Montrer que leur limite commune \(\gamma\) (la constante d'Euler) est dans \(]0,1[\).</p><p><strong>4.</strong> Déterminer la limite de \(\dfrac{\sum_{k=1}^n\frac1k}{\ln n}\).</p></div><details class="tex2jax_ignore"><summary>Voir la correction</summary><div class="copie"><p class="lab">Correction</p><p>On utilise l'inégalité \(\ln(1+x)\leq x\) pour \(x&gt;-1\), avec égalité seulement pour \(x=0\) (chapitre II, par concavité de \(\ln\)).</p>
+<p>1. Avec \(x=\frac1n\) : \(\ln(n+1)-\ln n=\ln\left(1+\frac1n\right)&lt;\frac1n\).</p>
+<p>Avec \(x=-\frac1{n+1}\) : \(\ln\left(\frac n{n+1}\right)=\ln\left(1-\frac1{n+1}\right)&lt;-\frac1{n+1}\), donc \(\ln(n+1)-\ln n=-\ln\left(\frac n{n+1}\right)&gt;\frac1{n+1}\).</p>
+<p>D'où l'encadrement (et même avec des inégalités strictes).</p>
+<p>2. Remarquons que \(v_n=\displaystyle\sum_{k=1}^n\frac1k-\ln(n+1)\).</p>
+<p>\(u_{n+1}-u_n=\dfrac1{n+1}-\big(\ln(n+1)-\ln n\big)&lt;0\) par la partie gauche de 1 : \(u\) est décroissante.</p>
+<p>\(v_{n+1}-v_n=\dfrac1{n+1}-\big(\ln(n+2)-\ln(n+1)\big)&gt;0\) par la partie droite de 1, écrite au rang \(n+1\) : \(v\) est croissante.</p>
+<p>\(u_n-v_n=\ln\left(1+\frac1n\right)\to\ln1=0\) (composition par \(\ln\), continue en 1 : étape 19).</p>
+<p>\(v\) croissante, \(u\) décroissante, \(u-v\to0\) : <u>\(u\) et \(v\) sont adjacentes</u>, de limite commune \(\gamma\).</p>
+<p>3. \(v\) est strictement croissante et \(u\) strictement décroissante, donc \(v_1&lt;v_2\leq\gamma\leq u_2&lt;u_1\). Or \(u_1=1-\ln1=1\) et \(v_1=1-\ln2&gt;0\) (car \(\ln2&lt;1\), puisque \(2&lt;\mathrm e\)). Donc <u>\(0&lt;\gamma&lt;1\)</u>.</p>
+<p>4. Pour \(n\geq2\) : \(\dfrac{\sum_{k=1}^n\frac1k}{\ln n}=\dfrac{u_n+\ln n}{\ln n}=1+\dfrac{u_n}{\ln n}\).</p>
+<p>\(u_n\to\gamma\) et \(\ln n\to+\infty\), donc \(\dfrac{u_n}{\ln n}\to0\) et la limite est <u>1</u>.</p></div><div class="prof"><p class="lab">Remarques</p><ul><li>\(\gamma\approx0{,}577\). On ne sait toujours pas si c'est un nombre rationnel !</li>
+<li>La question 4 dit que \(\sum_{k=1}^n\frac1k\) « ressemble » à \(\ln n\) pour \(n\) grand : en partie C, cela s'écrira \(\sum_{k=1}^n\frac1k\sim\ln n\).</li>
+<li>La question 1 peut aussi se faire avec une intégrale, \(\ln(n+1)-\ln n=\int_n^{n+1}\frac{\mathrm dt}t\), quand le chapitre sur l'intégration aura été vu.</li></ul></div></details></article>

@@ -1,0 +1,21 @@
+<p class="objectif">Savoir calculer \(T^n\) quand \(T=\lambda I+N\) avec \(N^2=0\).</p>
+
+<h3>Les bases</h3>
+<p>Par définition \(A^0=I_n\) et \(A^{n+1}=A^n\times A\). Pour une matrice <strong>diagonale</strong>, on élève chaque coefficient diagonal à la puissance \(n\).</p>
+
+<h3>La formule du binôme</h3>
+<div class="retenir"><p class="lab">À connaître par cœur</p><p>Si <strong>\(A\) et \(B\) commutent</strong> (\(AB=BA\)) :</p>\[(A+B)^n=\sum_{k=0}^{n}\binom nkA^kB^{n-k}\]<p>Avec \(\binom n0=1\), \(\binom n1=n\) et \(\binom n2=\dfrac{n(n-1)}2\).</p></div>
+<p>L'énoncé te fait écrire \(T=\lambda I+N\) et calculer \(N^2\). Si \(N^2=0\), alors toutes les puissances suivantes de \(N\) sont nulles : dans la somme, il ne reste que les termes \(k=0\) et \(k=1\).</p>
+<figure class="video"><video crossorigin="anonymous" controls preload="metadata" playsinline src="https://alsenytech.github.io/parcours-algebre-lineaire/videos/a7-binome.mp4"><track kind="subtitles" srclang="fr" label="Français" src="https://alsenytech.github.io/parcours-algebre-lineaire/videos/a7-binome.vtt"></video><figcaption><span class="tag">Vidéo</span> Calculer une puissance avec le binôme de Newton (exercice 4 de l'évaluation) <span class="dur">2 min 46</span></figcaption><p class="hint">Sur téléphone : passe la vidéo en plein écran et tourne l'écran.</p></figure><div class="copie"><p class="lab">Le modèle à connaître</p><p>On a \(T=\lambda I+N\) avec \(N=T-\lambda I\).</p>
+<p>Les matrices \(\lambda I\) et \(N\) <u>commutent</u> : \((\lambda I)N=\lambda N=N(\lambda I)\).</p>
+<p>D'après la formule du binôme de Newton, pour tout \(n\in\N\) : \(T^n=\displaystyle\sum_{k=0}^{n}\binom nkN^k(\lambda I)^{n-k}\).</p>
+<p>Or \(N^2=0\), donc \(N^k=0\) pour tout \(k\geq2\). Il reste : \(T^n=\lambda^nI+n\lambda^{n-1}N\).</p></div><div class="prof"><p class="lab">Ce qui rapporte les points</p><ul>
+<li>Le binôme n'est valable que si les matrices commutent : on l'écrit <em>et</em> on le justifie. On n'écrit pas « soit ».</li>
+<li>On garde la lettre de l'énoncé (\(n\)) du début à la fin.</li>
+<li>Pour trouver \(N\), une soustraction suffit : \(N=T-\lambda I\).</li>
+<li>Vérification : \(n=0\) doit donner \(I\), \(n=1\) doit donner \(T\).</li>
+</ul></div><h3 class="exos-h">Vérifie que tu as compris</h3><article class="exo"><p class="exo-n">Exercice 1</p><div class="exo-q"><p>Soit \(D=\begin{pmatrix}2&amp;0&amp;0\\0&amp;-1&amp;0\\0&amp;0&amp;1\end{pmatrix}\). Donne \(D^n\) pour tout \(n\in\N\).</p></div><details class="tex2jax_ignore"><summary>Voir la correction</summary><div class="copie"><p class="lab">Correction</p><p>\(D\) est diagonale, donc \(D^n=\begin{pmatrix}2^n&amp;0&amp;0\\0&amp;(-1)^n&amp;0\\0&amp;0&amp;1\end{pmatrix}\).</p></div></details></article><article class="exo"><p class="exo-n">Exercice 2</p><div class="exo-q"><p>Soit \(T=\begin{pmatrix}3&amp;1\\0&amp;3\end{pmatrix}\). <strong>a.</strong> Détermine \(N\) telle que \(T=3I_2+N\) et calcule \(N^2\). <strong>b.</strong> Déduis-en \(T^n\).</p></div><details class="tex2jax_ignore"><summary>Voir la correction</summary><div class="copie"><p class="lab">Correction</p><p>a. \(N=T-3I_2=\begin{pmatrix}0&amp;1\\0&amp;0\end{pmatrix}\) et \(N^2=0_2\).</p>
+<p>b. Les matrices \(3I_2\) et \(N\) commutent : \((3I_2)N=3N=N(3I_2)\). D'après la formule du binôme de Newton :</p>
+\[T^n=(3I_2+N)^n=\sum_{k=0}^{n}\binom nkN^k(3I_2)^{n-k}.\]
+<p>Or \(N^2=0_2\), donc \(N^k=0_2\) pour \(k\geq2\). Il reste :</p>
+\[T^n=3^nI_2+n\,3^{n-1}N=\begin{pmatrix}3^n&amp;n\,3^{n-1}\\0&amp;3^n\end{pmatrix}\]</div><div class="prof"><p class="lab">Remarque</p><p>Vérification : \(n=1\) donne \(3I_2+N=T\).</p></div></details></article>

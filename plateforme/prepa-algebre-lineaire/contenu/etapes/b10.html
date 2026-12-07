@@ -1,0 +1,40 @@
+<p class="objectif">Connaître la dimension des espaces de référence, et s'en servir pour conclure sans calcul.</p>
+
+<h3>La définition</h3>
+<div class="retenir"><p class="lab">À connaître par cœur</p><p>Si \(E\) a une base finie, alors <strong>toutes les bases de \(E\) ont le même nombre de vecteurs</strong>. Ce nombre est la <strong>dimension</strong> de \(E\), notée \(\dim E\).</p>
+<p>Par convention, \(\dim\{0_E\}=0\).</p></div>
+<div class="table-wrap"><table>
+<thead><tr><th>L'espace</th><th>Sa dimension</th><th>Pourquoi</th></tr></thead>
+<tbody>
+<tr><td>\(\R^n\)</td><td>\(n\)</td><td>la base canonique a \(n\) vecteurs</td></tr>
+<tr><td>\(\R_n[x]\)</td><td>\(n+1\)</td><td>\((1,x,\dots,x^n)\) a \(n+1\) vecteurs</td></tr>
+<tr><td>\(\mathcal M_{n,p}(\R)\)</td><td>\(np\)</td><td>il y a \(np\) matrices \(E_{i,j}\)</td></tr>
+<tr><td>une droite vectorielle</td><td>\(1\)</td><td>un vecteur non nul l'engendre</td></tr>
+<tr><td>un plan vectoriel</td><td>\(2\)</td><td>deux vecteurs non colinéaires l'engendrent</td></tr>
+</tbody></table></div>
+
+<h3>Ce que la dimension permet</h3>
+<div class="retenir"><p class="lab">À connaître par cœur</p><p>Dans un espace \(E\) de dimension \(n\) :</p><ul>
+<li>une famille <strong>libre</strong> a <strong>au plus</strong> \(n\) vecteurs ;</li>
+<li>une famille <strong>génératrice</strong> a <strong>au moins</strong> \(n\) vecteurs ;</li>
+<li>une famille de <strong>exactement \(n\) vecteurs</strong> qui est libre est une base. De même si elle est génératrice.</li>
+<li>si \(F\) est un s.e.v. de \(E\), alors \(\dim F\leq\dim E\), et si \(\dim F=\dim E\) alors \(F=E\).</li>
+</ul></div>
+
+<h3>Gagner du temps</h3>
+<p>Avec le bon nombre de vecteurs, il suffit de montrer <strong>une seule</strong> des deux propriétés. Pour \(\big((1,2),(3,1)\big)\) dans \(\R^2\) :</p>
+<div class="copie"><p class="lab">Sur la copie</p><p>Les vecteurs \((1,2)\) et \((3,1)\) ne sont pas colinéaires, donc la famille est libre.</p>
+<p>Elle a 2 vecteurs, et \(\dim\R^2=2\).</p>
+<p><u>Donc \(\big((1,2),(3,1)\big)\) est une base de \(\R^2\).</u></p></div>
+
+<h3>La dimension d'un sous-espace</h3>
+<p>On cherche une base, puis on compte. \(F=\{(x,y,z)\in\R^3\ ;\ x+2y-z=0\}\) a pour base \(\big((1,0,1),(0,1,2)\big)\), donc \(\dim F=2\) : c'est un plan.</p>
+<p>En pratique, quand on résout les équations qui définissent \(F\), chaque inconnue libre donne un vecteur de base : <strong>la dimension est le nombre d'inconnues libres</strong>.</p>
+<div class="prof"><p class="lab">Les pièges</p><ul>
+<li>\(\dim\R_n[x]=n+1\), et pas \(n\) : on compte aussi le polynôme constant \(1\).</li>
+<li>Pour conclure « c'est une base » avec la dimension, il faut écrire les deux arguments : la famille est libre, <em>et</em> elle a le bon nombre de vecteurs.</li>
+<li>La dimension ne dit rien toute seule : trois vecteurs de \(\R^3\) ne forment pas toujours une base.</li>
+</ul></div><h3 class="exos-h">Vérifie que tu as compris</h3><article class="exo"><p class="exo-n">Exercice 1</p><div class="exo-q"><p>Donne la dimension de : \(\R^4\), \(\R_3[x]\), \(\mathcal M_{2,3}(\R)\), puis de l'ensemble des matrices diagonales de \(\mathcal M_2(\R)\).</p></div><details class="tex2jax_ignore"><summary>Voir la correction</summary><div class="copie"><p class="lab">Correction</p><p>\(\dim\R^4=4\) &nbsp;&nbsp; \(\dim\R_3[x]=4\) &nbsp;&nbsp; \(\dim\mathcal M_{2,3}(\R)=6\)</p>
+<p>Matrices diagonales : \((E_{1,1},E_{2,2})\) est génératrice, et libre car \(a\,E_{1,1}+d\,E_{2,2}=\begin{pmatrix}a&amp;0\\0&amp;d\end{pmatrix}\) est nulle seulement si \(a=d=0\). C'est une base : la dimension est \(2\).</p></div></details></article><article class="exo"><p class="exo-n">Exercice 2</p><div class="exo-q"><p>Réponds sans calcul, en justifiant. <strong>a.</strong> \(\big((1,0,2),(0,1,1)\big)\) est-elle génératrice de \(\R^3\) ? <strong>b.</strong> \(\big((1,2),(3,4),(5,6)\big)\) est-elle libre dans \(\R^2\) ?</p></div><details class="tex2jax_ignore"><summary>Voir la correction</summary><div class="copie"><p class="lab">Correction</p><p>a. Non : \(\dim\R^3=3\), donc une famille génératrice de \(\R^3\) a au moins 3 vecteurs. Celle-ci n'en a que 2.</p>
+<p>b. Non : \(\dim\R^2=2\), donc une famille libre de \(\R^2\) a au plus 2 vecteurs. Celle-ci en a 3.</p></div></details></article><article class="exo"><p class="exo-n">Exercice 3</p><div class="exo-q"><p>Soit \(F=\{(x,y,z)\in\R^3\ ;\ x+y+z=0\}\) et \(G=\{(x,y,z)\in\R^3\ ;\ y=0\}\). Donne \(\dim F\) et \(\dim(F\cap G)\).</p></div><details class="tex2jax_ignore"><summary>Voir la correction</summary><div class="copie"><p class="lab">Correction</p><p>\((x,y,z)\in F\iff x=-y-z\iff(x,y,z)=y\,(-1,1,0)+z\,(-1,0,1)\). La famille \(\big((-1,1,0),(-1,0,1)\big)\) est génératrice de \(F\), et libre car ses deux vecteurs ne sont pas colinéaires. C'est une base de \(F\) : \(\dim F=2\).</p>
+<p>\((x,y,z)\in F\cap G\iff\begin{cases}x+y+z=0\\y=0\end{cases}\iff(x,y,z)=x\,(1,0,-1)\). Le vecteur \((1,0,-1)\) est non nul : il forme une base de \(F\cap G\). Donc \(\dim(F\cap G)=1\).</p></div><div class="prof"><p class="lab">Remarque</p><p>On retrouve le nombre d'inconnues libres : deux pour \(F\), une seule pour \(F\cap G\).</p></div></details></article>

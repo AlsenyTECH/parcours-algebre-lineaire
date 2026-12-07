@@ -1,0 +1,22 @@
+<p class="objectif">Savoir calculer une somme et un produit, et connaître les trois pièges du produit.</p>
+
+<h3>Addition et multiplication par un réel</h3>
+<p>On calcule <strong>case par case</strong>. Pour additionner, les deux matrices doivent avoir la même taille.</p>
+\[\begin{pmatrix}1&amp;2\\3&amp;4\end{pmatrix}+\begin{pmatrix}0&amp;5\\-1&amp;2\end{pmatrix}=\begin{pmatrix}1&amp;7\\2&amp;6\end{pmatrix}\qquad 3\begin{pmatrix}1&amp;2\\3&amp;4\end{pmatrix}=\begin{pmatrix}3&amp;6\\9&amp;12\end{pmatrix}\]
+
+<h3>Le produit</h3>
+<p>Le produit \(AB\) existe si <strong>le nombre de colonnes de \(A\) est égal au nombre de lignes de \(B\)</strong>. Pour la taille : \((n,p)\times(p,q)\to(n,q)\).</p>
+<p>Le coefficient \((i,j)\) de \(AB\) s'obtient en multipliant la <strong>ligne \(i\) de \(A\)</strong> par la <strong>colonne \(j\) de \(B\)</strong>, position par position, puis en additionnant.</p>
+<div class="retenir"><p class="lab">À connaître par cœur</p>\[(AB)_{i,j}=a_{i,1}b_{1,j}+a_{i,2}b_{2,j}+\dots+a_{i,p}b_{p,j}=\sum_{k=1}^{p}a_{i,k}\,b_{k,j}\]</div>
+\[\begin{pmatrix}1&amp;2\\3&amp;4\end{pmatrix}\begin{pmatrix}0&amp;1\\1&amp;0\end{pmatrix}=\begin{pmatrix}1\times0+2\times1&amp;1\times1+2\times0\\3\times0+4\times1&amp;3\times1+4\times0\end{pmatrix}=\begin{pmatrix}2&amp;1\\4&amp;3\end{pmatrix}\]
+<p>Dans l'autre sens, on ne trouve pas la même matrice :</p>
+\[\begin{pmatrix}0&amp;1\\1&amp;0\end{pmatrix}\begin{pmatrix}1&amp;2\\3&amp;4\end{pmatrix}=\begin{pmatrix}3&amp;4\\1&amp;2\end{pmatrix}\]
+<div class="retenir"><p class="lab">Les trois pièges du produit</p><ol>
+<li>En général \(AB\neq BA\). Quand \(AB=BA\), on dit que \(A\) et \(B\) <strong>commutent</strong>.</li>
+<li>\(AB=0\) n'entraîne pas \(A=0\) ou \(B=0\).</li>
+<li>\((A+B)^2=A^2+AB+BA+B^2\), et pas \(A^2+2AB+B^2\), sauf si \(A\) et \(B\) commutent.</li>
+</ol></div>
+<p>Ce qui marche comme avec les nombres : \(A(BC)=(AB)C\), \(A(B+C)=AB+AC\) et \(AI_n=I_nA=A\). Avec la transposée, l'ordre s'inverse : \({}^t(AB)={}^tB\,{}^tA\).</p>
+<div class="prof"><p class="lab">Conseil</p><p>La matrice \(\lambda I_n\) commute avec toutes les matrices : \((\lambda I_n)A=\lambda A=A(\lambda I_n)\). Cette phrase te servira pour le binôme de Newton.</p></div><h3 class="exos-h">Vérifie que tu as compris</h3><article class="exo"><p class="exo-n">Exercice 1</p><div class="exo-q"><p>Soit \(A=\begin{pmatrix}1&amp;2\\0&amp;-1\end{pmatrix}\) et \(B=\begin{pmatrix}3&amp;0\\1&amp;2\end{pmatrix}\). Calcule \(A+B\), \(2A-B\), \(AB\) et \(BA\). Les matrices commutent-elles ?</p></div><details class="tex2jax_ignore"><summary>Voir la correction</summary><div class="copie"><p class="lab">Correction</p>\[A+B=\begin{pmatrix}4&amp;2\\1&amp;1\end{pmatrix}\qquad 2A-B=\begin{pmatrix}-1&amp;4\\-1&amp;-4\end{pmatrix}\]
+\[AB=\begin{pmatrix}1\times3+2\times1&amp;1\times0+2\times2\\0\times3-1\times1&amp;0\times0-1\times2\end{pmatrix}=\begin{pmatrix}5&amp;4\\-1&amp;-2\end{pmatrix}\qquad BA=\begin{pmatrix}3&amp;6\\1&amp;0\end{pmatrix}\]
+<p>\(AB\neq BA\), donc \(A\) et \(B\) ne commutent pas.</p></div></details></article><article class="exo"><p class="exo-n">Exercice 2</p><div class="exo-q"><p>On a \(A\in\mathcal M_{2,3}(\R)\), \(B\in\mathcal M_{3,4}(\R)\) et \(C\in\mathcal M_2(\R)\). Parmi \(AB\), \(BA\), \(CA\), \(AC\) : quels produits existent, et de quelle taille ?</p></div><details class="tex2jax_ignore"><summary>Voir la correction</summary><div class="copie"><p class="lab">Correction</p><p>\(AB\) existe : \((2,3)\times(3,4)\to(2,4)\). \(CA\) existe : \((2,2)\times(2,3)\to(2,3)\).</p><p>\(BA\) n'existe pas (\(4\neq2\)). \(AC\) n'existe pas (\(3\neq2\)).</p></div><div class="prof"><p class="lab">Remarque</p><p>Les deux nombres du milieu doivent être égaux.</p></div></details></article><article class="exo"><p class="exo-n">Exercice 3</p><div class="exo-q"><p>Soit \(N=\begin{pmatrix}0&amp;2\\0&amp;0\end{pmatrix}\). Calcule \(N^2\). Quelle règle des nombres cet exemple contredit-il ?</p></div><details class="tex2jax_ignore"><summary>Voir la correction</summary><div class="copie"><p class="lab">Correction</p>\[N^2=\begin{pmatrix}0&amp;2\\0&amp;0\end{pmatrix}\begin{pmatrix}0&amp;2\\0&amp;0\end{pmatrix}=\begin{pmatrix}0&amp;0\\0&amp;0\end{pmatrix}\]<p>Donc \(N^2=0\) alors que \(N\neq0\). Pour les matrices, \(AB=0\) n'entraîne pas \(A=0\) ou \(B=0\).</p></div></details></article>

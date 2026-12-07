@@ -1,0 +1,22 @@
+<p class="objectif">Comprendre ce que veut dire \(\Vect(u_1,\dots,u_k)\) et savoir dire si un vecteur lui appartient.</p>
+
+<h3>La définition</h3>
+<div class="retenir"><p class="lab">Définition III-15</p>\[\Vect(u_1,\dots,u_k)=\{\lambda_1u_1+\dots+\lambda_ku_k\ ;\ \lambda_1,\dots,\lambda_k\in\R\}\]
+<p>C'est l'ensemble de <strong>toutes les combinaisons linéaires</strong> de \(u_1,\dots,u_k\). C'est toujours un sous-espace vectoriel de \(E\) : on l'appelle le sous-espace <strong>engendré</strong> par \(u_1,\dots,u_k\).</p></div>
+<p>Une combinaison linéaire, c'est simple : on multiplie chaque vecteur par un réel, puis on additionne.</p>
+
+<h3>Exemple</h3>
+<p>Dans \(\R^3\), avec \(u=(1,1,0)\) et \(v=(1,0,1)\) :</p>
+\[\lambda u+\mu v=(\lambda+\mu,\ \lambda,\ \mu)\qquad\text{donc}\qquad\Vect(u,v)=\{(\lambda+\mu,\ \lambda,\ \mu)\ ;\ \lambda,\mu\in\R\}.\]
+<p>Par exemple \(u+v=(2,1,1)\) et \(2u-v=(1,2,-1)\) sont dans \(\Vect(u,v)\).</p>
+<figure class="video"><video crossorigin="anonymous" controls preload="metadata" playsinline src="https://alsenytech.github.io/parcours-algebre-lineaire/videos/b3-vect.mp4"><track kind="subtitles" srclang="fr" label="Français" src="https://alsenytech.github.io/parcours-algebre-lineaire/videos/b3-vect.vtt"></video><figcaption><span class="tag">Vidéo</span> Le sous-espace engendré : définition, preuve que c'est un s.e.v., droite vectorielle <span class="dur">4 min 09</span></figcaption><p class="hint">Sur téléphone : passe la vidéo en plein écran et tourne l'écran.</p></figure>
+<h3>Les cas particuliers</h3>
+<ul>
+<li><strong>Sous-espaces triviaux</strong> : \(\{0_E\}\) et \(E\) lui-même.</li>
+<li><strong>Droite vectorielle</strong> : si \(u\neq0_E\), \(\Vect(u)=\{\lambda u\ ;\ \lambda\in\R\}\) est la droite engendrée par \(u\).</li>
+<li>Dans \(\mathcal M_2(\R)\) : \(\Vect(I_2)\) est l'ensemble des matrices \(\begin{pmatrix}\lambda&amp;0\\0&amp;\lambda\end{pmatrix}\).</li>
+<li>Deux vecteurs non colinéaires de \(\R^3\) engendrent un <strong>plan</strong> passant par l'origine.</li>
+</ul>
+<div class="prof"><p class="lab">Conseil</p><p>Dès qu'un ensemble s'écrit comme un \(\Vect\), on sait que c'est un sous-espace vectoriel, sans rien redémontrer.</p></div><h3 class="exos-h">Vérifie que tu as compris</h3><article class="exo"><p class="exo-n">Exercice 1</p><div class="exo-q"><p>Dans \(\R^3\), soit \(u=(1,0,2)\) et \(v=(0,1,-1)\). Les vecteurs \(w=(2,3,1)\) et \(t=(1,1,0)\) appartiennent-ils à \(\Vect(u,v)\) ?</p></div><details class="tex2jax_ignore"><summary>Voir la correction</summary><div class="copie"><p class="lab">Correction</p><p>\(\lambda u+\mu v=(\lambda,\ \mu,\ 2\lambda-\mu)\).</p>
+<p>\(w\) : il faut \(\lambda=2\) et \(\mu=3\), et alors \(2\lambda-\mu=1\) : c'est bien la troisième coordonnée. Donc \(w=2u+3v\in\Vect(u,v)\).</p>
+<p>\(t\) : il faut \(\lambda=1\) et \(\mu=1\), et alors \(2\lambda-\mu=1\neq0\). Donc \(t\notin\Vect(u,v)\).</p></div><div class="prof"><p class="lab">Remarque</p><p>Être dans \(\Vect(u,v)\), c'est pouvoir s'écrire \(\lambda u+\mu v\).</p></div></details></article>

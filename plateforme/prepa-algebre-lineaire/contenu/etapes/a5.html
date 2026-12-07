@@ -1,0 +1,25 @@
+<p class="objectif">Savoir rédiger la méthode complète quand l'énoncé dit seulement « montrer que \(A\) est inversible et déterminer son inverse ».</p>
+
+<h3>L'idée</h3>
+<p>Si \(A\) est inversible, alors \(AX=B\) équivaut à \(X=A^{-1}B\). On résout donc le système \(AX=B\) avec des seconds membres <strong>quelconques</strong> \(a,b,c\). Si on trouve une solution unique, \(A\) est inversible, et les coefficients de \(a,b,c\) dans la solution sont les lignes de \(A^{-1}\).</p>
+<figure class="video"><video crossorigin="anonymous" controls preload="metadata" playsinline src="https://alsenytech.github.io/parcours-algebre-lineaire/videos/a5-inverse-systeme.mp4"><track kind="subtitles" srclang="fr" label="Français" src="https://alsenytech.github.io/parcours-algebre-lineaire/videos/a5-inverse-systeme.vtt"></video><figcaption><span class="tag">Vidéo</span> Inverser une matrice en résolvant un système, rédigé comme sur une copie <span class="dur">3 min 05</span></figcaption><p class="hint">Sur téléphone : passe la vidéo en plein écran et tourne l'écran.</p></figure><div class="copie"><p class="lab">Le modèle à connaître</p><p>Soit \(X=\begin{pmatrix}x\\y\\z\end{pmatrix}\) et \(B=\begin{pmatrix}a\\b\\c\end{pmatrix}\). <u>On résout le système \(AX=B\).</u></p>
+<p>\(AX=B\iff\{\ \dots\iff\{\ \dots\iff\begin{cases}x=\dots\\y=\dots\\z=\dots\end{cases}\)</p>
+<p>Pour tout \(B\), le système \(AX=B\) a une <u>unique</u> solution, <u>donc \(A\) est inversible</u>.</p>
+<p>De plus \(X=A^{-1}B\), donc \(A^{-1}=(\dots)\).</p></div>
+<h3>Exemple rédigé</h3>
+<p>Avec \(A=\begin{pmatrix}1&amp;1&amp;1\\1&amp;2&amp;1\\1&amp;1&amp;2\end{pmatrix}\).</p>
+<div class="copie"><p class="lab">Sur la copie</p><p>Soit \(X=\begin{pmatrix}x\\y\\z\end{pmatrix}\) et \(B=\begin{pmatrix}a\\b\\c\end{pmatrix}\). On résout le système \(AX=B\).</p>
+\[AX=B\iff\begin{cases}x+y+z=a\\x+2y+z=b\\x+y+2z=c\end{cases}\iff\begin{cases}x+y+z=a\\y=b-a&amp;L_2\leftarrow L_2-L_1\\z=c-a&amp;L_3\leftarrow L_3-L_1\end{cases}\iff\begin{cases}x=3a-b-c\\y=-a+b\\z=-a+c\end{cases}\]
+<p>Pour tout \(B\), le système \(AX=B\) a une unique solution, donc \(A\) est inversible. De plus \(X=A^{-1}B\), donc</p>
+\[A^{-1}=\begin{pmatrix}3&amp;-1&amp;-1\\-1&amp;1&amp;0\\-1&amp;0&amp;1\end{pmatrix}\]</div><div class="prof"><p class="lab">Ce qui rapporte les points</p><ul>
+<li>Entre deux systèmes on écrit \(\iff\), jamais « = ».</li>
+<li>On note l'opération à côté de chaque ligne modifiée.</li>
+<li>La phrase « unique solution, donc \(A\) est inversible » est celle qui répond à la question. Sans elle, on n'a rendu que des calculs.</li>
+<li>Vérification en dix secondes : ligne 1 de \(A\) × colonne 1 de \(A^{-1}\) doit donner 1. Ici \(3-1-1=1\).</li>
+</ul></div><h3 class="exos-h">Vérifie que tu as compris</h3><article class="exo"><p class="exo-n">Exercice 1</p><div class="exo-q"><p>Montre que \(A=\begin{pmatrix}1&amp;2\\1&amp;3\end{pmatrix}\) est inversible et détermine \(A^{-1}\) <strong>en résolvant un système</strong>.</p></div><details class="tex2jax_ignore"><summary>Voir la correction</summary><div class="copie"><p class="lab">Correction</p><p>Soit \(X=\begin{pmatrix}x\\y\end{pmatrix}\) et \(B=\begin{pmatrix}a\\b\end{pmatrix}\). On résout le système \(AX=B\).</p>
+\[AX=B\iff\begin{cases}x+2y=a\\x+3y=b\end{cases}\iff\begin{cases}x+2y=a\\y=b-a&amp;L_2\leftarrow L_2-L_1\end{cases}\iff\begin{cases}x=3a-2b\\y=-a+b\end{cases}\]
+<p>Pour tout \(B\), le système a une unique solution, donc \(A\) est inversible. De plus \(X=A^{-1}B\), donc \(A^{-1}=\begin{pmatrix}3&amp;-2\\-1&amp;1\end{pmatrix}\).</p></div><div class="prof"><p class="lab">Remarque</p><p>Vérification : \(1\times3+2\times(-1)=1\).</p></div></details></article><article class="exo"><p class="exo-n">Exercice 2</p><div class="exo-q"><p>Montre que \(A=\begin{pmatrix}1&amp;0&amp;-1\\1&amp;2&amp;-1\\2&amp;4&amp;-1\end{pmatrix}\) est inversible et détermine son inverse. <em>(C'est l'exercice 1 de l'évaluation.)</em></p></div><details class="tex2jax_ignore"><summary>Voir la correction</summary><div class="copie"><p class="lab">Correction</p><p>Soit \(X=\begin{pmatrix}x\\y\\z\end{pmatrix}\) et \(B=\begin{pmatrix}a\\b\\c\end{pmatrix}\). On résout le système \(AX=B\).</p>
+\[AX=B\iff\begin{cases}x-z=a\\x+2y-z=b\\2x+4y-z=c\end{cases}\iff\begin{cases}x-z=a\\2y=b-a&amp;L_2\leftarrow L_2-L_1\\4y+z=c-2a&amp;L_3\leftarrow L_3-2L_1\end{cases}\]
+\[\iff\begin{cases}x-z=a\\2y=b-a\\z=c-2b&amp;L_3\leftarrow L_3-2L_2\end{cases}\iff\begin{cases}x=a-2b+c\\y=-\frac12a+\frac12b\\z=-2b+c\end{cases}\]
+<p>Pour tout \(B\), le système a une unique solution, donc \(A\) est inversible. De plus \(X=A^{-1}B\), donc</p>
+\[A^{-1}=\begin{pmatrix}1&amp;-2&amp;1\\-\frac12&amp;\frac12&amp;0\\0&amp;-2&amp;1\end{pmatrix}\]</div></details></article>

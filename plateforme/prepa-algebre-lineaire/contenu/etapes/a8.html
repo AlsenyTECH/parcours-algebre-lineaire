@@ -1,0 +1,22 @@
+<p class="objectif">Savoir calculer \(A^n\) en trois étapes : polynôme annulateur, division euclidienne, puis on remplace \(x\) par \(A\).</p>
+
+<h3>Le principe</h3>
+<p>Un polynôme \(P\) est <strong>annulateur</strong> de \(A\) quand \(P(A)=0\) (la matrice nulle). Si \(P\) est de degré 2, la division euclidienne de \(x^n\) par \(P\) s'écrit</p>
+\[x^n=P(x)\,Q(x)+a_nx+b_n,\]
+<p>car le reste est de degré au plus 1. En remplaçant \(x\) par \(A\), le terme \(P(A)Q(A)\) disparaît et il reste \(A^n=a_nA+b_nI\). Pour trouver \(a_n\) et \(b_n\), on remplace \(x\) par les deux racines de \(P\) : on ne calcule jamais \(Q\).</p>
+<p>Cette méthode demande que \(P\) ait <strong>deux racines distinctes</strong> : elles donnent deux équations pour deux inconnues. Si \(P\) a une racine double, \(P(x)=(x-\lambda)^2\), alors \((A-\lambda I)^2=0\) : on pose \(N=A-\lambda I\) et on utilise le binôme de l'étape précédente.</p>
+<figure class="video"><video crossorigin="anonymous" controls preload="metadata" playsinline src="https://alsenytech.github.io/parcours-algebre-lineaire/videos/a8-polynome-annulateur.mp4"><track kind="subtitles" srclang="fr" label="Français" src="https://alsenytech.github.io/parcours-algebre-lineaire/videos/a8-polynome-annulateur.vtt"></video><figcaption><span class="tag">Vidéo</span> Calculer une puissance avec un polynôme annulateur (exercice 5 de l'évaluation) <span class="dur">4 min 17</span></figcaption><p class="hint">Sur téléphone : passe la vidéo en plein écran et tourne l'écran.</p></figure><div class="copie"><p class="lab">Le modèle à connaître</p><p><strong>1)</strong> \(A^2=\dots=\alpha A+\beta I\), donc \(P(x)=x^2-\alpha x-\beta\) est un polynôme annulateur de \(A\).</p>
+<p><strong>2)</strong> \(P(x)=(x-r_1)(x-r_2)\). \(P\) est de degré 2, donc il existe un polynôme \(Q\) et deux réels \(a_n,b_n\) tels que \(x^n=P(x)Q(x)+a_nx+b_n\).</p>
+<p>En \(x=r_1\) : \(r_1^{\,n}=a_nr_1+b_n\). En \(x=r_2\) : \(r_2^{\,n}=a_nr_2+b_n\). Donc \(a_n=\dots\) et \(b_n=\dots\)</p>
+<p><strong>3)</strong> On remplace \(x\) par \(A\) : \(A^n=P(A)Q(A)+a_nA+b_nI=a_nA+b_nI\) car \(P(A)=0\).</p></div><div class="prof"><p class="lab">Les points d'attention</p><ul>
+<li>Pour écrire \(A^2=\alpha A+\beta I\) : les coefficients hors diagonale donnent \(\alpha\), puis la diagonale donne \(\beta\).</li>
+<li>Attention aux signes en passant de \(A^2=\alpha A+\beta I\) au polynôme \(x^2-\alpha x-\beta\).</li>
+<li>Quand \(x\) devient \(A\), le nombre \(b_n\) devient \(b_nI\).</li>
+<li>Avant de remplacer, on vérifie que les deux racines sont différentes.</li>
+<li>Vérification : \(n=0\) donne \(I\), \(n=1\) donne \(A\).</li>
+</ul></div><h3 class="exos-h">Vérifie que tu as compris</h3><article class="exo"><p class="exo-n">Exercice 1</p><div class="exo-q"><p>Soit \(A=\begin{pmatrix}3&amp;1\\1&amp;3\end{pmatrix}\). <strong>a.</strong> Vérifie que \(A^2=6A-8I_2\) et déduis-en un polynôme annulateur \(P\). <strong>b.</strong> Détermine le reste de la division euclidienne de \(x^n\) par \(P\). <strong>c.</strong> Déduis-en \(A^n\).</p></div><details class="tex2jax_ignore"><summary>Voir la correction</summary><div class="copie"><p class="lab">Correction</p><p>a. \(A^2=\begin{pmatrix}10&amp;6\\6&amp;10\end{pmatrix}\) et \(6A-8I_2=\begin{pmatrix}18-8&amp;6\\6&amp;18-8\end{pmatrix}=\begin{pmatrix}10&amp;6\\6&amp;10\end{pmatrix}\). Donc \(A^2-6A+8I_2=0_2\) : \(P(x)=x^2-6x+8\) est un polynôme annulateur de \(A\).</p>
+<p>b. \(P(x)=(x-2)(x-4)\). \(P\) est de degré 2 : il existe \(Q\) et \(a_n,b_n\) tels que \(x^n=P(x)Q(x)+a_nx+b_n\).</p>
+<p>En \(x=2\) : \(2^n=2a_n+b_n\). En \(x=4\) : \(4^n=4a_n+b_n\). Par différence : \(2a_n=4^n-2^n\).</p>
+<p>Donc \(a_n=\dfrac{4^n-2^n}2\) et \(b_n=2^n-2a_n=2^{n+1}-4^n\). Le reste est \(a_nx+b_n\).</p>
+<p>c. On remplace \(x\) par \(A\) : \(A^n=P(A)Q(A)+a_nA+b_nI_2=a_nA+b_nI_2\) car \(P(A)=0_2\).</p>
+\[A^n=\frac12\begin{pmatrix}4^n+2^n&amp;4^n-2^n\\4^n-2^n&amp;4^n+2^n\end{pmatrix}\]</div><div class="prof"><p class="lab">Remarque</p><p>Vérification : \(n=0\) donne \(I_2\), \(n=1\) donne \(\frac12\begin{pmatrix}6&amp;2\\2&amp;6\end{pmatrix}=A\).</p></div></details></article>

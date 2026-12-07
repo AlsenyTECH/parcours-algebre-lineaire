@@ -1,0 +1,17 @@
+# Parcours migré depuis la plateforme par « moteur importer » (lot 4) : le texte des étapes est dans
+# contenu/etapes/, tel qu'il était ; les clés ne doivent plus changer (cles.lock).
+[parcours]
+titre = "Suites et fonctions (ECG1)"
+titre_long = "Suites et fonctions (ECG1)"
+description = "Suites, monotonie, récurrence et fonctions usuelles."
+auteur = "MathNexus"
+slug = "prepa-suites-fonctions"
+matiere = "Mathématiques"
+cycle = "prepa"
+theme = "Analyse"
+niveau = "ECG1"
+couverture_symbole = "uₙ₊₁"
+couverture_couleur = "#12408f"
+
+[site]
+url = "https://alsenytech.github.io/parcours-algebre-lineaire/"

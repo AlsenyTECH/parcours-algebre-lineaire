@@ -1,0 +1,36 @@
+<p class="objectif">Savoir montrer qu'une famille est libre, et savoir montrer qu'elle ne l'est pas.</p>
+
+<h3>La définition</h3>
+<div class="retenir"><p class="lab">À connaître par cœur</p><p>\((x_1,\dots,x_k)\) est une <strong>famille libre</strong> si la seule combinaison linéaire nulle est celle dont tous les coefficients sont nuls :</p>
+\[\lambda_1x_1+\dots+\lambda_kx_k=0_E\ \Longrightarrow\ \lambda_1=\dots=\lambda_k=0.\]
+<p>Une famille qui n'est pas libre est dite <strong>liée</strong>.</p></div>
+<p>L'idée : dans une famille libre, <strong>aucun vecteur n'est redondant</strong>. Une famille d'au moins deux vecteurs est liée exactement quand l'un de ses vecteurs est combinaison linéaire des autres. C'est le vecteur que la proposition III-18 permettait de retirer.</p>
+
+<h3>Les cas rapides</h3>
+<ul>
+<li><strong>Un seul vecteur</strong> : \((u)\) est libre \(\iff u\neq0_E\).</li>
+<li><strong>Deux vecteurs</strong> : \((u,v)\) est libre \(\iff u\) et \(v\) ne sont pas colinéaires.</li>
+<li>Une famille qui contient le <strong>vecteur nul</strong> est liée.</li>
+<li>Une sous-famille d'une famille libre est libre. Une sur-famille d'une famille liée est liée.</li>
+</ul>
+
+<h3>Méthode « la famille est libre »</h3>
+<p>Dans \(\R^3\), avec \(a=(1,1,0)\), \(b=(0,1,1)\) et \(c=(1,0,1)\).</p>
+<div class="copie"><p class="lab">Sur la copie</p><p>Soit \(\lambda,\mu,\nu\in\R\) <u>tels que</u> \(\lambda a+\mu b+\nu c=(0,0,0)\).</p>
+\[\lambda a+\mu b+\nu c=(0,0,0)\iff\begin{cases}\lambda+\nu=0\\\lambda+\mu=0\\\mu+\nu=0\end{cases}\iff\begin{cases}\lambda+\nu=0\\\mu-\nu=0&amp;L_2\leftarrow L_2-L_1\\\mu+\nu=0\end{cases}\iff\begin{cases}\lambda=0\\\mu=0\\\nu=0\end{cases}\]
+<p>Donc \(\lambda=\mu=\nu=0\). <u>Donc la famille \((a,b,c)\) est libre.</u></p></div>
+
+<h3>Méthode « la famille est liée »</h3>
+<p>Il suffit d'écrire <strong>une relation</strong> dont les coefficients ne sont pas tous nuls. Avec \(u=(1,2)\) et \(v=(2,4)\) :</p>
+\[2u-v=(2,4)-(2,4)=(0,0).\]
+<p>Les coefficients \(2\) et \(-1\) ne sont pas nuls, donc \((u,v)\) est liée.</p>
+<div class="prof"><p class="lab">Ce qui rapporte les points</p><ul>
+<li>On commence par « Soit \(\lambda,\mu,\nu\) <em>tels que</em> la combinaison est nulle ». On n'écrit pas « il existe ».</li>
+<li>C'est un système <strong>homogène</strong> : on cherche à montrer que sa seule solution est \((0,0,0)\).</li>
+<li>La conclusion reprend le mot de l'énoncé : « donc la famille est libre ».</li>
+<li>Pour « liée », une relation avec des nombres suffit. Écrire « les vecteurs sont liés » sans la relation ne rapporte rien.</li>
+</ul></div><h3 class="exos-h">Vérifie que tu as compris</h3><article class="exo"><p class="exo-n">Exercice 1</p><div class="exo-q"><p>Montre que \(\big((1,2),(3,1)\big)\) est une famille libre de \(\R^2\).</p></div><details class="tex2jax_ignore"><summary>Voir la correction</summary><div class="copie"><p class="lab">Correction</p><p>Soit \(\lambda,\mu\in\R\) tels que \(\lambda\,(1,2)+\mu\,(3,1)=(0,0)\).</p>
+\[\iff\begin{cases}\lambda+3\mu=0\\2\lambda+\mu=0\end{cases}\iff\begin{cases}\lambda+3\mu=0\\-5\mu=0&amp;L_2\leftarrow L_2-2L_1\end{cases}\iff\begin{cases}\lambda=0\\\mu=0\end{cases}\]
+<p>Donc \(\lambda=\mu=0\). Donc la famille \(\big((1,2),(3,1)\big)\) est libre.</p></div><div class="prof"><p class="lab">Remarque</p><p>Plus rapide ici : deux vecteurs non colinéaires forment une famille libre.</p></div></details></article><article class="exo"><p class="exo-n">Exercice 2</p><div class="exo-q"><p>Dans \(\R^3\), soit \(u=(1,0,1)\), \(v=(0,1,1)\) et \(w=(1,1,2)\). La famille \((u,v,w)\) est-elle libre ?</p></div><details class="tex2jax_ignore"><summary>Voir la correction</summary><div class="copie"><p class="lab">Correction</p><p>On remarque que \(w=u+v\), donc \(u+v-w=(0,0,0)\).</p><p>Les coefficients \(1,\ 1,\ -1\) ne sont pas tous nuls. Donc la famille \((u,v,w)\) est liée : elle n'est pas libre.</p></div></details></article><article class="exo"><p class="exo-n">Exercice 3</p><div class="exo-q"><p>Vrai ou faux ? Justifie.</p><p><strong>a.</strong> Une famille qui contient le vecteur nul est liée. <strong>b.</strong> Deux vecteurs non nuls forment toujours une famille libre. <strong>c.</strong> \((1,x,x^2)\) est une famille libre de \(\R_2[x]\).</p></div><details class="tex2jax_ignore"><summary>Voir la correction</summary><div class="copie"><p class="lab">Correction</p><p>a. Vrai : \(1\cdot0_E+0\cdot x_2+\dots+0\cdot x_k=0_E\), et le coefficient \(1\) n'est pas nul.</p>
+<p>b. Faux : \((1,2)\) et \((2,4)\) sont non nuls, mais \(2\,(1,2)-(2,4)=(0,0)\).</p>
+<p>c. Vrai : si \(a+bx+cx^2\) est le polynôme nul, alors tous ses coefficients sont nuls : \(a=b=c=0\).</p></div></details></article>

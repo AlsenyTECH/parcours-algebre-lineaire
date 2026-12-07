@@ -1,0 +1,18 @@
+<p class="objectif">Savoir résoudre un système homogène et écrire ses solutions sous la forme d'un \(\Vect\). C'est le pont vers la partie B.</p>
+
+<h3>Ce que c'est</h3>
+<p>Un système est <strong>homogène</strong> quand tous les seconds membres sont nuls : il s'écrit \(AX=0\). Il a <strong>toujours</strong> la solution \(X=0\), donc il n'est jamais impossible. Il n'y a que deux cas : soit \(X=0\) est la seule solution, soit il y a une infinité de solutions.</p>
+<p>Quand la matrice \(A\) est <strong>carrée</strong>, cela dit si elle est inversible :</p>
+<ul>
+<li>\(X=0\) est la seule solution \(\iff\) \(A\) est inversible ;</li>
+<li>il y a une infinité de solutions \(\iff\) \(A\) n'est pas inversible.</li>
+</ul>
+<p>Si le système n'a pas autant d'équations que d'inconnues, \(A\) n'est pas carrée et on ne parle pas d'inverse.</p>
+
+<h3>Exemple</h3>
+<p>Avec \(A=\begin{pmatrix}2&amp;-1&amp;1\\1&amp;0&amp;-1\\2&amp;-2&amp;1\end{pmatrix}\), résolvons \((A-3I_3)X=0\).</p>
+\[\begin{cases}-x-y+z=0\\x-3y-z=0\\2x-2y-2z=0\end{cases}\iff\begin{cases}y=0&amp;(L_2+L_1\text{ donne }-4y=0)\\z=x\end{cases}\]
+<p>Il reste une inconnue libre, \(x\). Les solutions sont les triplets \((x,0,x)=x\,(1,0,1)\) :</p>
+\[S=\{x\,(1,0,1)\ ;\ x\in\R\}=\Vect\big((1,0,1)\big).\]
+<p>Le système a des solutions non nulles, donc \(A-3I_3\) n'est pas inversible.</p>
+<div class="prof"><p class="lab">Conseil</p><p>Une inconnue libre donne un vecteur dans le \(\Vect\). Deux inconnues libres en donnent deux.</p></div><h3 class="exos-h">Vérifie que tu as compris</h3><article class="exo"><p class="exo-n">Exercice 1</p><div class="exo-q"><p>Résous le système homogène \(\begin{cases}x-y+z=0\\2x-y=0\end{cases}\) et écris l'ensemble des solutions sous la forme \(\Vect(w)\).</p></div><details class="tex2jax_ignore"><summary>Voir la correction</summary><div class="copie"><p class="lab">Correction</p><p>La ligne 2 donne \(y=2x\). Dans la ligne 1 : \(z=y-x=x\).</p><p>Les solutions sont les triplets \((x,2x,x)=x\,(1,2,1)\), \(x\in\R\). Donc \(S=\Vect\big((1,2,1)\big)\).</p></div></details></article><article class="exo"><p class="exo-n">Exercice 2</p><div class="exo-q"><p>La matrice \(A=\begin{pmatrix}1&amp;2\\2&amp;4\end{pmatrix}\) est-elle inversible ? Réponds en résolvant \(AX=0\).</p></div><details class="tex2jax_ignore"><summary>Voir la correction</summary><div class="copie"><p class="lab">Correction</p><p>\(AX=0\iff\begin{cases}x+2y=0\\2x+4y=0\end{cases}\iff x=-2y\). Par exemple \(X=\begin{pmatrix}-2\\1\end{pmatrix}\) est une solution non nulle.</p><p>Le système \(AX=0\) a une solution autre que \(X=0\), donc \(A\) n'est pas inversible.</p></div></details></article>
