@@ -1,0 +1,24 @@
+<p class="objectif">Comprendre l'idée d'espace vectoriel, connaître les exemples de référence et le lemme III-13.</p>
+
+<h3>L'idée</h3>
+<p>Un <strong>espace vectoriel</strong> \(E\) est un ensemble dans lequel on peut :</p>
+<ul>
+<li>additionner deux éléments : \(x+y\) est encore dans \(E\) ;</li>
+<li>multiplier un élément par un réel : \(\lambda\cdot x\) est encore dans \(E\) ;</li>
+<li>en calculant avec les règles habituelles (les huit règles de la définition III-12 : commutativité, associativité, vecteur nul, opposé, \(1\cdot x=x\), deux distributivités, \(\alpha\cdot(\beta\cdot x)=(\alpha\beta)\cdot x\)).</li>
+</ul>
+<p>Les éléments de \(E\) s'appellent des <strong>vecteurs</strong>, les réels des <strong>scalaires</strong>. Un vecteur n'est pas forcément une flèche : c'est un élément de l'ensemble.</p>
+
+<div class="table-wrap"><table>
+<thead><tr><th>L'espace \(E\)</th><th>Un vecteur, c'est…</th><th>Le vecteur nul \(0_E\)</th></tr></thead>
+<tbody>
+<tr><td>\(\R^n\)</td><td>un \(n\)-uplet \((x_1,\dots,x_n)\)</td><td>\((0,\dots,0)\)</td></tr>
+<tr><td>\(\R[x]\) ou \(\R_n[x]\)</td><td>un polynôme</td><td>le polynôme nul</td></tr>
+<tr><td>\(\mathcal M_{n,p}(\R)\)</td><td>une matrice</td><td>la matrice nulle</td></tr>
+<tr><td>\(\mathcal F(\R,\R)\)</td><td>une fonction</td><td>la fonction nulle \(x\mapsto0\)</td></tr>
+</tbody></table></div>
+
+<h3>Le lemme III-13</h3>
+<div class="retenir"><p class="lab">À connaître par cœur</p>\[\lambda\cdot x=0_E\iff\lambda=0\ \text{ ou }\ x=0_E\]</div>
+<p>Un produit « nombre × vecteur » est nul exactement quand l'un des deux est nul. La vidéo montre pourquoi, à partir des règles de calcul.</p>
+<figure class="video"><video crossorigin="anonymous" controls preload="metadata" playsinline src="https://alsenytech.github.io/parcours-algebre-lineaire/videos/b1-lemme.mp4"><track kind="subtitles" srclang="fr" label="Français" src="https://alsenytech.github.io/parcours-algebre-lineaire/videos/b1-lemme.vtt"></video><figcaption><span class="tag">Vidéo</span> Démonstration du lemme III-13 <span class="dur">3 min 27</span></figcaption><p class="hint">Sur téléphone : passe la vidéo en plein écran et tourne l'écran.</p></figure><h3 class="exos-h">Vérifie que tu as compris</h3><article class="exo"><p class="exo-n">Exercice 1</p><div class="exo-q"><p>Donne le vecteur nul de chacun des espaces vectoriels : \(\R^3\), \(\mathcal M_2(\R)\), \(\R_2[x]\), \(\mathcal F(\R,\R)\).</p></div><details class="tex2jax_ignore"><summary>Voir la correction</summary><div class="copie"><p class="lab">Correction</p><p>\(\R^3\) : \((0,0,0)\). \(\mathcal M_2(\R)\) : la matrice nulle \(\begin{pmatrix}0&amp;0\\0&amp;0\end{pmatrix}\).</p><p>\(\R_2[x]\) : le polynôme nul. \(\mathcal F(\R,\R)\) : la fonction nulle \(x\mapsto0\).</p></div></details></article><article class="exo"><p class="exo-n">Exercice 2</p><div class="exo-q"><p>Dans \(\R^2\), soit \(u=(1,-2)\) et \(v=(3,1)\). <strong>a.</strong> Calcule \(2u-v\). <strong>b.</strong> Pour quels réels \(\lambda\) a-t-on \(\lambda\cdot u=(0,0)\) ?</p></div><details class="tex2jax_ignore"><summary>Voir la correction</summary><div class="copie"><p class="lab">Correction</p><p>a. \(2u-v=(2,-4)-(3,1)=(-1,-5)\).</p><p>b. D'après le lemme III-13 : \(\lambda\cdot u=0\iff\lambda=0\) ou \(u=0\). Or \(u\neq(0,0)\), donc \(\lambda=0\).</p></div></details></article>

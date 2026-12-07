@@ -1,0 +1,17 @@
+# Parcours migré depuis la plateforme par « moteur importer » (lot 4) : le texte des étapes est dans
+# contenu/etapes/, tel qu'il était ; les clés ne doivent plus changer (cles.lock).
+[parcours]
+titre = "Algèbre linéaire (ECG1)"
+titre_long = "Algèbre linéaire (ECG1)"
+description = "Matrices, systèmes et espaces vectoriels, avec vidéos, exercices et évaluations."
+auteur = "MathNexus"
+slug = "prepa-algebre-lineaire"
+matiere = "Mathématiques"
+cycle = "prepa"
+theme = "Algèbre"
+niveau = "ECG1"
+couverture_symbole = "A·X = B"
+couverture_couleur = "#1c3bb0"
+
+[site]
+url = "https://alsenytech.github.io/parcours-algebre-lineaire/"

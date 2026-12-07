@@ -1,0 +1,19 @@
+<p class="objectif">Savoir conclure quand l'énoncé fait calculer \(A^2-\dots\) puis dit « en déduire que \(A\) est inversible ».</p>
+
+<h3>L'idée</h3>
+<p>On veut arriver à la forme \(A\times(\text{quelque chose})=I\). Ce « quelque chose » sera \(A^{-1}\). Pour cela on <strong>factorise \(A\)</strong>, puis on divise par le nombre qui est devant \(I\).</p>
+<div class="copie"><p class="lab">Le modèle à connaître</p><p>D'après la question précédente : \(A^2+\alpha A=\beta I\) (avec \(\beta\neq0\)).</p>
+<p>Donc \(A(A+\alpha I)=\beta I\), donc \(A\times\Big[\dfrac1\beta(A+\alpha I)\Big]=I\).</p>
+<p><u>Donc \(A\) est inversible</u> et \(A^{-1}=\dfrac1\beta(A+\alpha I)\).</p></div>
+<h3>Exemple rédigé</h3>
+<p>Avec \(A=\begin{pmatrix}1&amp;-1&amp;-1\\-1&amp;1&amp;-1\\-1&amp;-1&amp;1\end{pmatrix}\). <strong>a.</strong> Calculer \(A^2-A\). <strong>b.</strong> En déduire que \(A\) est inversible et déterminer \(A^{-1}\).</p>
+<div class="copie"><p class="lab">Sur la copie</p><p>a. \(A^2=\begin{pmatrix}3&amp;-1&amp;-1\\-1&amp;3&amp;-1\\-1&amp;-1&amp;3\end{pmatrix}\), donc \(A^2-A=\begin{pmatrix}2&amp;0&amp;0\\0&amp;2&amp;0\\0&amp;0&amp;2\end{pmatrix}\), soit \(A^2-A=2I_3\).</p>
+<p>b. D'après a., \(A^2-A=2I_3\), donc \(A(A-I_3)=2I_3\), donc \(A\times\Big[\dfrac12(A-I_3)\Big]=I_3\).</p>
+<p>Donc \(A\) est inversible et \(A^{-1}=\dfrac12(A-I_3)=\begin{pmatrix}0&amp;-\frac12&amp;-\frac12\\-\frac12&amp;0&amp;-\frac12\\-\frac12&amp;-\frac12&amp;0\end{pmatrix}\).</p></div><div class="prof"><p class="lab">Les pièges</p><ul>
+<li>On recopie le résultat de la question précédente <strong>avec son signe</strong>. Encadre-le quand tu le trouves.</li>
+<li>En factorisant, le « 1 » devient \(I_3\) : \(A^2-A=A(A-I_3)\). On n'écrit jamais \(A-1\).</li>
+<li>On vérifie toujours un coefficient de \(A\times A^{-1}\). Ici, ligne 1 × colonne 1 : \(0+\frac12+\frac12=1\).</li>
+</ul></div><h3 class="exos-h">Vérifie que tu as compris</h3><article class="exo"><p class="exo-n">Exercice 1</p><div class="exo-q"><p>Soit \(A=\begin{pmatrix}0&amp;1&amp;1\\1&amp;0&amp;1\\1&amp;1&amp;0\end{pmatrix}\). <strong>a.</strong> Calcule \(A^2-A\). <strong>b.</strong> Déduis-en que \(A\) est inversible et détermine \(A^{-1}\).</p></div><details class="tex2jax_ignore"><summary>Voir la correction</summary><div class="copie"><p class="lab">Correction</p><p>a. \(A^2=\begin{pmatrix}2&amp;1&amp;1\\1&amp;2&amp;1\\1&amp;1&amp;2\end{pmatrix}\), donc \(A^2-A=2I_3\).</p>
+<p>b. D'après a., \(A^2-A=2I_3\), donc \(A(A-I_3)=2I_3\), donc \(A\times\Big[\dfrac12(A-I_3)\Big]=I_3\).</p>
+<p>Donc \(A\) est inversible et \(A^{-1}=\dfrac12(A-I_3)=\begin{pmatrix}-\frac12&amp;\frac12&amp;\frac12\\\frac12&amp;-\frac12&amp;\frac12\\\frac12&amp;\frac12&amp;-\frac12\end{pmatrix}\).</p></div></details></article><article class="exo"><p class="exo-n">Exercice 2</p><div class="exo-q"><p>Soit \(A=\begin{pmatrix}3&amp;-1&amp;1\\2&amp;0&amp;2\\1&amp;-1&amp;3\end{pmatrix}\). On donne \(A^2-4A=-4I_3\). Déduis-en que \(A\) est inversible et détermine \(A^{-1}\). <em>(C'est l'exercice 3 de l'évaluation.)</em></p></div><details class="tex2jax_ignore"><summary>Voir la correction</summary><div class="copie"><p class="lab">Correction</p><p>\(A^2-4A=-4I_3\), donc \(A(A-4I_3)=-4I_3\), donc \(A\times\Big[-\dfrac14(A-4I_3)\Big]=I_3\).</p>
+<p>Donc \(A\) est inversible et \(A^{-1}=-\dfrac14(A-4I_3)=I_3-\dfrac14A=\begin{pmatrix}\frac14&amp;\frac14&amp;-\frac14\\-\frac12&amp;1&amp;-\frac12\\-\frac14&amp;\frac14&amp;\frac14\end{pmatrix}\).</p></div><div class="prof"><p class="lab">Remarque</p><p>Le piège est le signe : c'est \(-4I_3\), donc on divise par \(-4\). Vérification : ligne 1 de \(A\) × colonne 1 de \(A^{-1}\) : \(\frac34+\frac12-\frac14=1\).</p></div></details></article>

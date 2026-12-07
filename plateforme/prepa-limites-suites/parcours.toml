@@ -1,0 +1,17 @@
+# Parcours migré depuis la plateforme par « moteur importer » (lot 4) : le texte des étapes est dans
+# contenu/etapes/, tel qu'il était ; les clés ne doivent plus changer (cles.lock).
+[parcours]
+titre = "Limites de suites (ECG1)"
+titre_long = "Limites de suites (ECG1)"
+description = "Convergence, théorèmes de comparaison et suites de référence."
+auteur = "MathNexus"
+slug = "prepa-limites-suites"
+matiere = "Mathématiques"
+cycle = "prepa"
+theme = "Analyse"
+niveau = "ECG1"
+couverture_symbole = "lim uₙ"
+couverture_couleur = "#2a55c4"
+
+[site]
+url = "https://alsenytech.github.io/parcours-algebre-lineaire/"

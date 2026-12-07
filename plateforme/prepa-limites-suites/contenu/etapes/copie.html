@@ -1,0 +1,23 @@
+<p class="objectif">Rédiger une démonstration qui rapporte tous les points, et choisir le bon outil, en partie A comme en partie B.</p>
+<div class="retenir"><p class="lab">Les cinq réflexes</p><ol><li><strong>Commencer par « Soit \(\varepsilon&gt;0\) »</strong> (ou « Soit \(A\in\R\) » pour une limite infinie).</li>
+<li><strong>Traduire chaque hypothèse</strong> : « il existe \(n_0\) tel que pour tout \(n\geq n_0\)… ». Un rang par hypothèse, avec des noms différents (\(n_0,n_1,n_2\)).</li>
+<li><strong>Prendre le maximum des rangs</strong> : « Posons \(N=\max\{n_0,n_1\}\). Pour tout \(n\geq N\)… ».</li>
+<li><strong>Un rang est un entier naturel</strong> : partie entière, \(+1\), valeur absolue si besoin.</li>
+<li><strong>Ne pas écrire \(\lim u_n\)</strong> avant d'avoir montré que la limite existe.</li>
+<li><strong>Citer le théorème par son nom</strong> : « \(u\) est croissante et majorée, donc elle converge (théorème de la limite monotone) ».</li>
+<li><strong>Point fixe</strong> : écrire \(\ell=f(\ell)\) seulement après avoir montré que \(u\) converge, et en disant que \(f\) est continue en \(\ell\).</li></ol></div>
+<h3>Quel outil pour quelle question ?</h3>
+<div class="table-wrap"><table><thead><tr><th>La question</th><th>L'outil</th></tr></thead><tbody>
+<tr><td>« Montrer avec la définition que… »</td><td>\(\varepsilon\), \(n_0\) avec une partie entière</td></tr>
+<tr><td>Une limite de somme, produit, quotient sans FI</td><td>Les tableaux (IV-7 et cas général)</td></tr>
+<tr><td>Une forme indéterminée</td><td>Terme dominant, quantité conjuguée</td></tr>
+<tr><td>\(\sin\), \(\cos\), \((-1)^n\), \(\lfloor\ \rfloor\), une somme de \(n\) termes</td><td>Encadrement : gendarmes, ou IV-9 pour \(\pm\infty\)</td></tr>
+<tr><td>« Montrer que la suite ne converge pas »</td><td>Par l'absurde avec \(\varepsilon\), « non bornée donc divergente », ou deux sous-suites de limites différentes</td></tr>
+<tr><td>« Montrer que la suite converge », sans la valeur de la limite</td><td>Monotone et bornée : théorème de la limite monotone (IV-10)</td></tr>
+<tr><td>Une suite croissante dont on soupçonne qu'elle tend vers \(+\infty\)</td><td>Montrer qu'elle n'est pas majorée (souvent par l'absurde), puis IV-11</td></tr>
+<tr><td>Deux suites, l'une croissante, l'autre décroissante</td><td>Adjacentes : trois vérifications, puis IV-14</td></tr>
+<tr><td>\((-1)^n\) dans le terme général, une somme alternée</td><td>Termes pairs et impairs (IV-12)</td></tr>
+<tr><td>\(u_{n+1}=f(u_n)\)</td><td>Le plan en 5 temps : intervalle stable, monotonie, IV-10, point fixe</td></tr>
+<tr><td>\(x_n\) solution d'une équation \(f_n(x)=0\)</td><td>Théorème de la bijection, puis signe de \(f_{n+1}(x_n)\)</td></tr>
+</tbody></table></div>
+<div class="prof"><p class="lab">Gagner du temps</p><p>Les démonstrations de ce chapitre reviennent toutes au même squelette. Apprends par cœur ceux de l'unicité, du lemme IV-6, de la somme et des gendarmes en partie A, puis ceux de la limite monotone et des suites adjacentes en partie B : les autres s'en déduisent.</p></div>

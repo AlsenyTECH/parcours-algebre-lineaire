@@ -1,0 +1,12 @@
+<p class="objectif">Savoir trouver l'ensemble de définition d'une fonction et calculer une composée.</p>
+<h3>Le vocabulaire</h3>
+<p>Une fonction \(f:E\to F,\ x\mapsto f(x)\) associe à \(x\) son <strong>image</strong> \(f(x)\) ; \(x\) est un <strong>antécédent</strong> de \(f(x)\). L'<strong>image d'une partie</strong> \(A\) est \(f(A)=\{f(x)\ ;\ x\in A\}\). Par exemple, pour \(f(x)=\sqrt x\) : \(f([0,4])=[0,2]\).</p>
+<h3>Trouver l'ensemble de définition</h3>
+<p>On liste les contraintes :</p>
+<ul><li>un <strong>dénominateur</strong> ne s'annule pas ;</li><li>sous une <strong>racine carrée</strong>, la quantité est \(\geq0\) ;</li><li>dans un <strong>logarithme</strong>, la quantité est \(&gt;0\).</li></ul>
+<p>Exemple : \(f(x)=\sqrt{x-1}\) est définie sur \([1,+\infty[\), \(g(x)=\dfrac1{x-2}\) sur \(\R\setminus\{2\}\).</p>
+<h3>La composée</h3>
+<div class="retenir"><p class="lab">À connaître par cœur</p><p>\((g\circ f)(x)=g\big(f(x)\big)\) : on applique d'abord \(f\), puis \(g\).</p></div>
+<p>Avec \(f(x)=x^2\) et \(g(x)=x+1\) : \((g\circ f)(x)=x^2+1\), mais \((f\circ g)(x)=(x+1)^2\). En général \(g\circ f\neq f\circ g\).</p>
+<p>Deux exemples à retenir : \(\sqrt{x^2}=|x|\) pour tout réel \(x\), et \(\big(\sqrt x\big)^2=x\) seulement pour \(x\geq0\).</p>
+<h3 class="exos-h">Vérifie que tu as compris</h3><article class="exo"><p class="exo-n">Exercice 1</p><div class="exo-q"><p>Donne l'ensemble de définition de \(h(x)=\ln(3-x)\) et de \(k(x)=\sqrt{x^2-4}\).</p></div><details class="tex2jax_ignore"><summary>Voir la correction</summary><div class="copie"><p class="lab">Correction</p><p>\(h\) : il faut \(3-x&gt;0\), donc \(x&lt;3\) : \(D_h=]-\infty,3[\).</p><p>\(k\) : il faut \(x^2-4\geq0\iff(x-2)(x+2)\geq0\iff x\leq-2\) ou \(x\geq2\) : \(D_k=]-\infty,-2]\cup[2,+\infty[\).</p></div></details></article><article class="exo"><p class="exo-n">Exercice 2</p><div class="exo-q"><p>Soit \(f(x)=x+1\) et \(g(x)=x^2\). Calcule \(g\circ f\) et \(f\circ g\). Sont-elles égales ?</p></div><details class="tex2jax_ignore"><summary>Voir la correction</summary><div class="copie"><p class="lab">Correction</p><p>\((g\circ f)(x)=g(x+1)=(x+1)^2=x^2+2x+1\) et \((f\circ g)(x)=f(x^2)=x^2+1\).</p><p>Elles ne sont pas égales : par exemple en \(x=1\), on trouve 4 et 2.</p></div></details></article>

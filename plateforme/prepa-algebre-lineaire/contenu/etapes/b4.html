@@ -1,0 +1,15 @@
+<p class="objectif">Savoir écrire un sous-espace défini par des équations sous la forme d'un \(\Vect\), et retrouver une équation à partir d'un \(\Vect\).</p>
+<figure class="video"><video crossorigin="anonymous" controls preload="metadata" playsinline src="https://alsenytech.github.io/parcours-algebre-lineaire/videos/b4-equation-vect.mp4"><track kind="subtitles" srclang="fr" label="Français" src="https://alsenytech.github.io/parcours-algebre-lineaire/videos/b4-equation-vect.vtt"></video><figcaption><span class="tag">Vidéo</span> D'une équation vers un Vect, puis le chemin inverse <span class="dur">3 min 29</span></figcaption><p class="hint">Sur téléphone : passe la vidéo en plein écran et tourne l'écran.</p></figure>
+<h3>D'une équation vers un Vect : trois gestes</h3>
+<p>Avec \(F=\{(x,y,z)\in\R^3\ ;\ x+2y-z=0\}\).</p>
+<div class="copie"><p class="lab">Sur la copie</p><p><strong>1)</strong> J'exprime une inconnue avec les autres : \(z=x+2y\).</p>
+<p><strong>2)</strong> Je remplace : \((x,y,z)=(x,\ y,\ x+2y)\).</p>
+<p><strong>3)</strong> Je sépare les paramètres : \((x,\ y,\ x+2y)=x\,(1,0,1)+y\,(0,1,2)\).</p>
+<p>Donc \(F=\Vect\big((1,0,1),(0,1,2)\big)\).</p></div>
+<p>Deux paramètres libres donnent deux vecteurs. Avec deux équations (une intersection), on résout le système et il reste moins de paramètres.</p>
+
+<h3>D'un Vect vers une équation</h3>
+<p>Avec \(u=(1,1,0)\) et \(v=(1,0,1)\) : un vecteur \((x,y,z)\) est dans \(\Vect(u,v)\) s'il existe \(\lambda,\mu\) tels que</p>
+\[\begin{cases}x=\lambda+\mu\\y=\lambda\\z=\mu\end{cases}\]
+<p>On remplace \(\lambda=y\) et \(\mu=z\) dans la première ligne : \(x=y+z\). Donc \(\Vect(u,v)=\{(x,y,z)\in\R^3\ ;\ x-y-z=0\}\).</p>
+<div class="prof"><p class="lab">Conseil</p><p>L'écriture avec une équation et l'écriture avec un \(\Vect\) décrivent le même sous-espace. On passe de l'une à l'autre en résolvant un système.</p></div><h3 class="exos-h">Vérifie que tu as compris</h3><article class="exo"><p class="exo-n">Exercice 1</p><div class="exo-q"><p>Écris \(F=\{(x,y,z)\in\R^3\ ;\ x-y+2z=0\}\) sous la forme d'un sous-espace vectoriel engendré par deux vecteurs.</p></div><details class="tex2jax_ignore"><summary>Voir la correction</summary><div class="copie"><p class="lab">Correction</p><p>\((x,y,z)\in F\iff x=y-2z\iff(x,y,z)=(y-2z,\ y,\ z)=y\,(1,1,0)+z\,(-2,0,1)\).</p><p>Donc \(F=\Vect\big((1,1,0),(-2,0,1)\big)\).</p></div><div class="prof"><p class="lab">Remarque</p><p>Vérification : \(1-1+0=0\) et \(-2-0+2=0\).</p></div></details></article><article class="exo"><p class="exo-n">Exercice 2</p><div class="exo-q"><p>Dans \(\R^2\), donne une équation de la droite vectorielle \(\Vect\big((1,2)\big)\).</p></div><details class="tex2jax_ignore"><summary>Voir la correction</summary><div class="copie"><p class="lab">Correction</p><p>\((x,y)\in\Vect\big((1,2)\big)\iff\) il existe \(\lambda\) tel que \((x,y)=(\lambda,2\lambda)\iff y=2x\).</p><p>Donc \(\Vect\big((1,2)\big)=\{(x,y)\in\R^2\ ;\ y=2x\}\).</p></div></details></article>

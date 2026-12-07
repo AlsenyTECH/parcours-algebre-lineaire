@@ -1,0 +1,22 @@
+<p class="objectif">Savoir ce qu'est une matrice inversible, et connaître les résultats qui permettent de conclure.</p>
+
+<h3>La définition</h3>
+<div class="retenir"><p class="lab">À connaître par cœur</p><p>\(A\in\mathcal M_n(\R)\) est <strong>inversible</strong> s'il existe une matrice \(B\) telle que \(AB=BA=I_n\). On note \(B=A^{-1}\).</p>
+<p>En pratique, un seul côté suffit : <strong>si \(AB=I_n\), alors \(A\) est inversible et \(A^{-1}=B\)</strong>.</p></div>
+<h3>En taille 2, c'est immédiat</h3>
+<div class="retenir"><p class="lab">À connaître par cœur</p><p>\(\begin{pmatrix}a&amp;b\\c&amp;d\end{pmatrix}\) est inversible \(\iff ad-bc\neq0\), et alors son inverse est</p>\[\frac1{ad-bc}\begin{pmatrix}d&amp;-b\\-c&amp;a\end{pmatrix}\]</div>
+<h3>Le lien avec les systèmes</h3>
+<p>C'est la proposition III-11, celle qui permet de <em>prouver</em> qu'une matrice est inversible.</p>
+<div class="retenir"><p class="lab">À connaître par cœur</p><p>\(A\) est inversible \(\iff\) pour tout \(B\), le système \(AX=B\) a une <strong>unique</strong> solution \(\iff\) le système \(AX=0\) n'a que la solution \(X=0\).</p></div>
+<p>Enfin, pour un produit, l'ordre s'inverse : \((AB)^{-1}=B^{-1}A^{-1}\). La preuve tient en une ligne :</p>
+\[(AB)(B^{-1}A^{-1})=A(BB^{-1})A^{-1}=AI_nA^{-1}=AA^{-1}=I_n.\]
+
+<h3>Quelle méthode choisir pour trouver l'inverse ?</h3>
+<div class="table-wrap"><table>
+<thead><tr><th>L'énoncé dit…</th><th>Je fais…</th></tr></thead>
+<tbody>
+<tr><td>« Montrer que \(A\) est inversible et déterminer son inverse »</td><td>Je résous \(AX=B\) avec \(B\) quelconque (étape suivante).</td></tr>
+<tr><td>« Calculer \(A^2-\dots\) » puis « <strong>en déduire</strong> »</td><td>Je factorise \(A\) pour arriver à \(A\times(\dots)=I\) (étape d'après).</td></tr>
+<tr><td>Une matrice de taille 2</td><td>J'utilise \(ad-bc\).</td></tr>
+</tbody></table></div>
+<h3 class="exos-h">Vérifie que tu as compris</h3><article class="exo"><p class="exo-n">Exercice 1</p><div class="exo-q"><p>Les matrices \(M=\begin{pmatrix}2&amp;1\\5&amp;3\end{pmatrix}\) et \(P=\begin{pmatrix}2&amp;4\\1&amp;2\end{pmatrix}\) sont-elles inversibles ? Si oui, donne l'inverse.</p></div><details class="tex2jax_ignore"><summary>Voir la correction</summary><div class="copie"><p class="lab">Correction</p><p>\(M\) : \(ad-bc=2\times3-1\times5=1\neq0\), donc \(M\) est inversible et \(M^{-1}=\begin{pmatrix}3&amp;-1\\-5&amp;2\end{pmatrix}\).</p><p>\(P\) : \(ad-bc=2\times2-4\times1=0\), donc \(P\) n'est pas inversible.</p></div></details></article>

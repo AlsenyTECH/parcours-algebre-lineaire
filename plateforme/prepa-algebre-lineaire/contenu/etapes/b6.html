@@ -1,0 +1,20 @@
+<p class="objectif">Savoir ce qu'est une famille génératrice et savoir le démontrer sur un exemple.</p>
+<div class="retenir"><p class="lab">Définition III-17</p><p>\((x_1,\dots,x_k)\) est une <strong>famille génératrice</strong> de \(F\) si \(F=\Vect(x_1,\dots,x_k)\), c'est-à-dire si <strong>tout</strong> vecteur de \(F\) s'écrit \(\lambda_1x_1+\dots+\lambda_kx_k\).</p></div>
+<p>Avec une famille génératrice, on peut fabriquer tous les vecteurs de \(F\).</p>
+
+<h3>Les exemples à connaître</h3>
+<ul>
+<li>\(\big((1,0),(0,1)\big)\) engendre \(\R^2\), car \((x,y)=x\,(1,0)+y\,(0,1)\).</li>
+<li>\((1,x,x^2,\dots,x^n)\) engendre \(\R_n[x]\).</li>
+<li>Les matrices \(E_{i,j}\) engendrent \(\mathcal M_{n,p}(\R)\).</li>
+</ul>
+<figure class="video"><video crossorigin="anonymous" controls preload="metadata" playsinline src="https://alsenytech.github.io/parcours-algebre-lineaire/videos/b6-famille-generatrice.mp4"><track kind="subtitles" srclang="fr" label="Français" src="https://alsenytech.github.io/parcours-algebre-lineaire/videos/b6-famille-generatrice.vtt"></video><figcaption><span class="tag">Vidéo</span> Famille génératrice : définition, exemples et méthode <span class="dur">3 min 22</span></figcaption><p class="hint">Sur téléphone : passe la vidéo en plein écran et tourne l'écran.</p></figure>
+<h3>La méthode</h3>
+<p>Pour montrer que \(a=(0,1,1)\), \(b=(1,1,0)\), \(c=(1,1,1)\) engendrent \(\R^3\).</p>
+<div class="copie"><p class="lab">Sur la copie</p><p>Soit \((x,y,z)\in\R^3\). On cherche \(\lambda,\mu,\nu\) tels que \(\lambda a+\mu b+\nu c=(x,y,z)\).</p>
+\[\lambda a+\mu b+\nu c=(x,y,z)\iff\begin{cases}\mu+\nu=x\\\lambda+\mu+\nu=y\\\lambda+\nu=z\end{cases}\iff\begin{cases}\lambda=y-x\\\nu=x-y+z\\\mu=y-z\end{cases}\]
+<p>Le système a une solution <u>pour tout</u> \((x,y,z)\). <u>Donc \((a,b,c)\) est une famille génératrice de \(\R^3\).</u></p></div><div class="prof"><p class="lab">Conseil</p><p>On part d'un vecteur <em>quelconque</em>. Les inconnues sont \(\lambda,\mu,\nu\) ; les nombres \(x,y,z\) sont des données. Pour montrer qu'une famille n'est <em>pas</em> génératrice, il suffit d'un vecteur qu'on ne peut pas fabriquer.</p></div><h3 class="exos-h">Vérifie que tu as compris</h3><article class="exo"><p class="exo-n">Exercice 1</p><div class="exo-q"><p>Montre que \(\big((1,1),(1,-1)\big)\) est une famille génératrice de \(\R^2\).</p></div><details class="tex2jax_ignore"><summary>Voir la correction</summary><div class="copie"><p class="lab">Correction</p><p>Soit \((x,y)\in\R^2\). On cherche \(\lambda,\mu\) tels que \(\lambda\,(1,1)+\mu\,(1,-1)=(x,y)\).</p>
+\[\iff\begin{cases}\lambda+\mu=x\\\lambda-\mu=y\end{cases}\iff\begin{cases}\lambda=\frac{x+y}2\\\mu=\frac{x-y}2\end{cases}\]
+<p>Le système a une solution pour tout \((x,y)\). Donc \(\big((1,1),(1,-1)\big)\) est une famille génératrice de \(\R^2\).</p></div></details></article><article class="exo"><p class="exo-n">Exercice 2</p><div class="exo-q"><p>La famille \(\big((1,2),(2,4)\big)\) est-elle génératrice de \(\R^2\) ?</p></div><details class="tex2jax_ignore"><summary>Voir la correction</summary><div class="copie"><p class="lab">Correction</p><p>Non. Cherchons \(\lambda,\mu\) tels que \(\lambda\,(1,2)+\mu\,(2,4)=(0,1)\) :</p>
+\[\begin{cases}\lambda+2\mu=0\\2\lambda+4\mu=1\end{cases}\qquad L_2-2L_1\ :\ 0=1,\ \text{impossible.}\]
+<p>Le vecteur \((0,1)\) n'est pas combinaison linéaire de la famille : elle n'est pas génératrice de \(\R^2\).</p></div><div class="prof"><p class="lab">Remarque</p><p>Ici \((2,4)=2\,(1,2)\) : les deux vecteurs sont sur la même droite.</p></div></details></article><article class="exo"><p class="exo-n">Exercice 3</p><div class="exo-q"><p>Donne, sans démonstration, une famille génératrice de \(\R_2[x]\), puis de l'ensemble des matrices diagonales de \(\mathcal M_2(\R)\).</p></div><details class="tex2jax_ignore"><summary>Voir la correction</summary><div class="copie"><p class="lab">Correction</p><p>\(\R_2[x]\) : \((1,\ x,\ x^2)\).</p><p>Matrices diagonales : \(\begin{pmatrix}a&amp;0\\0&amp;d\end{pmatrix}=a\,E_{1,1}+d\,E_{2,2}\), donc \((E_{1,1},E_{2,2})\).</p></div></details></article>

@@ -1,0 +1,37 @@
+<p class="objectif">Savoir montrer qu'un ensemble est un sous-espace vectoriel, et savoir montrer qu'il n'en est pas un.</p>
+
+<h3>La définition</h3>
+<div class="retenir"><p class="lab">Définition III-14</p><p>\(F\) est un <strong>sous-espace vectoriel</strong> (s.e.v.) de \(E\) si :</p>
+<ol><li>\(F\subset E\) et \(F\) est non vide (en pratique : \(0_E\in F\)) ;</li>
+<li>pour tous \(x,y\in F\) et tout \(\lambda\in\R\) : \(\lambda\cdot x+y\in F\).</li></ol></div><figure class="video"><video crossorigin="anonymous" controls preload="metadata" playsinline src="https://alsenytech.github.io/parcours-algebre-lineaire/videos/b2-sev.mp4"><track kind="subtitles" srclang="fr" label="Français" src="https://alsenytech.github.io/parcours-algebre-lineaire/videos/b2-sev.vtt"></video><figcaption><span class="tag">Vidéo</span> Montrer qu'un ensemble est, ou n'est pas, un sous-espace vectoriel <span class="dur">3 min 52</span></figcaption><p class="hint">Sur téléphone : passe la vidéo en plein écran et tourne l'écran.</p></figure>
+<h3>Méthode « c'est un s.e.v. »</h3>
+<p>Avec \(F=\{(x,y,z)\in\R^3\ ;\ x+z=0\}\).</p>
+<div class="copie"><p class="lab">Sur la copie</p><p>• \((0,0,0)\in F\) car \(0+0=0\). Donc \(F\) est non vide.</p>
+<p>• Soit \(u=(x,y,z)\in F\), \(v=(x',y',z')\in F\) et \(\lambda\in\R\). On a \(x+z=0\) et \(x'+z'=0\).</p>
+<p>\(\lambda u+v=(\lambda x+x',\ \lambda y+y',\ \lambda z+z')\) et \((\lambda x+x')+(\lambda z+z')=\lambda(x+z)+(x'+z')=0\).</p>
+<p>Donc \(\lambda u+v\in F\). <u>Donc \(F\) est un sous-espace vectoriel de \(\R^3\).</u></p></div>
+<h3>Méthode « ce n'est pas un s.e.v. »</h3>
+<p>Un seul argument précis suffit.</p>
+<ul>
+<li><strong>Le vecteur nul n'est pas dedans.</strong> Pour \(G=\{(x,y)\ ;\ x+y=1\}\) : \((0,0)\notin G\) car \(0+0\neq1\).</li>
+<li><strong>Un contre-exemple avec des nombres.</strong> Pour \(H=\{(x,y)\ ;\ xy=0\}\) : \((1,0)\in H\) et \((0,1)\in H\), mais \((1,0)+(0,1)=(1,1)\notin H\).</li>
+</ul>
+
+<h3>Les réflexes</h3>
+<div class="table-wrap"><table>
+<thead><tr><th>La condition qui définit \(F\)</th><th>Verdict</th></tr></thead>
+<tbody>
+<tr><td>Équation linéaire avec second membre 0 : \(ax+by+cz=0\), \(f(0)=0\), \({}^tA=A\)</td><td><strong>Oui</strong>, c'est un s.e.v.</td></tr>
+<tr><td>« = constante non nulle » : \(x+y=1\), \(f(0)=2\)</td><td><strong>Non</strong> : le vecteur nul n'est pas dedans</td></tr>
+<tr><td>Inégalité : \(x\geq z\), \(f\) croissante</td><td><strong>Non</strong> : multiplier par \(-1\) fait sortir</td></tr>
+<tr><td>Produit ou carré : \(xy=0\), \(y=x^2\)</td><td><strong>Non</strong> en général : chercher un contre-exemple</td></tr>
+</tbody></table></div>
+<div class="prof"><p class="lab">Piège</p><p>Écrire « \(F\) n'est pas stable » sans donner les vecteurs ne rapporte aucun point. Il faut un contre-exemple avec des nombres.</p></div><h3 class="exos-h">Vérifie que tu as compris</h3><article class="exo"><p class="exo-n">Exercice 1</p><div class="exo-q"><p>Montre que \(F=\{(x,y,z)\in\R^3\ ;\ 2x-y+3z=0\}\) est un sous-espace vectoriel de \(\R^3\).</p></div><details class="tex2jax_ignore"><summary>Voir la correction</summary><div class="copie"><p class="lab">Correction</p><p>• \((0,0,0)\in F\) car \(2\times0-0+3\times0=0\). Donc \(F\) est non vide.</p>
+<p>• Soit \(u=(x,y,z)\in F\), \(v=(x',y',z')\in F\) et \(\lambda\in\R\). On a \(2x-y+3z=0\) et \(2x'-y'+3z'=0\).</p>
+<p>\(\lambda u+v=(\lambda x+x',\ \lambda y+y',\ \lambda z+z')\) et :</p>
+\[2(\lambda x+x')-(\lambda y+y')+3(\lambda z+z')=\lambda(2x-y+3z)+(2x'-y'+3z')=0.\]
+<p>Donc \(\lambda u+v\in F\). Donc \(F\) est un sous-espace vectoriel de \(\R^3\).</p></div></details></article><article class="exo"><p class="exo-n">Exercice 2</p><div class="exo-q"><p>Les ensembles suivants sont-ils des sous-espaces vectoriels de \(\R^2\) ? Justifie.</p><p>\(A=\{(x,y)\ ;\ y=x+1\}\) &nbsp; \(B=\{(x,y)\ ;\ y=x^2\}\) &nbsp; \(C=\{(x,y)\ ;\ x\geq0\}\)</p></div><details class="tex2jax_ignore"><summary>Voir la correction</summary><div class="copie"><p class="lab">Correction</p><p>\(A\) : \((0,0)\notin A\) car \(0\neq0+1\). Donc \(A\) n'est pas un s.e.v.</p>
+<p>\(B\) : \((1,1)\in B\) car \(1=1^2\). Mais \(2\cdot(1,1)=(2,2)\notin B\) car \(2\neq2^2\). Donc \(B\) n'est pas un s.e.v.</p>
+<p>\(C\) : \((1,0)\in C\) car \(1\geq0\). Mais \((-1)\cdot(1,0)=(-1,0)\notin C\). Donc \(C\) n'est pas un s.e.v.</p></div><div class="prof"><p class="lab">Remarque</p><p>D'abord le vecteur nul. S'il est dedans (\(B\) et \(C\)), on cherche un contre-exemple.</p></div></details></article><article class="exo"><p class="exo-n">Exercice 3</p><div class="exo-q"><p>Dans \(\mathcal M_2(\R)\) : \(F\) est l'ensemble des matrices \(\begin{pmatrix}a&amp;b\\c&amp;d\end{pmatrix}\) telles que \(a+d=0\), et \(G\) l'ensemble des matrices inversibles. Sont-ils des sous-espaces vectoriels ?</p></div><details class="tex2jax_ignore"><summary>Voir la correction</summary><div class="copie"><p class="lab">Correction</p><p>\(F\) : la matrice nulle est dans \(F\) (\(0+0=0\)). Soit \(M=\begin{pmatrix}a&amp;b\\c&amp;d\end{pmatrix}\) et \(M'=\begin{pmatrix}a'&amp;b'\\c'&amp;d'\end{pmatrix}\) dans \(F\), et \(\lambda\in\R\).</p>
+<p>Les coefficients diagonaux de \(\lambda M+M'\) sont \(\lambda a+a'\) et \(\lambda d+d'\), de somme \(\lambda(a+d)+(a'+d')=0\). Donc \(\lambda M+M'\in F\) : \(F\) est un s.e.v. de \(\mathcal M_2(\R)\).</p>
+<p>\(G\) : la matrice nulle n'est pas inversible, donc \(0\notin G\) : \(G\) n'est pas un s.e.v.</p></div></details></article>
