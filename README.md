@@ -7,7 +7,8 @@ Site : https://alsenytech.github.io/parcours-algebre-lineaire/
 
 - `index.html` : la page d'accueil, qui mène à chaque parcours
 - `algebre-lineaire.html` : le parcours Algèbre linéaire (22 étapes)
-- `videos/` : les 13 vidéos tutos
+- `videos/` : les vidéos tutos
+- `outils/video/` : la fabrique des vidéos (scripts `tutos/*.py`, tableau animé, narration Kokoro ou voix enregistrée calée par alignement DTW)
 - `assets/` : MathJax et les polices, pour que le site fonctionne aussi sans connexion
 
 ## Contenu
@@ -41,5 +42,5 @@ Page `limites.html` : 33 étapes.
 
 Page `probabilites.html` : 11 étapes pour l'instant.
 
-- **Partie A, univers, événements et probabilités** : test d'entrée (dénombrement), 7 étapes (univers et événements, systèmes complets, définition et règles de calcul, probabilité uniforme, tirages simultanés et successifs ; exercices C-90 à C-97 de la fiche corrigés en détail), deux évaluations chronométrées. Vidéos à venir.
+- **Partie A, univers, événements et probabilités** : test d'entrée (dénombrement), 7 étapes (univers et événements, systèmes complets, définition et règles de calcul, probabilité uniforme, tirages simultanés et successifs ; exercices C-90 à C-97 de la fiche corrigés en détail), deux évaluations chronométrées, 2 vidéos (démonstrations des règles de calcul, probabilité uniforme) ; vidéos de C-95 et C-96 à venir.
 - **À venir** : partie B (conditionnement, probabilités totales, Bayes, indépendance), C (variables aléatoires), D (espérance, variance), E (lois usuelles).

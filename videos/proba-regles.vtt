@@ -1,0 +1,325 @@
+WEBVTT
+
+1
+00:00:00.600 --> 00:00:05.106
+Bonjour ! Dans cette vidéo, on démontre les règles de calcul des probabilités,
+
+2
+00:00:05.106 --> 00:00:07.359
+en partant uniquement de la définition.
+
+3
+00:00:07.709 --> 00:00:12.687
+Une probabilité, c'est une fonction P, qui à chaque événement associe un nombre réel,
+
+4
+00:00:12.687 --> 00:00:14.327
+et qui vérifie trois règles.
+
+5
+00:00:14.677 --> 00:00:17.863
+Un : la probabilité d'un événement est toujours positive.
+
+6
+00:00:18.213 --> 00:00:21.942
+Deux : l'événement certain, oméga, a pour probabilité 1.
+
+7
+00:00:22.292 --> 00:00:27.681
+Trois : si A et B sont incompatibles, c'est-à-dire s'ils ne peuvent pas se produire en même
+
+8
+00:00:27.681 --> 00:00:32.183
+temps, alors la probabilité de A union B est la somme des deux probabilités.
+
+9
+00:00:32.533 --> 00:00:37.626
+Sur un dessin, A et B incompatibles, ce sont deux patates qui ne se touchent pas :
+
+10
+00:00:37.626 --> 00:00:40.421
+l'aire totale, c'est la somme des deux aires.
+
+11
+00:00:40.771 --> 00:00:43.148
+Et voici la seule idée de toute la vidéo :
+
+12
+00:00:43.148 --> 00:00:47.676
+pour calculer une probabilité, on découpe l'événement en morceaux incompatibles,
+
+13
+00:00:47.676 --> 00:00:49.374
+et on applique la règle trois.
+
+14
+00:00:50.324 --> 00:00:55.412
+Premier résultat : la probabilité de A barre est égale à 1 moins la probabilité de A.
+
+15
+00:00:55.762 --> 00:00:58.488
+Pour une issue, il y a deux possibilités :
+
+16
+00:00:58.488 --> 00:01:02.382
+soit elle est dans A, soit elle est hors de A, dans A barre.
+
+17
+00:01:02.732 --> 00:01:07.714
+Donc A et A barre sont incompatibles, et leur réunion est oméga tout entier.
+
+18
+00:01:08.064 --> 00:01:11.132
+On applique la règle trois, puis la règle deux :
+
+19
+00:01:11.132 --> 00:01:14.520
+P de A, plus P de A barre, égale P de oméga, égale 1.
+
+20
+00:01:14.870 --> 00:01:17.195
+Il reste à passer P de A de l'autre côté.
+
+21
+00:01:17.545 --> 00:01:24.075
+En prenant A égal à oméga, on obtient au passage que la probabilité de l'ensemble vide est nulle : 1 moins 1.
+
+22
+00:01:24.425 --> 00:01:28.708
+C'est cette formule qu'on utilise pour tous les « au moins un » :
+
+23
+00:01:28.708 --> 00:01:32.661
+on calcule la probabilité de « aucun », et on la retire à 1.
+
+24
+00:01:33.611 --> 00:01:40.705
+Deuxième résultat : si A est inclus dans B, alors la probabilité de A est inférieure ou égale à celle de B.
+
+25
+00:01:41.055 --> 00:01:45.953
+C'est intuitif : si chaque fois que A se produit, B se produit aussi,
+
+26
+00:01:45.953 --> 00:01:50.213
+B ne peut pas être moins probable que A. Mais démontrons-le.
+
+27
+00:01:50.563 --> 00:01:55.167
+On découpe B en deux morceaux : d'abord A, en bleu ;
+
+28
+00:01:55.167 --> 00:01:59.593
+puis ce qui est dans B mais pas dans A, en orange.
+
+29
+00:01:59.593 --> 00:02:03.488
+On le note B privé de A, ou B inter A barre.
+
+30
+00:02:03.838 --> 00:02:08.117
+Ces deux morceaux sont incompatibles, donc par la règle trois,
+
+31
+00:02:08.117 --> 00:02:11.292
+P de B égale P de A plus P de B inter A barre.
+
+32
+00:02:11.642 --> 00:02:15.040
+Or le second terme est positif, par la règle un.
+
+33
+00:02:15.040 --> 00:02:18.084
+Donc P de B est supérieur ou égal à P de A.
+
+34
+00:02:18.434 --> 00:02:25.247
+Conséquence : tout événement est inclus dans oméga, donc sa probabilité est inférieure ou égale à 1.
+
+35
+00:02:25.247 --> 00:02:28.109
+Une probabilité est toujours entre 0 et 1.
+
+36
+00:02:28.459 --> 00:02:32.812
+Garde ce réflexe : si tu trouves une probabilité négative ou plus grande que 1,
+
+37
+00:02:32.812 --> 00:02:34.521
+il y a une erreur quelque part.
+
+38
+00:02:35.471 --> 00:02:41.396
+Troisième résultat : P de A inter B barre, égale P de A moins P de A inter B.
+
+39
+00:02:41.746 --> 00:02:44.768
+On découpe A selon que B est réalisé ou non.
+
+40
+00:02:44.768 --> 00:02:47.446
+Le morceau commun, A inter B, en vert ;
+
+41
+00:02:47.446 --> 00:02:50.399
+et le reste de A, A inter B barre, en bleu.
+
+42
+00:02:50.749 --> 00:02:53.549
+Ces deux morceaux sont incompatibles.
+
+43
+00:02:53.549 --> 00:02:55.215
+La règle trois donne :
+
+44
+00:02:55.215 --> 00:02:59.378
+P de A égale P de A inter B, plus P de A inter B barre.
+
+45
+00:02:59.728 --> 00:03:02.897
+On isole P de A inter B barre, et c'est fini.
+
+46
+00:03:03.847 --> 00:03:07.899
+Et maintenant, la formule la plus utilisée : P de A union B.
+
+47
+00:03:08.249 --> 00:03:13.305
+D'abord, l'intuition. Si on colorie A, puis B, la partie commune reçoit deux couches de couleur :
+
+48
+00:03:13.305 --> 00:03:14.713
+elle est comptée deux fois.
+
+49
+00:03:14.713 --> 00:03:16.433
+Il faut donc la retirer une fois.
+
+50
+00:03:17.283 --> 00:03:18.727
+Maintenant, la preuve.
+
+51
+00:03:18.727 --> 00:03:22.205
+On découpe A union B en deux morceaux incompatibles :
+
+52
+00:03:22.205 --> 00:03:26.864
+B tout entier, en rouge, et ce qui est dans A mais pas dans B, en bleu.
+
+53
+00:03:27.214 --> 00:03:33.961
+Par la règle trois : P de A union B égale P de B, plus P de A inter B barre.
+
+54
+00:03:34.311 --> 00:03:41.539
+Et on vient de démontrer que P de A inter B barre, c'est P de A moins P de A inter B. On remplace.
+
+55
+00:03:41.889 --> 00:03:48.079
+Voilà la formule. Si A et B sont incompatibles, l'intersection est vide, sa probabilité est nulle,
+
+56
+00:03:48.079 --> 00:03:49.974
+et on retrouve la règle trois.
+
+57
+00:03:58.524 --> 00:04:06.781
+Correction : P de A inter B égale P de A plus P de B moins P de A union B,
+
+58
+00:04:06.781 --> 00:04:10.575
+soit 0,5 plus 0,4 moins 0,7 : 0,2.
+
+59
+00:04:11.525 --> 00:04:15.035
+Pour finir, l'exercice C quatre-vingt-treize :
+
+60
+00:04:15.035 --> 00:04:17.782
+la probabilité de A union B union C.
+
+61
+00:04:18.132 --> 00:04:20.627
+Si on ajoute simplement les trois probabilités,
+
+62
+00:04:20.627 --> 00:04:25.616
+les zones communes à deux événements sont comptées deux fois, et la zone centrale, trois fois.
+
+63
+00:04:25.966 --> 00:04:28.572
+On retire donc les trois intersections deux à deux.
+
+64
+00:04:28.572 --> 00:04:32.454
+Mais alors, la zone centrale, comptée trois fois, a été retirée trois fois :
+
+65
+00:04:32.454 --> 00:04:34.089
+elle n'est plus comptée du tout.
+
+66
+00:04:34.439 --> 00:04:35.862
+Il faut la rajouter une fois.
+
+67
+00:04:35.862 --> 00:04:37.188
+Voici la formule du crible.
+
+68
+00:04:37.538 --> 00:04:40.486
+Pour la démontrer, on pose D égal A union B,
+
+69
+00:04:40.486 --> 00:04:45.981
+et on applique deux fois la formule pour deux événements, avec la distributivité :
+
+70
+00:04:45.981 --> 00:04:48.863
+D inter C égale A inter C, union B inter C.
+
+71
+00:04:49.213 --> 00:04:52.321
+La rédaction complète est dans la correction de C quatre-vingt-treize,
+
+72
+00:04:52.321 --> 00:04:53.387
+à l'étape 4 du parcours.
+
+73
+00:04:54.337 --> 00:04:57.149
+Récapitulons. Toutes ces règles viennent de la même idée :
+
+74
+00:04:57.149 --> 00:05:00.349
+découper en morceaux incompatibles, puis appliquer la règle trois.
+
+75
+00:05:00.699 --> 00:05:04.073
+Le contraire : P de A barre égale 1 moins P de A.
+
+76
+00:05:04.423 --> 00:05:08.902
+Si A est inclus dans B, P de A est inférieur ou égal à P de B,
+
+77
+00:05:08.902 --> 00:05:12.153
+et une probabilité est toujours entre 0 et 1.
+
+78
+00:05:12.503 --> 00:05:16.913
+P de A inter B barre égale P de A moins P de A inter B.
+
+79
+00:05:17.263 --> 00:05:21.380
+Et la réunion : P de A, plus P de B, moins P de A inter B.
+
+80
+00:05:21.730 --> 00:05:24.345
+Entraîne-toi à refaire ces démonstrations de mémoire :
+
+81
+00:05:24.345 --> 00:05:26.718
+elles tombent en évaluation de cours. À bientôt !

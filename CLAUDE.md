@@ -17,7 +17,7 @@ Site statique (GitHub Pages), une page HTML par parcours, sans build. Sera conve
 | Limites (ch. IV) | A | publié | 9 |
 | Limites (ch. IV) | B (test d'entrée, b1–b8, 2 évaluations) | publié (calculs contrôlés par script, rendu contrôlé) | à faire |
 | Limites (ch. IV) | C (test d'entrée, c1–c6, 2 évaluations ; C-87 à C-89) | publié (calculs contrôlés par script, rendu contrôlé) | à faire |
-| Probabilités (ch. V) | A (test d'entrée at, a1–a7, 2 évaluations, copie ; C-90 à C-97) | publié (calculs contrôlés par script, rendu contrôlé) | à faire |
+| Probabilités (ch. V) | A (test d'entrée at, a1–a7, 2 évaluations, copie ; C-90 à C-97) | publié (calculs contrôlés par script, rendu contrôlé) | 2 (a3, a4), voix d'Alseny ; C-95 et C-96 scriptées |
 | Probabilités (ch. V) | B (conditionnement, C-98 à C-103), C (variables aléatoires, C-104), D (espérance, variance), E (lois usuelles, C-105 à C-112) | à écrire | — |
 
 ## Vidéos à faire pour la partie B
@@ -27,7 +27,13 @@ Limite monotone (IV-10), termes pairs et impairs (IV-12), suites adjacentes (IV-
 Définition des petits o et règles IV-17 (c3), suites équivalentes et IV-19/IV-22 (c4), règles IV-20 et les deux interdits (c5), équivalents usuels et exemples du cours (c6), exercice C-88.
 
 ## Vidéos à faire pour la partie A des probabilités
-Démonstrations de V-2 (a3), probabilité uniforme V-5 (a4), C-95 (mains de cartes, a6), C-96 « 3 cœurs et 2 rois » (le piège du roi de cœur, a7).
+Faites : `proba-regles` (a3, V-2 et crible), `proba-uniforme` (a4, V-5 et C-94). Scripts prêts et mis en page, narration à enregistrer : `outils/video/tutos/proba-cartes.py` (a6, C-95) et `proba-roi-de-coeur.py` (a7, C-96) ; elles s'insèrent au début de la correction de l'exercice (`python3 outils/video/integrer.py proba-cartes`).
+
+## Fabrique des vidéos (`outils/video/`)
+- Narration avec la voix d'Alseny (ElevenLabs, voix « ma voix 1 ») : `python3 tuto.py tutos/X.py --texte` donne le texte à lire, un paragraphe par réplique ; on le génère d'un seul tenant, puis `KOKORO_DIR=… python3 tuto.py tutos/X.py --voix narration.mp3` cale l'animation (alignement DTW sur une lecture Kokoro de référence, `pip install librosa kokoro-onnx soundfile`).
+- Sans `--voix` : voix de synthèse Kokoro (ff_siwis), à n'utiliser que si Alseny le demande.
+- `--brouillon DOSSIER` : une image par réplique pour contrôler la mise en page (texte à gauche jusqu'à x≈740, figures à droite).
+- Ne pas versionner `node_modules/` (`npm install` dans `outils/video`).
 
 ## Probabilités : conventions
 - Page `probabilites.html`, clé de progression `parcours-probabilites-etapes`. Macros MathJax `\Prob` (ℙ) et `\card`.
