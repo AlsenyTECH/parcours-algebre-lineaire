@@ -36,3 +36,10 @@ Page `limites.html` : 33 étapes.
 - **Partie A, limite d'une suite** : 10 étapes, 9 vidéos commentées, deux évaluations chronométrées.
 - **Partie B, théorèmes de convergence** : test d'entrée, 8 étapes (limite monotone, pairs et impairs, suites adjacentes, composition, suites récurrentes et implicites, exercices C-75 à C-86 de la fiche), deux évaluations chronométrées. Vidéos à venir.
 - **Partie C, comparaison de suites** : test d'entrée, 6 étapes (négligeabilité, croissances comparées, calcul avec les petits o, suites équivalentes, règles de calcul, équivalents usuels ; exercices C-87 à C-89 de la fiche corrigés en détail), deux évaluations chronométrées. Vidéos à venir.
+
+## Parcours Probabilités sur un univers fini (chapitre V)
+
+Page `probabilites.html` : 11 étapes pour l'instant.
+
+- **Partie A, univers, événements et probabilités** : test d'entrée (dénombrement), 7 étapes (univers et événements, systèmes complets, définition et règles de calcul, probabilité uniforme, tirages simultanés et successifs ; exercices C-90 à C-97 de la fiche corrigés en détail), deux évaluations chronométrées. Vidéos à venir.
+- **À venir** : partie B (conditionnement, probabilités totales, Bayes, indépendance), C (variables aléatoires), D (espérance, variance), E (lois usuelles).
