@@ -1,5 +1,7 @@
+# Insère les figures vidéo dans probabilites.html : python3 outils/video/integrer.py proba-cartes ...
 import subprocess, sys
-R='/home/user/parcours-algebre-lineaire/'
+import os
+R=os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..') + '/'
 def dur(n):
     d=float(subprocess.run(['ffprobe','-v','error','-show_entries','format=duration','-of','csv=p=0',R+'videos/'+n+'.mp4'],capture_output=True,text=True).stdout)
     return '%d min %02d'%(int(d)//60,int(d)%60)
