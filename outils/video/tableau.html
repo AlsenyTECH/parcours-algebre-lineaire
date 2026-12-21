@@ -21,6 +21,7 @@ body{background:#fbfcfe;font-family:Caveat,'DejaVu Sans',sans-serif;color:#1c3bb
 #scene{position:absolute;inset:0}
 .o{position:absolute;white-space:nowrap}
 .ec{font-weight:500;line-height:1.25}
+.code{font-family:'DejaVu Sans Mono',monospace;font-size:.85em;white-space:pre;font-weight:400}
 .ec .katex{font-size:.78em}
 .ec sub{font-size:.62em;vertical-align:-.25em;line-height:0}
 .bleu{color:#1c3bb0}.rouge{color:#bd1f2b}.vert{color:#0a7441}.gris{color:#7a849c}.noir{color:#1b2233}.orange{color:#b15c00}
@@ -68,7 +69,8 @@ const FOND = {rouge:'rgba(189,31,43,.22)', vert:'rgba(10,116,65,.22)', bleu:'rgb
 function tex(s, d){ const k = (d?'D':'I') + s; if (!KC.has(k)) KC.set(k, katex.renderToString(s, {displayMode: !!d, throwOnError: false, macros: {'\\P': '\\mathbb{P}', '\\card': '\\operatorname{card}'}})); return KC.get(k); }
 function esc(s){ return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;'); }
 // texte manuscrit avec des formules entre $…$
-function riche(s){ return String(s).split(/(\$[^$]*\$)/).map(x => x.startsWith('$') && x.length > 1 ? tex(x.slice(1, -1)) : esc(x)).join(''); }
+function riche(s){ return String(s).split(/(`[^`]*`|\$[^$]*\$)/).map(x => x.startsWith('`') && x.length > 1 ? '<span class="code">' + esc(x.slice(1, -1)) + '</span>'
+  : x.startsWith('$') && x.length > 1 ? tex(x.slice(1, -1)) : esc(x)).join(''); }
 function charger(plan){ PLAN = plan; document.getElementById('titre').textContent = plan.titre || ''; }
 function cl(p){ return Math.max(0, Math.min(1, p)); }
 function lisse(p){ return p<.5 ? 2*p*p : 1-Math.pow(-2*p+2,2)/2; }

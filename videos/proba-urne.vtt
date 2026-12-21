@@ -1,0 +1,245 @@
+WEBVTT
+
+1
+00:00:00.600 --> 00:00:04.744
+Bonjour ! Une urne contient cinq boules numérotées de un à cinq.
+
+2
+00:00:04.744 --> 00:00:07.981
+On en tire deux, l'une après l'autre, sans remise.
+
+3
+00:00:07.981 --> 00:00:12.383
+Quelle est la probabilité que la somme des deux numéros soit paire ?
+
+4
+00:00:12.733 --> 00:00:15.619
+Première étape, toujours : décrire une issue.
+
+5
+00:00:15.619 --> 00:00:17.863
+On tire une boule, puis une autre :
+
+6
+00:00:17.863 --> 00:00:21.646
+une issue, c'est le couple premier numéro, deuxième numéro.
+
+7
+00:00:21.646 --> 00:00:25.878
+Les deux numéros sont différents, puisqu'on ne remet pas la boule.
+
+8
+00:00:26.228 --> 00:00:31.210
+Dans le tableau, la ligne donne le premier numéro, la colonne le second.
+
+9
+00:00:31.210 --> 00:00:33.079
+La diagonale est interdite.
+
+10
+00:00:33.079 --> 00:00:35.916
+Il reste cinq fois quatre, vingt couples.
+
+11
+00:00:36.266 --> 00:00:38.918
+Les boules sont indiscernables au toucher :
+
+12
+00:00:38.918 --> 00:00:40.830
+chaque couple a la même chance.
+
+13
+00:00:40.830 --> 00:00:43.421
+On munit oméga de la probabilité uniforme.
+
+14
+00:00:43.771 --> 00:00:46.953
+Quand une somme de deux entiers est-elle paire ?
+
+15
+00:00:46.953 --> 00:00:48.942
+Quand ils ont la même parité :
+
+16
+00:00:48.942 --> 00:00:50.798
+deux impairs, ou deux pairs.
+
+17
+00:00:50.798 --> 00:00:53.052
+Impair plus pair, ça donne impair.
+
+18
+00:00:53.402 --> 00:00:55.608
+Deux impairs parmi un, trois, cinq :
+
+19
+00:00:55.608 --> 00:00:59.468
+trois choix pour le premier, deux pour le second : six couples.
+
+20
+00:00:59.818 --> 00:01:01.573
+Deux pairs parmi deux et quatre :
+
+21
+00:01:01.573 --> 00:01:03.009
+deux fois un, deux couples.
+
+22
+00:01:03.359 --> 00:01:05.189
+Huit couples favorables sur vingt :
+
+23
+00:01:05.189 --> 00:01:07.072
+la probabilité vaut deux cinquièmes.
+
+24
+00:01:08.022 --> 00:01:10.124
+Maintenant, une autre élève dit :
+
+25
+00:01:10.124 --> 00:01:12.099
+moi, je ne regarde pas l'ordre.
+
+26
+00:01:12.099 --> 00:01:15.857
+Une issue, pour moi, c'est la paire des deux numéros tirés.
+
+27
+00:01:15.857 --> 00:01:17.576
+Est-ce qu'elle a le droit ?
+
+28
+00:01:17.926 --> 00:01:20.808
+Oui. Il y a deux parmi cinq, dix paires.
+
+29
+00:01:20.808 --> 00:01:22.681
+Et les paires favorables :
+
+30
+00:01:22.681 --> 00:01:25.562
+deux impairs parmi trois, trois paires ;
+
+31
+00:01:25.562 --> 00:01:29.164
+deux pairs parmi deux, une paire. Quatre sur dix :
+
+32
+00:01:29.164 --> 00:01:30.893
+encore deux cinquièmes !
+
+33
+00:01:31.243 --> 00:01:34.131
+Pourquoi trouve-t-on la même chose ? Regarde :
+
+34
+00:01:34.131 --> 00:01:37.020
+la paire un, trois correspond à deux couples :
+
+35
+00:01:37.020 --> 00:01:39.029
+un puis trois, et trois puis un.
+
+36
+00:01:39.029 --> 00:01:41.164
+Et c'est pareil pour chaque paire.
+
+37
+00:01:41.514 --> 00:01:45.218
+Donc, en comptant avec l'ordre, tout est multiplié par deux :
+
+38
+00:01:45.218 --> 00:01:50.500
+les cas possibles, vingt au lieu de dix, et les cas favorables, huit au lieu de quatre.
+
+39
+00:01:50.500 --> 00:01:53.536
+Et dans le quotient, le facteur deux se simplifie.
+
+40
+00:01:53.886 --> 00:01:57.716
+La seule règle : compter de la même façon en haut et en bas.
+
+41
+00:01:57.716 --> 00:02:01.865
+Avec l'ordre partout, ou sans l'ordre partout. Jamais un mélange.
+
+42
+00:02:02.215 --> 00:02:06.398
+L'erreur classique, c'est de compter les favorables sans ordre, quatre,
+
+43
+00:02:06.398 --> 00:02:08.459
+et les possibles avec ordre, vingt.
+
+44
+00:02:08.459 --> 00:02:10.815
+On trouverait un cinquième : c'est faux.
+
+45
+00:02:11.765 --> 00:02:13.972
+Dernière question, avec deux lancers de dé :
+
+46
+00:02:13.972 --> 00:02:16.930
+quelle est la probabilité d'avoir au moins un numéro pair ?
+
+47
+00:02:17.280 --> 00:02:18.827
+Au moins un pair, c'est :
+
+48
+00:02:18.827 --> 00:02:21.734
+le premier est pair, ou le second, ou les deux.
+
+49
+00:02:21.734 --> 00:02:24.271
+Trois cas qui se chevauchent : compliqué.
+
+50
+00:02:24.621 --> 00:02:26.652
+Le contraire est bien plus simple :
+
+51
+00:02:26.652 --> 00:02:29.959
+aucun numéro pair, c'est-à-dire les deux numéros impairs.
+
+52
+00:02:29.959 --> 00:02:33.730
+Trois choix pour le premier, trois pour le second : neuf couples.
+
+53
+00:02:34.080 --> 00:02:38.156
+Donc la probabilité d'au moins un pair vaut un moins neuf trente-sixièmes : trois quarts.
+
+54
+00:02:38.506 --> 00:02:40.628
+Pourquoi le contraire marche si bien ?
+
+55
+00:02:40.628 --> 00:02:44.145
+Parce que au moins un est une réunion, avec des chevauchements,
+
+56
+00:02:44.145 --> 00:02:46.267
+alors que aucun est une intersection :
+
+57
+00:02:46.267 --> 00:02:48.165
+il suffit de multiplier les choix.
+
+58
+00:02:48.515 --> 00:02:50.114
+Et attention à l'erreur :
+
+59
+00:02:50.114 --> 00:02:52.032
+un demi plus un demi égale un.
+
+60
+00:02:52.032 --> 00:02:57.594
+On ne peut pas additionner, car premier pair et second pair ne sont pas incompatibles :
+
+61
+00:02:57.594 --> 00:03:00.279
+deux, quatre réalise les deux. À bientôt !

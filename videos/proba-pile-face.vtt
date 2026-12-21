@@ -1,0 +1,261 @@
+WEBVTT
+
+1
+00:00:00.600 --> 00:00:03.156
+Bonjour ! On lance une pièce n fois.
+
+2
+00:00:03.156 --> 00:00:07.203
+Avec dix lancers, il y a déjà mille vingt-quatre issues :
+
+3
+00:00:07.203 --> 00:00:08.978
+impossible de les lister.
+
+4
+00:00:08.978 --> 00:00:10.895
+Alors on change de méthode.
+
+5
+00:00:11.245 --> 00:00:13.489
+On se donne des événements briques :
+
+6
+00:00:13.489 --> 00:00:17.726
+P i, le i-ème lancer donne pile, et F i, le i-ème lancer donne face.
+
+7
+00:00:17.726 --> 00:00:22.088
+Et on construit tout le reste avec intersection, réunion et contraire.
+
+8
+00:00:22.438 --> 00:00:26.222
+Une issue, c'est une suite de piles et de faces.
+
+9
+00:00:26.222 --> 00:00:28.745
+Par exemple, avec cinq lancers :
+
+10
+00:00:28.745 --> 00:00:31.032
+face, face, pile, face, pile.
+
+11
+00:00:31.382 --> 00:00:35.947
+Cette issue réalise P trois et P cinq, et elle réalise F un, F deux et F quatre.
+
+12
+00:00:36.897 --> 00:00:39.816
+Premier événement : on n'obtient que des piles.
+
+13
+00:00:39.816 --> 00:00:43.232
+Autrement dit, pour tout i, le i-ème lancer donne pile.
+
+14
+00:00:43.582 --> 00:00:45.520
+Pourquoi une intersection ?
+
+15
+00:00:45.520 --> 00:00:51.192
+Parce qu'il faut P un, et P deux, et P trois, jusqu'à P n : tous en même temps.
+
+16
+00:00:51.192 --> 00:00:53.417
+Et le et, c'est l'intersection.
+
+17
+00:00:53.767 --> 00:00:56.788
+Deuxième : on obtient au moins un pile.
+
+18
+00:00:56.788 --> 00:00:59.577
+Il existe un rang i où l'on a pile :
+
+19
+00:00:59.577 --> 00:01:01.746
+P un, ou P deux, ou… ou P n.
+
+20
+00:01:01.746 --> 00:01:03.605
+Le ou, c'est la réunion.
+
+21
+00:01:03.955 --> 00:01:08.016
+Retiens : pour tout, c'est un long et, donc une intersection.
+
+22
+00:01:08.016 --> 00:01:11.079
+Il existe, c'est un long ou, donc une réunion.
+
+23
+00:01:12.029 --> 00:01:15.800
+Maintenant, exactement un pile. Erreur classique :
+
+24
+00:01:15.800 --> 00:01:17.761
+écrire la réunion des P i.
+
+25
+00:01:17.761 --> 00:01:20.250
+Mais ça, c'est au moins un pile :
+
+26
+00:01:20.250 --> 00:01:22.814
+pile, pile, face le réalise aussi.
+
+27
+00:01:23.164 --> 00:01:26.537
+Il faut dire que les autres lancers sont des faces.
+
+28
+00:01:26.537 --> 00:01:29.249
+Fixons d'abord le rang du pile, disons i.
+
+29
+00:01:29.249 --> 00:01:32.886
+Alors on veut P i, et F j pour tous les autres rangs j.
+
+30
+00:01:33.236 --> 00:01:35.448
+Avec trois lancers, ça donne trois issues :
+
+31
+00:01:35.448 --> 00:01:38.432
+pile au rang un, pile au rang deux, ou pile au rang trois.
+
+32
+00:01:38.782 --> 00:01:42.494
+Le rang du pile peut être n'importe lequel : il existe i.
+
+33
+00:01:42.494 --> 00:01:44.448
+Donc on fait la réunion sur i.
+
+34
+00:01:44.798 --> 00:01:45.942
+La méthode à retenir :
+
+35
+00:01:45.942 --> 00:01:49.373
+on fixe le rang, on écrit ce qui se passe à ce rang et aux autres,
+
+36
+00:01:49.373 --> 00:01:51.660
+puis on réunit sur tous les rangs possibles.
+
+37
+00:01:52.610 --> 00:01:59.266
+Événement E : le premier pile arrive au troisième lancer. Erreur fréquente : écrire juste P trois.
+
+38
+00:01:59.266 --> 00:02:04.360
+Mais pile, face, pile réalise P trois, et son premier pile est au rang un !
+
+39
+00:02:04.710 --> 00:02:07.473
+Premier pile au rang trois, ça veut dire :
+
+40
+00:02:07.473 --> 00:02:11.090
+face au rang un, face au rang deux, pile au rang trois.
+
+41
+00:02:11.090 --> 00:02:12.537
+Et après, peu importe.
+
+42
+00:02:12.887 --> 00:02:15.945
+Pourquoi ne rien écrire pour les lancers suivants ?
+
+43
+00:02:15.945 --> 00:02:18.582
+Parce que l'événement n'impose rien sur eux.
+
+44
+00:02:18.582 --> 00:02:21.880
+Ne rien écrire, c'est accepter toutes les possibilités.
+
+45
+00:02:22.830 --> 00:02:24.893
+Pour finir, les systèmes complets.
+
+46
+00:02:24.893 --> 00:02:26.289
+Prends les événements :
+
+47
+00:02:26.289 --> 00:02:32.359
+premier pile au rang un, au rang deux, et ainsi de suite jusqu'au rang n, et enfin : jamais de pile.
+
+48
+00:02:32.709 --> 00:02:39.034
+Quelle que soit l'issue, exactement un de ces événements est réalisé. Regarde :
+
+49
+00:02:39.034 --> 00:02:41.916
+pour face, pile, pile, c'est E deux.
+
+50
+00:02:41.916 --> 00:02:44.398
+Pour face, face, face, c'est N.
+
+51
+00:02:44.748 --> 00:02:48.620
+C'est la définition d'un système complet. Deux conditions. Un :
+
+52
+00:02:48.620 --> 00:02:50.771
+ils sont deux à deux incompatibles,
+
+53
+00:02:50.771 --> 00:02:54.704
+car le premier pile ne peut pas arriver à deux rangs différents.
+
+54
+00:02:55.054 --> 00:02:56.945
+Deux : leur réunion est oméga.
+
+55
+00:02:56.945 --> 00:03:00.915
+Soit il y a au moins un pile, et alors il y a un premier rang ;
+
+56
+00:03:00.915 --> 00:03:03.121
+soit il n'y en a aucun, et c'est N.
+
+57
+00:03:03.471 --> 00:03:04.751
+Pourquoi c'est utile ?
+
+58
+00:03:04.751 --> 00:03:07.950
+Un système complet, c'est une étude de cas bien faite :
+
+59
+00:03:07.950 --> 00:03:11.673
+on découpe tout l'univers en morceaux qui ne se chevauchent pas.
+
+60
+00:03:11.673 --> 00:03:15.338
+On s'en servira pour calculer des probabilités en additionnant.
+
+61
+00:03:23.888 --> 00:03:27.241
+Correction : non ! Pile puis face réalise les deux :
+
+62
+00:03:27.241 --> 00:03:29.176
+ils ne sont pas incompatibles.
+
+63
+00:03:29.176 --> 00:03:32.143
+Il faut toujours vérifier les deux conditions.
+
+64
+00:03:32.493 --> 00:03:38.463
+À retenir : pour tout donne une intersection, il existe donne une réunion, et un système complet,
+
+65
+00:03:38.463 --> 00:03:42.402
+c'est exactement un événement réalisé à chaque fois. À bientôt !
