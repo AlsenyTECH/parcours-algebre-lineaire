@@ -1,0 +1,313 @@
+WEBVTT
+
+1
+00:00:00.600 --> 00:00:02.031
+Bonjour ! On lance un dé.
+
+2
+00:00:02.031 --> 00:00:07.069
+Comment calculer la probabilité d'obtenir un nombre pair, si le dé n'est pas équilibré ?
+
+3
+00:00:07.419 --> 00:00:12.278
+Notons p un, p deux, jusqu'à p six, les probabilités de chaque face.
+
+4
+00:00:12.628 --> 00:00:16.794
+L'événement « obtenir un nombre pair », c'est l'ensemble 2, 4, 6.
+
+5
+00:00:16.794 --> 00:00:21.730
+C'est la réunion de trois événements élémentaires, deux à deux incompatibles.
+
+6
+00:00:22.080 --> 00:00:24.509
+Donc sa probabilité est la somme :
+
+7
+00:00:24.509 --> 00:00:26.938
+p deux, plus p quatre, plus p six.
+
+8
+00:00:27.288 --> 00:00:29.377
+C'est vrai pour n'importe quel événement :
+
+9
+00:00:29.377 --> 00:00:32.959
+il suffit de connaître la probabilité de chaque issue, et on additionne.
+
+10
+00:00:33.909 --> 00:00:36.054
+Mais ces nombres ne sont pas quelconques.
+
+11
+00:00:36.054 --> 00:00:39.141
+Chacun est positif, par la première règle des probabilités.
+
+12
+00:00:39.491 --> 00:00:44.661
+Et leur somme vaut 1, car les événements élémentaires forment un système complet :
+
+13
+00:00:44.661 --> 00:00:47.435
+à chaque lancer, une et une seule face sort.
+
+14
+00:00:47.785 --> 00:00:51.349
+Inversement, si on se donne des nombres positifs de somme 1,
+
+15
+00:00:51.349 --> 00:00:55.686
+il existe une et une seule probabilité qui donne ces valeurs aux issues :
+
+16
+00:00:55.686 --> 00:00:59.844
+pour un événement A, on additionne les p i des issues qui sont dans A.
+
+17
+00:01:00.794 --> 00:01:03.341
+Exemple : l'exercice C quatre-vingt-quatorze.
+
+18
+00:01:03.341 --> 00:01:08.437
+Un dé est truqué de sorte que la probabilité d'une face soit proportionnelle à son numéro.
+
+19
+00:01:08.437 --> 00:01:10.645
+Quelle est la probabilité d'obtenir 6 ?
+
+20
+00:01:10.995 --> 00:01:13.267
+Proportionnelle au numéro, ça veut dire :
+
+21
+00:01:13.267 --> 00:01:17.811
+il existe un nombre lambda tel que la probabilité de la face k soit lambda fois k.
+
+22
+00:01:18.161 --> 00:01:21.661
+Pour trouver lambda, on écrit que la somme des six probabilités vaut 1.
+
+23
+00:01:22.011 --> 00:01:23.966
+Lambda vaut un vingt-et-unième.
+
+24
+00:01:23.966 --> 00:01:26.551
+Tous les nombres lambda k sont positifs :
+
+25
+00:01:26.551 --> 00:01:28.190
+on a bien une probabilité.
+
+26
+00:01:28.540 --> 00:01:34.188
+Donc la probabilité d'obtenir 6 est six vingt-et-unièmes, c'est-à-dire deux septièmes.
+
+27
+00:01:34.538 --> 00:01:36.123
+C'est plus qu'un sixième :
+
+28
+00:01:36.123 --> 00:01:38.683
+normal, ce dé favorise les grands numéros.
+
+29
+00:01:38.683 --> 00:01:42.523
+Et attention, l'erreur classique, c'est de répondre un sixième,
+
+30
+00:01:42.523 --> 00:01:46.546
+en faisant « cas favorables sur cas possibles » avec un dé truqué.
+
+31
+00:01:55.096 --> 00:02:00.361
+Correction : deux lambda, plus quatre lambda, plus six lambda, soit douze vingt-et-unièmes,
+
+32
+00:02:00.361 --> 00:02:02.096
+c'est-à-dire quatre septièmes.
+
+33
+00:02:03.046 --> 00:02:04.883
+Cas particulier très important :
+
+34
+00:02:04.883 --> 00:02:06.261
+la probabilité uniforme.
+
+35
+00:02:06.261 --> 00:02:09.189
+Elle donne la même probabilité à toutes les issues.
+
+36
+00:02:09.189 --> 00:02:11.543
+On dit que les issues sont équiprobables.
+
+37
+00:02:11.893 --> 00:02:15.352
+Démontrons qu'il y en a une seule, et calculons-la.
+
+38
+00:02:15.352 --> 00:02:19.693
+Soit oméga un univers à n issues, et P une probabilité uniforme.
+
+39
+00:02:20.043 --> 00:02:23.678
+Les événements élémentaires forment un système complet,
+
+40
+00:02:23.678 --> 00:02:26.388
+donc la somme des n probabilités vaut 1 :
+
+41
+00:02:26.388 --> 00:02:29.031
+n fois p égale 1, donc p égale un sur n.
+
+42
+00:02:29.381 --> 00:02:31.168
+La valeur de p est imposée :
+
+43
+00:02:31.168 --> 00:02:34.039
+il y a donc au plus une probabilité uniforme.
+
+44
+00:02:34.039 --> 00:02:37.229
+Et un sur n est positif, de somme 1 : elle existe.
+
+45
+00:02:37.579 --> 00:02:42.561
+Pour un événement A, on additionne un sur n autant de fois qu'il y a d'issues dans A :
+
+46
+00:02:42.561 --> 00:02:45.283
+on obtient cardinal de A sur cardinal de oméga.
+
+47
+00:02:45.633 --> 00:02:47.031
+C'est la fameuse formule :
+
+48
+00:02:47.031 --> 00:02:49.936
+nombre de cas favorables, sur nombre de cas possibles.
+
+49
+00:02:50.886 --> 00:02:54.933
+Attention : cette formule n'est valable que si les issues sont équiprobables,
+
+50
+00:02:54.933 --> 00:02:56.931
+et il faut le justifier par l'énoncé :
+
+51
+00:02:56.931 --> 00:03:00.347
+dé équilibré, tirage au hasard, boules indiscernables au toucher.
+
+52
+00:03:00.697 --> 00:03:04.064
+Exemple : on lance deux dés équilibrés et on fait la somme.
+
+53
+00:03:04.064 --> 00:03:06.975
+Les sommes possibles vont de 2 à 12 : onze valeurs.
+
+54
+00:03:06.975 --> 00:03:09.543
+Est-ce que la somme 2 a une chance sur onze ?
+
+55
+00:03:09.893 --> 00:03:12.748
+Non ! Les onze sommes ne sont pas équiprobables.
+
+56
+00:03:12.748 --> 00:03:15.603
+Le bon univers, ce sont les trente-six couples :
+
+57
+00:03:15.603 --> 00:03:16.911
+premier dé, second dé.
+
+58
+00:03:16.911 --> 00:03:18.279
+Eux sont équiprobables.
+
+59
+00:03:18.629 --> 00:03:21.999
+La somme 2 n'est obtenue que par un seul couple : un, un.
+
+60
+00:03:21.999 --> 00:03:24.187
+Sa probabilité est un trente-sixième.
+
+61
+00:03:24.537 --> 00:03:27.491
+La somme 7 est obtenue par six couples, toute la diagonale.
+
+62
+00:03:27.491 --> 00:03:30.346
+Sa probabilité est six trente-sixièmes, soit un sixième :
+
+63
+00:03:30.346 --> 00:03:31.798
+six fois plus que la somme 2.
+
+64
+00:03:32.148 --> 00:03:35.525
+Même si les deux dés ont la même couleur, on les numérote dans sa tête,
+
+65
+00:03:35.525 --> 00:03:37.143
+et on travaille avec des couples :
+
+66
+00:03:37.143 --> 00:03:39.188
+c'est là que les issues sont équiprobables.
+
+67
+00:03:47.738 --> 00:03:50.028
+Correction : trois couples donnent 4 :
+
+68
+00:03:50.028 --> 00:03:51.835
+un trois, deux deux, trois un.
+
+69
+00:03:51.835 --> 00:03:55.389
+La probabilité est trois trente-sixièmes, soit un douzième.
+
+70
+00:03:56.339 --> 00:03:57.250
+Récapitulons.
+
+71
+00:03:57.600 --> 00:04:02.398
+Sur un univers fini, une probabilité est fixée par les probabilités des issues :
+
+72
+00:04:02.398 --> 00:04:04.377
+des nombres positifs, de somme 1.
+
+73
+00:04:04.727 --> 00:04:10.631
+Avec un dé truqué, on écrit la forme des probabilités, puis on utilise la somme égale à 1.
+
+74
+00:04:10.981 --> 00:04:12.557
+La probabilité uniforme :
+
+75
+00:04:12.557 --> 00:04:14.826
+cardinal de A sur cardinal de oméga,
+
+76
+00:04:14.826 --> 00:04:18.735
+uniquement si on a justifié que les issues sont équiprobables.
+
+77
+00:04:19.085 --> 00:04:21.586
+Dans la prochaine étape, on va beaucoup compter :
+
+78
+00:04:21.586 --> 00:04:24.802
+c'est là que le dénombrement devient indispensable. À bientôt !
