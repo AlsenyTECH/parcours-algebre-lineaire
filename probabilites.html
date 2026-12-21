@@ -1,0 +1,625 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Parcours Probabilités sur un univers fini</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<style>
+/* Polices et MathJax sont dans assets/ : le site fonctionne sans connexion. */
+@font-face{font-family:'Caveat';font-style:normal;font-weight:500;font-display:swap;src:url(assets/fonts/caveat-latin-500-normal.woff2) format('woff2')}
+@font-face{font-family:'Caveat';font-style:normal;font-weight:700;font-display:swap;src:url(assets/fonts/caveat-latin-700-normal.woff2) format('woff2')}
+@font-face{font-family:'Kalam';font-style:normal;font-weight:400;font-display:swap;src:url(assets/fonts/kalam-latin-400-normal.woff2) format('woff2')}
+@font-face{font-family:'Kalam';font-style:normal;font-weight:700;font-display:swap;src:url(assets/fonts/kalam-latin-700-normal.woff2) format('woff2')}
+@font-face{font-family:'Source Sans 3';font-style:normal;font-weight:400;font-display:swap;src:url(assets/fonts/source-sans-3-latin-400-normal.woff2) format('woff2')}
+@font-face{font-family:'Source Sans 3';font-style:normal;font-weight:600;font-display:swap;src:url(assets/fonts/source-sans-3-latin-600-normal.woff2) format('woff2')}
+@font-face{font-family:'Source Sans 3';font-style:normal;font-weight:700;font-display:swap;src:url(assets/fonts/source-sans-3-latin-700-normal.woff2) format('woff2')}
+/* Mise en page : un cahier de cours. Sommaire à gauche (les étapes dans l'ordre), une étape à la fois à droite.
+   Clair = page de cahier quadrillée (encre bleue, titres rouges, stylo vert du prof). Sombre = tableau noir et craies. */
+:root{
+  --paper:#f7f9fc; --surface:#ffffff; --ink:#1b2440; --muted:#586381; --line:#d6ddec; --grid:#e3e9f5;
+  --pen:#1c3bb0; --pen-bg:#eef2fd; --rouge:#bd1f2b; --rouge-bg:#fdf2f2; --prof:#0a7441; --prof-bg:#e9f5ee;
+  --btn-fg:#ffffff;
+  --f-body:'Source Sans 3',system-ui,-apple-system,'Segoe UI',sans-serif;
+  --f-hand:'Caveat','Segoe Print','Bradley Hand',cursive;
+  --f-prof:'Kalam','Comic Sans MS','Segoe Print',cursive;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --paper:#141d1a; --surface:#1b2723; --ink:#eef2ea; --muted:#a6b5ab; --line:#33453d; --grid:#22302b;
+    --pen:#a9c4ff; --pen-bg:#202d45; --rouge:#ff9d92; --rouge-bg:#372422; --prof:#8fe0ae; --prof-bg:#1e3329;
+    --btn-fg:#10201a; color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --paper:#141d1a; --surface:#1b2723; --ink:#eef2ea; --muted:#a6b5ab; --line:#33453d; --grid:#22302b;
+  --pen:#a9c4ff; --pen-bg:#202d45; --rouge:#ff9d92; --rouge-bg:#372422; --prof:#8fe0ae; --prof-bg:#1e3329;
+  --btn-fg:#10201a; color-scheme:dark;
+}
+*{box-sizing:border-box}
+[hidden]{display:none !important}
+html,body{height:100%}
+body{background:var(--paper);color:var(--ink);font-family:var(--f-body);font-size:17px;line-height:1.6;margin:0}
+a{color:var(--pen)}
+button{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--pen);outline-offset:2px}
+
+.app{display:grid;grid-template-columns:310px minmax(0,1fr);min-height:100%}
+
+/* ---------- sommaire ---------- */
+.side{background:var(--surface);border-right:1px solid var(--line);position:sticky;top:0;align-self:start;height:100vh;height:100dvh;overflow-y:auto;overscroll-behavior:contain;
+  padding-block:20px 28px;padding-left:max(18px,env(safe-area-inset-left,0px));padding-right:18px}
+.brand{font-family:var(--f-hand);font-weight:700;font-size:1.9rem;line-height:1.05;color:var(--rouge);margin:0 0 2px}
+.brand-sub{margin:0 0 14px;color:var(--muted);font-size:.92rem}
+.prog{margin:0 0 18px}
+.prog-bar{height:8px;border-radius:4px;background:var(--grid);overflow:hidden}
+.prog-fill{height:100%;width:0;background:var(--prof);transition:width .3s}
+.prog-txt{margin:6px 0 0;font-size:.88rem;color:var(--muted);font-variant-numeric:tabular-nums}
+.nav-part{margin:16px 0 6px;font-size:.78rem;letter-spacing:.07em;text-transform:uppercase;color:var(--muted);font-weight:700}
+.nav-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:2px}
+.nav-list a{display:grid;grid-template-columns:26px minmax(0,1fr);gap:8px;align-items:start;padding:7px 8px;border-radius:4px;text-decoration:none;color:var(--ink);font-size:.95rem;line-height:1.3}
+.nav-list a:hover{background:var(--pen-bg)}
+.nav-list a[aria-current="page"]{background:var(--pen-bg);color:var(--pen);font-weight:700}
+.nav-n{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;border:1.5px solid var(--line);font-size:.78rem;font-weight:700;color:var(--muted);font-variant-numeric:tabular-nums}
+.nav-list a.done .nav-n{background:var(--prof);border-color:var(--prof);color:var(--btn-fg)}
+
+/* ---------- barre mobile ---------- */
+.topbar{display:none}
+.scrim{display:none}
+
+/* ---------- étape ---------- */
+.main{min-width:0;padding-block:0 60px}
+.lesson{max-width:860px;margin:0 auto;padding-left:max(22px,env(safe-area-inset-left,0px));padding-right:max(22px,env(safe-area-inset-right,0px))}
+.lhead{padding:30px 0 16px;margin:0 0 6px;
+  background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:22px 22px;
+  border-bottom:2px solid var(--rouge)}
+.eyebrow{margin:0 0 4px;font-size:.84rem;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);font-weight:700;display:flex;gap:12px;flex-wrap:wrap;align-items:baseline}
+.eyebrow .meta{letter-spacing:0;text-transform:none;font-weight:600;color:var(--prof)}
+.lhead h2{font-family:var(--f-hand);font-weight:700;font-size:clamp(2.1rem,5.2vw,3rem);line-height:1.05;margin:0;color:var(--rouge);text-wrap:balance}
+.lbody{display:flex;flex-direction:column;gap:14px;padding-top:16px}
+.lbody > p,.lbody > ul,.lbody > ol{margin:0;max-width:70ch}
+.lbody ul,.lbody ol{padding-left:1.3em}
+.lbody li{margin:4px 0}
+.lbody h3{font-size:1.22rem;margin:14px 0 0;line-height:1.25;text-wrap:balance}
+.lead{font-size:1.15rem}
+.objectif{font-size:1.08rem;color:var(--muted);font-weight:600}
+.objectif::before{content:"Objectif : ";color:var(--pen);font-weight:700}
+
+mjx-container[display="true"]{overflow-x:auto;overflow-y:hidden;max-width:100%;padding:4px 0;margin:.5em 0 !important}
+mjx-container{color:inherit;position:relative}
+.table-wrap,.copie,.exo{position:relative}
+
+.lab{margin:0 0 6px;font-size:.78rem;letter-spacing:.07em;text-transform:uppercase;font-weight:700;font-family:var(--f-body)}
+.retenir{border:2px solid var(--rouge);border-radius:4px;background:var(--rouge-bg);padding:12px 16px}
+.retenir .lab{color:var(--rouge)}
+.retenir p,.retenir ul,.retenir ol{margin:6px 0}
+.retenir ul,.retenir ol{padding-left:1.3em}
+.prof{background:var(--prof-bg);border-radius:4px;padding:12px 16px;color:var(--prof);font-family:var(--f-prof);font-size:1rem;line-height:1.55}
+.prof .lab{color:var(--prof)}
+.prof p,.prof ul{margin:4px 0}
+.prof ul{padding-left:1.2em}
+.copie{border:1px solid var(--line);border-radius:3px;padding:14px 16px 12px;color:var(--pen);font-family:var(--f-hand);font-size:1.42rem;line-height:1.5;min-width:0;
+  background-color:var(--surface);
+  background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:22px 22px}
+.copie .lab{color:var(--muted)}
+.copie p{margin:4px 0}
+.copie mjx-container{font-size:.82em}
+.copie u{text-decoration-thickness:1.5px;text-underline-offset:3px}
+
+.video{margin:6px 0;display:flex;flex-direction:column;gap:6px}
+.video video{width:100%;max-width:100%;aspect-ratio:16/9;background:#101614;border-radius:4px;border:1px solid var(--line);display:block}
+.video figcaption{font-size:.95rem;color:var(--muted);display:flex;gap:8px;flex-wrap:wrap;align-items:baseline}
+.tag{font-size:.74rem;letter-spacing:.07em;text-transform:uppercase;font-weight:700;color:var(--btn-fg);background:var(--pen);padding:2px 7px;border-radius:3px}
+.dur{font-variant-numeric:tabular-nums}
+
+.table-wrap{overflow-x:auto;max-width:100%}
+table{border-collapse:collapse;width:100%;min-width:480px;font-size:.98rem}
+th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+th{background:var(--pen-bg);font-weight:700}
+
+.exos-h{border-top:1px solid var(--line);padding-top:18px;margin-top:18px !important}
+.exo{border:1px solid var(--line);border-radius:4px;background:var(--surface);padding:14px 16px;display:flex;flex-direction:column;gap:8px;min-width:0}
+.exo-n{margin:0;font-weight:700;color:var(--pen);font-size:.86rem;letter-spacing:.06em;text-transform:uppercase}
+.exo-q p{margin:4px 0}
+.exo details{display:flex;flex-direction:column;gap:10px}
+.exo summary{cursor:pointer;font-weight:700;color:var(--pen);padding:6px 0;width:max-content;max-width:100%}
+.exo details[open] summary{margin-bottom:8px}
+.exo details > * + *{margin-top:10px}
+
+.howto{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px}
+.howto > div{border:1px solid var(--line);border-radius:4px;background:var(--surface);padding:12px 14px}
+.howto p{margin:0}
+.howto .num{font-family:var(--f-hand);font-weight:700;font-size:2rem;line-height:1;color:var(--rouge);margin-bottom:4px}
+
+.chrono{border:2px solid var(--pen);border-radius:4px;background:var(--pen-bg);padding:14px 16px;display:flex;flex-direction:column;gap:6px;align-items:flex-start}
+.chrono-lab{margin:0;font-weight:700}
+.chrono-t{margin:0;font-size:3rem;line-height:1;font-weight:700;font-variant-numeric:tabular-nums;color:var(--pen)}
+.chrono-b{display:flex;gap:10px;flex-wrap:wrap}
+.chrono-end{margin:0;font-weight:700;color:var(--rouge)}
+
+.btn{border:1.5px solid var(--pen);background:var(--pen);color:var(--btn-fg);font-weight:700;padding:10px 16px;border-radius:4px;cursor:pointer;text-decoration:none;display:inline-block;line-height:1.2}
+.btn.ghost{background:transparent;color:var(--pen)}
+.btn[disabled]{opacity:.45;cursor:default}
+.pager{max-width:860px;margin:30px auto 0;padding-left:max(22px,env(safe-area-inset-left,0px));padding-right:max(22px,env(safe-area-inset-right,0px));display:flex;gap:12px;flex-wrap:wrap;justify-content:space-between;align-items:center}
+.pager .right{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+.done-note{color:var(--prof);font-weight:700;margin:0}
+.linkbtn{background:none;border:0;padding:4px 0;color:var(--muted);font-size:.88rem;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.linkbtn:hover{color:var(--pen)}
+.linkbtn.warn{color:var(--rouge);font-weight:700}
+.prog .linkbtn{margin-top:4px}
+.lesson{scroll-margin-top:70px;overflow-x:hidden;overflow-x:clip} /* le texte caché de MathJax pour lecteurs d'écran ne doit pas élargir la page */
+.video .hint{display:none;font-size:.88rem;color:var(--muted);margin:0}
+
+@media (max-width: 880px){
+  .app{display:block}
+  .topbar{display:flex;position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--surface);border-bottom:1px solid var(--line);
+    padding-block:8px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));gap:12px;align-items:center;justify-content:space-between}
+  body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--surface)}
+  .topbar .brand{font-size:1.45rem;margin:0}
+  .topbar .mini{font-size:.85rem;color:var(--muted);font-variant-numeric:tabular-nums;margin:0}
+  .side{position:fixed;inset:0 auto 0 0;width:min(88vw,330px);z-index:40;transform:translateX(-102%);transition:transform .22s;
+    /* align-self:start (utile sur ordinateur) empêchait le panneau de prendre la hauteur de l'écran : il ne défilait plus */
+    align-self:auto;height:100%;height:100dvh;max-height:100dvh;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;
+    padding-top:calc(18px + env(safe-area-inset-top,0px));padding-bottom:calc(24px + env(safe-area-inset-bottom,0px))}
+  .side.open{transform:none;box-shadow:0 0 40px rgba(0,0,0,.35)}
+  .scrim{display:block;position:fixed;inset:0;z-index:30;background:rgba(10,16,30,.45)}
+  .lesson,.pager{padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+  .lhead{padding-top:20px}
+  body{font-size:16.5px}
+  .copie{font-size:1.3rem;padding:12px 12px 10px}
+  .pager .btn{flex:1 1 auto;text-align:center}
+  .video .hint{display:block}
+}
+@media (prefers-reduced-motion: reduce){.side,.prog-fill{transition:none}}
+pre.code{margin:.6em 0;padding:12px 14px;background:var(--surface);border:1px solid var(--line);border-radius:10px;overflow-x:auto;font-size:.92rem;line-height:1.45}
+pre.code code,.prof code{font-family:ui-monospace,Menlo,Consolas,monospace}
+</style>
+</head>
+<body>
+
+
+<div class="app">
+  <div class="topbar">
+    <button type="button" class="btn ghost" id="menu-btn" aria-controls="side" aria-expanded="false">Sommaire</button>
+    <p class="brand">Probabilités</p>
+    <p class="mini" id="mini-prog"></p>
+  </div>
+  <div class="scrim" id="scrim" hidden></div>
+
+  <nav class="side" id="side" aria-label="Sommaire du parcours">
+    <p class="brand">Parcours Probabilités</p>
+    <p class="brand-sub">Chapitre V · ECG 1</p>
+    <p class="brand-sub"><a href="index.html">← Tous les parcours</a></p>
+    <div class="prog">
+      <div class="prog-bar"><div class="prog-fill" id="prog-fill"></div></div>
+      <p class="prog-txt" id="prog-txt"></p>
+      <button type="button" class="linkbtn" id="reset" hidden>Remettre ma progression à zéro</button>
+    </div>
+    <div id="nav"></div>
+  </nav>
+
+  <main class="main" id="main">
+<section class="lesson" id="accueil" data-part="" data-title="Comment utiliser ce parcours" hidden><header class="lhead"><p class="eyebrow">Bienvenue</p><h2>Comment utiliser ce parcours</h2></header><div class="lbody">
+<p class="lead">Ce parcours reprend le chapitre V, <strong>Probabilités sur un univers fini</strong>, dans l'ordre où il faut l'apprendre. On commence par le vocabulaire et les calculs, avec des dés, des pièces et des cartes, avant de passer aux conditionnements et aux variables aléatoires.</p>
+<div class="howto">
+  <div><p class="num">1</p><p><strong>Lis l'explication.</strong> Les encadrés rouges sont à connaître par cœur.</p></div>
+  <div><p class="num">2</p><p><strong>Refais les exemples</strong> sur ta feuille avant de lire la rédaction proposée.</p></div>
+  <div><p class="num">3</p><p><strong>Fais les exercices sur une feuille</strong>, puis ouvre la correction et compare ligne à ligne.</p></div>
+  <div><p class="num">4</p><p><strong>Coche l'étape</strong> avec le bouton du bas. Ta progression est gardée sur cet appareil.</p></div>
+</div>
+<h3>Le plan</h3>
+<p><strong>Partie A, univers, événements et probabilités</strong> (un test d'entrée, 7 étapes et 2 évaluations) : le vocabulaire des événements, les systèmes complets, la définition d'une probabilité et ses règles de calcul, la probabilité uniforme, puis trois grands types de calculs par dénombrement : tirages simultanés, tirages successifs, lancers de dés. Exercices C-90 à C-97 de la fiche corrigés en détail.</p>
+<p><strong>Pour finir</strong> : ce que le correcteur attend sur une copie de probabilités. Chaque évaluation suit le format du lundi : 15 minutes, notée sur 20.</p>
+<p><strong>À venir</strong> : partie B (probabilités conditionnelles, probabilités totales, Bayes, indépendance), partie C (variables aléatoires et lois), partie D (espérance et variance), partie E (lois usuelles).</p>
+<div class="prof"><p class="lab">Le mot du prof</p><p>En probabilités, la moitié des points se gagne <strong>avant</strong> le moindre calcul : dire quel est l'univers, nommer les événements avec des lettres, justifier qu'on est dans une situation d'équiprobabilité. Les calculs viennent ensuite, et ce sont surtout des dénombrements. Prends l'habitude de tout écrire, même quand le résultat te paraît évident.</p></div></div></section>
+
+<section class="lesson" id="at" data-part="Partie A · Univers, événements, probabilités" data-title="Test d'entrée : dénombrer" hidden><header class="lhead"><p class="eyebrow">Partie A · Univers, événements, probabilités · Étape 1 sur 11<span class="meta">6 min</span></p><h2>Test d'entrée : dénombrer</h2></header><div class="lbody">
+<p class="objectif">Vérifier en 6 minutes que tu sais compter : listes, arrangements, combinaisons. Toute la partie A en dépend.</p>
+<p class="lead">Six questions rapides. Réponds sur ta feuille <strong>avant</strong> d'ouvrir les réponses.</p>
+<div class="prof"><p class="lab">Comment lire ton résultat</p><p>5 ou 6 bonnes réponses : passe à l'étape suivante. Une erreur aux questions 2, 3 ou 4 : relis les trois réponses ensemble, car toute la partie A repose sur la différence entre « l'ordre compte » et « l'ordre ne compte pas », et entre « avec répétition » et « sans répétition ».</p></div>
+<div class="retenir"><p class="lab">Rappel : les trois façons de choisir \(p\) objets parmi \(n\)</p><ul><li><strong>Ordre, répétitions permises</strong> (\(p\)-listes) : \(n^p\).</li><li><strong>Ordre, sans répétition</strong> (arrangements, \(p\leq n\)) : \(n(n-1)\cdots(n-p+1)=\dfrac{n!}{(n-p)!}\).</li><li><strong>Sans ordre, sans répétition</strong> (parties à \(p\) éléments, combinaisons) : \(\dbinom np=\dfrac{n!}{p!\,(n-p)!}\).</li></ul></div>
+<h3 class="exos-h">Vérifie que tu as compris</h3>
+<article class="exo"><p class="exo-n">Question 1</p><div class="exo-q"><p>Un ensemble \(E\) a \(n\) éléments. Combien a-t-il de parties ?</p></div><details class="tex2jax_ignore"><summary>Voir la réponse</summary><div class="copie"><p class="lab">Réponse</p><p>\(\card\big(\mathcal P(E)\big)=2^n\). Pour fabriquer une partie, on décide pour chacun des \(n\) éléments s'il est dedans ou non : 2 choix, \(n\) fois.</p></div><div class="prof"><p class="lab">Pourquoi c'est utile ici</p><p>Un univers à \(n\) issues a donc \(2^n\) événements. Avec un dé, \(2^6=64\) événements, de \(\emptyset\) à \(\Omega\).</p></div></details></article>
+<article class="exo"><p class="exo-n">Question 2</p><div class="exo-q"><p>On lance trois fois un dé à six faces et on note la liste des résultats. Combien y a-t-il de listes possibles ?</p></div><details class="tex2jax_ignore"><summary>Voir la réponse</summary><div class="copie"><p class="lab">Réponse</p><p>\(6^3=216\). L'ordre compte (\((1,2,5)\neq(5,2,1)\)) et un même numéro peut revenir : ce sont des 3-listes de \([\![1,6]\!]\).</p></div></details></article>
+<article class="exo"><p class="exo-n">Question 3</p><div class="exo-q"><p>Dix coureurs font une course. Combien y a-t-il de podiums possibles (or, argent, bronze) ?</p></div><details class="tex2jax_ignore"><summary>Voir la réponse</summary><div class="copie"><p class="lab">Réponse</p><p>\(10\times9\times8=720\). L'ordre compte, et un coureur ne peut pas avoir deux médailles : ce sont des arrangements de 3 coureurs parmi 10.</p></div></details></article>
+<article class="exo"><p class="exo-n">Question 4</p><div class="exo-q"><p>Combien y a-t-il de façons de choisir 3 délégués dans un groupe de 8 personnes ?</p></div><details class="tex2jax_ignore"><summary>Voir la réponse</summary><div class="copie"><p class="lab">Réponse</p><p>\(\dbinom83=\dfrac{8\times7\times6}{3\times2\times1}=56\). L'ordre ne compte pas (les trois délégués ont le même rôle) et on ne choisit pas deux fois la même personne : ce sont des parties à 3 éléments.</p></div><div class="prof"><p class="lab">Le lien avec la question 3</p><p>Chaque groupe de 3 peut être rangé de \(3!=6\) façons. Donc nombre d'arrangements \(=6\times\) nombre de parties : \(8\times7\times6=6\times56\). C'est exactement la formule \(\binom np=\dfrac{n(n-1)\cdots(n-p+1)}{p!}\).</p></div></details></article>
+<article class="exo"><p class="exo-n">Question 5</p><div class="exo-q"><p>Un jeu de 32 cartes contient 4 as. Combien y a-t-il de mains de 5 cartes <strong>sans aucun as</strong> ?</p></div><details class="tex2jax_ignore"><summary>Voir la réponse</summary><div class="copie"><p class="lab">Réponse</p><p>\(\dbinom{28}5=98\,280\). Une main sans as, c'est 5 cartes choisies parmi les \(32-4=28\) cartes qui ne sont pas des as.</p></div></details></article>
+<article class="exo"><p class="exo-n">Question 6</p><div class="exo-q"><p>Que vaut \(\displaystyle\sum_{k=0}^n\binom nk\) ?</p></div><details class="tex2jax_ignore"><summary>Voir la réponse</summary><div class="copie"><p class="lab">Réponse</p><p>\(2^n\). C'est la formule du binôme avec \(a=b=1\) : \((1+1)^n=\displaystyle\sum_{k=0}^n\binom nk1^k1^{n-k}\). Autre lecture : on compte les parties de \(E\) (question 1) en les rangeant selon leur nombre \(k\) d'éléments.</p></div></details></article>
+</div></section>
+
+<section class="lesson" id="a1" data-part="Partie A · Univers, événements, probabilités" data-title="Univers et événements" hidden><header class="lhead"><p class="eyebrow">Partie A · Univers, événements, probabilités · Étape 2 sur 11<span class="meta">20 min</span></p><h2>Univers et événements</h2></header><div class="lbody">
+<p class="objectif">Décrire l'univers d'une expérience, écrire un événement comme une partie de cet univers, et traduire « et », « ou », « non » en opérations sur les ensembles. Exercices C-90 et C-91 (questions 1 à 3).</p>
+<h3>L'idée, sur un exemple</h3>
+<p>On lance deux dés, un rouge et un bleu, et on note le couple (numéro du rouge, numéro du bleu). Avant le lancer, on ne sait pas ce qui va sortir, mais on connaît <strong>tous les résultats possibles</strong> : les 36 couples \((1,1),(1,2),\dots,(6,6)\). C'est l'<strong>univers</strong>, \(\Omega=[\![1,6]\!]^2\).</p>
+<p>Une phrase comme « la somme fait 7 » découpe cet univers en deux : les couples qui la vérifient, et les autres. Les couples qui la vérifient forment une partie de \(\Omega\) :</p>
+\[A=\{(1,6),(2,5),(3,4),(4,3),(5,2),(6,1)\}.\]
+<p>C'est ça, un <strong>événement</strong> : une phrase sur le résultat, vue comme l'ensemble des résultats qui la rendent vraie. Si le lancer donne \((4,3)\), la phrase est vraie : on dit que \(A\) est <strong>réalisé</strong>.</p>
+<div class="retenir"><p class="lab">Vocabulaire (univers fini)</p><ul><li>Une <strong>expérience aléatoire</strong> est une expérience dont on ne peut pas prévoir le résultat. Un résultat s'appelle une <strong>issue</strong>.</li><li>L'<strong>univers</strong> \(\Omega\) est l'ensemble de toutes les issues possibles.</li><li>Un <strong>événement</strong> est une partie de \(\Omega\). L'ensemble des événements est \(\mathcal P(\Omega)\).</li><li>Un événement à un seul élément, \(\{\omega\}\), est dit <strong>élémentaire</strong>.</li><li>L'événement \(E\) est <strong>réalisé</strong> si l'issue obtenue appartient à \(E\).</li></ul></div>
+<h3>Le dictionnaire ensembles / probabilités</h3>
+<div class="table-wrap"><table><thead><tr><th>Ensembles</th><th>Notation</th><th>Probabilités</th></tr></thead><tbody>
+<tr><td>ensemble \(\Omega\)</td><td>\(\Omega\)</td><td>univers, événement <strong>certain</strong></td></tr>
+<tr><td>ensemble vide</td><td>\(\emptyset\)</td><td>événement <strong>impossible</strong></td></tr>
+<tr><td>complémentaire de \(A\)</td><td>\(\overline A\)</td><td>événement <strong>contraire</strong> : « non \(A\) »</td></tr>
+<tr><td>intersection</td><td>\(A\cap B\)</td><td>« \(A\) <strong>et</strong> \(B\) »</td></tr>
+<tr><td>réunion</td><td>\(A\cup B\)</td><td>« \(A\) <strong>ou</strong> \(B\) » (au moins l'un des deux)</td></tr>
+<tr><td>disjoints</td><td>\(A\cap B=\emptyset\)</td><td>\(A\) et \(B\) <strong>incompatibles</strong></td></tr>
+<tr><td>inclusion</td><td>\(A\subset B\)</td><td>\(A\) <strong>implique</strong> \(B\) : si \(A\) est réalisé, \(B\) aussi</td></tr></tbody></table></div>
+<div class="prof"><p class="lab">Le « ou » des maths est inclusif</p><p>« \(A\) ou \(B\) » est réalisé quand \(A\) est réalisé, quand \(B\) est réalisé, <strong>et aussi quand les deux le sont</strong>. Si tu veux « l'un des deux mais pas les deux », il faut l'écrire : \((A\cap\overline B)\cup(\overline A\cap B)\).</p></div>
+<div class="copie"><p class="lab">Sur la copie : l'exemple du cours</p><p>On lance deux dés, \(\Omega=[\![1,6]\!]^2\), \(\card(\Omega)=36\). On note \(A\) : « la somme des points est 7 » et \(B\) : « le plus petit nombre est 3 ».</p>
+\[A=\{(1,6),(2,5),(3,4),(4,3),(5,2),(6,1)\},\]\[B=\{(3,3),(3,4),(3,5),(3,6),(4,3),(5,3),(6,3)\}.\]
+<p><u>« A ou B »</u> : \(A\cup B\) contient les 6 issues de \(A\) et les 5 issues de \(B\) qui ne sont pas dans \(A\) :</p>\[A\cup B=A\cup\{(3,3),(3,5),(3,6),(5,3),(6,3)\},\]<p>soit 11 issues (les deux issues communes \((3,4)\) et \((4,3)\) ne sont comptées qu'une fois).</p>
+<p><u>« A et B »</u> : \(A\cap B=\{(3,4),(4,3)\}\) : la somme fait 7 <strong>et</strong> le plus petit est 3.</p>
+<p><u>\(A\cap\overline B\)</u> : la somme fait 7 mais le plus petit n'est pas 3 : \(\{(1,6),(2,5),(5,2),(6,1)\}\).</p>
+<p><u>C : « les deux nombres ont la même parité »</u>. Deux nombres de même parité ont une somme paire. Or tout élément de \(A\) a une somme égale à 7, impaire. Donc \(A\cap C=\emptyset\) : <strong>\(A\) et \(C\) sont incompatibles</strong>.</p></div>
+<h3>Choisir l'univers</h3>
+<p>Le même jeu peut se décrire avec des univers différents. Pour deux dés, on peut prendre les couples ordonnés (36 issues), ou les sommes \(\{2,\dots,12\}\) (11 issues). Les deux sont corrects, mais seul le premier a des issues <strong>qui ont toutes la même chance</strong> : la somme 7 sort bien plus souvent que la somme 2. On verra à l'étape 6 que c'est cet univers-là qu'il faut choisir pour calculer en comptant.</p>
+<div class="prof"><p class="lab">Les dés « indiscernables »</p><p>Même si les deux dés ont la même couleur, on les numérote dans sa tête (« le premier, le second ») et on travaille avec des couples. La nature ne sait pas que tu ne les distingues pas : le résultat « un 1 et un 2 » arrive deux fois plus souvent que « deux 1 ».</p></div>
+<h3 class="exos-h">Vérifie que tu as compris</h3>
+<article class="exo"><p class="exo-n">Exercice C-90</p><div class="exo-q"><p>On considère une expérience aléatoire, \(\Omega\) l'univers associé et \(A\), \(B\), \(C\) trois événements. Écrire à l'aide des opérations ensemblistes les événements suivants :</p><ol><li>parmi \(A\), \(B\) et \(C\), l'un au moins des événements est réalisé ;</li><li>\(A\) et \(B\) se réalisent mais pas \(C\) ;</li><li>un seul des trois événements est réalisé ;</li><li>au moins l'un des trois événements n'est pas réalisé.</li></ol></div><details class="tex2jax_ignore"><summary>Voir la correction</summary><div class="copie"><p class="lab">Correction</p><p><u>1.</u> « Au moins un » se traduit par une réunion : \(\boxed{A\cup B\cup C}\).</p>
+<p><u>2.</u> On veut \(A\) réalisé, \(B\) réalisé et \(C\) non réalisé, c'est-à-dire \(\overline C\) réalisé. « Et » se traduit par une intersection : \(\boxed{A\cap B\cap\overline C}\).</p>
+<p><u>3.</u> « Un seul » veut dire : soit \(A\) seul, soit \(B\) seul, soit \(C\) seul. « \(A\) seul » c'est \(A\) réalisé, \(B\) et \(C\) non réalisés, soit \(A\cap\overline B\cap\overline C\). D'où :</p>\[\boxed{(A\cap\overline B\cap\overline C)\cup(\overline A\cap B\cap\overline C)\cup(\overline A\cap\overline B\cap C)}.\]
+<p><u>4.</u> « Au moins l'un n'est pas réalisé » : au moins un des contraires est réalisé, soit \(\boxed{\overline A\cup\overline B\cup\overline C}\).</p>
+<p>Autre façon : c'est le contraire de « les trois sont réalisés », donc \(\overline{A\cap B\cap C}\). Les deux écritures sont égales : c'est une loi de De Morgan.</p></div><div class="prof"><p class="lab">Les lois de De Morgan</p><p>\(\overline{A\cup B}=\overline A\cap\overline B\) (« ni A ni B ») et \(\overline{A\cap B}=\overline A\cup\overline B\). Elles servent tout le temps pour passer à l'événement contraire, notamment pour les « au moins un ».</p></div></details></article>
+<article class="exo"><p class="exo-n">Exercice C-91 (questions 1 à 3)</p><div class="exo-q"><p>On lance deux fois un dé usuel équilibré à six faces.</p><ol><li>Préciser l'univers associé à cette expérience ainsi que son cardinal.</li><li>Trouver un libellé pour l'événement \(A=\{(1,1),(2,2),\dots,(6,6)\}\).</li><li>À quelle partie de \(\Omega\) correspond l'événement \(B\) : « la somme des deux numéros est inférieure ou égale à 4 » ?</li></ol></div><details class="tex2jax_ignore"><summary>Voir la correction</summary><div class="copie"><p class="lab">Correction</p><p><u>1.</u> Une issue est le couple (premier numéro, second numéro) : \(\Omega=[\![1,6]\!]^2\). On a 6 choix pour le premier numéro et 6 pour le second, donc \(\card(\Omega)=6\times6=36\).</p>
+<p><u>2.</u> Les couples \((k,k)\) sont ceux où les deux numéros sont égaux : \(A\) est l'événement <strong>« on obtient deux fois le même numéro »</strong> (on dit aussi « on obtient un double »).</p>
+<p><u>3.</u> On cherche les couples \((i,j)\) avec \(i+j\leq4\). On les range selon la valeur de la somme :</p><ul><li>somme 2 : \((1,1)\) ;</li><li>somme 3 : \((1,2)\), \((2,1)\) ;</li><li>somme 4 : \((1,3)\), \((2,2)\), \((3,1)\).</li></ul><p>Donc \(B=\{(1,1),(1,2),(2,1),(1,3),(2,2),(3,1)\}\), et \(\card(B)=6\).</p></div><div class="prof"><p class="lab">Méthode</p><p>Pour lister sans en oublier, range les issues selon un critère (ici la valeur de la somme, puis le premier numéro). Les questions 4 et 5 se font à l'étape 6, une fois la probabilité uniforme vue.</p></div></details></article>
+</div></section>
+
+<section class="lesson" id="a2" data-part="Partie A · Univers, événements, probabilités" data-title="Traduire des événements, systèmes complets" hidden><header class="lhead"><p class="eyebrow">Partie A · Univers, événements, probabilités · Étape 3 sur 11<span class="meta">22 min</span></p><h2>Traduire des événements, systèmes complets</h2></header><div class="lbody">
+<p class="objectif">Écrire un événement compliqué à partir d'événements simples (« le \(i\)-ème lancer donne pile »), et reconnaître un système complet d'événements. Exercice C-92.</p>
+<h3>L'idée</h3>
+<p>Dès qu'une expérience se répète (\(n\) lancers, \(n\) tirages), on ne liste plus les issues : il y en a trop (\(2^{10}=1\,024\) pour 10 lancers de pièce). On travaille avec des <strong>événements briques</strong>, par exemple \(P_i\) : « le \(i\)-ème lancer donne pile », et on construit les autres avec \(\cap\), \(\cup\) et le contraire.</p>
+<div class="retenir"><p class="lab">Les traductions à connaître</p><ul><li>« tous les lancers donnent pile » : \(\displaystyle\bigcap_{i=1}^nP_i\) ;</li><li>« au moins un lancer donne pile » : \(\displaystyle\bigcup_{i=1}^nP_i\) ;</li><li>« aucun lancer ne donne pile » : \(\displaystyle\bigcap_{i=1}^n\overline{P_i}\), le contraire du précédent.</li></ul><p>« <strong>Pour tout</strong> » donne une <strong>intersection</strong>, « <strong>il existe</strong> » donne une <strong>réunion</strong>.</p></div>
+<h3>Systèmes complets d'événements</h3>
+<p>Quand on fait une étude de cas (« soit le premier lancer donne pile, soit il donne face »), on découpe l'univers en morceaux qui ne se chevauchent pas et qui couvrent tout. C'est un système complet.</p>
+<div class="retenir"><p class="lab">Définition (système complet d'événements)</p><p>Une famille finie \((B_i)_{i\in I}\) d'événements est un <strong>système complet d'événements</strong> si :</p><ul><li>ils sont <strong>deux à deux incompatibles</strong> : pour tous \(i\neq j\), \(B_i\cap B_j=\emptyset\) ;</li><li>leur <strong>réunion est \(\Omega\)</strong> : \(\displaystyle\bigcup_{i\in I}B_i=\Omega\).</li></ul><p>Autrement dit : à chaque expérience, <strong>exactement un</strong> des \(B_i\) est réalisé. En langage d'ensembles, c'est une partition de \(\Omega\) (en autorisant des morceaux vides).</p></div>
+<div class="copie"><p class="lab">Sur la copie : trois exemples du cours</p><p><u>1.</u> \(A\) et \(\overline A\) forment un système complet : \(A\cap\overline A=\emptyset\) et \(A\cup\overline A=\Omega\).</p>
+<p><u>2.</u> Si \(\Omega=\{\omega_1,\dots,\omega_n\}\), les événements élémentaires \(\{\omega_1\},\dots,\{\omega_n\}\) forment un système complet.</p>
+<p><u>3.</u> On lance \(n\) fois une pièce. Pour \(k\in[\![1,n]\!]\), \(E_k\) : « on obtient face pour la première fois au \(k\)-ième lancer », et \(F\) : « on n'obtient jamais face ». Justifions que \((E_1,\dots,E_n,F)\) est un système complet :</p><ul><li>incompatibles : la première apparition de face ne peut pas avoir lieu à deux rangs différents, et si elle a lieu, \(F\) n'est pas réalisé ;</li><li>réunion égale à \(\Omega\) : soit face sort au moins une fois, et alors il y a un premier rang \(k\) où il sort (\(E_k\) réalisé), soit il ne sort jamais (\(F\) réalisé).</li></ul></div>
+<div class="prof"><p class="lab">Le piège classique</p><p>« Au moins un pile » et « au moins un face » ne forment <strong>pas</strong> un système complet : ils ne sont pas incompatibles (pile puis face réalise les deux). Teste toujours les deux conditions.</p></div>
+<h3 class="exos-h">Vérifie que tu as compris</h3>
+<article class="exo"><p class="exo-n">Exercice C-92</p><div class="exo-q"><p>On lance \(n\) fois (avec \(n\geq2\)) une pièce et on introduit les événements \(P_i\) (resp. \(F_i\)) « le \(i\)-ème lancer a donné pile (resp. face) » pour tout \(i\in[\![1,n]\!]\). Exprimer en fonction de ces événements :</p><ul><li>\(A\) : « on n'obtient que des piles » ;</li><li>\(B\) : « on obtient exactement un pile » ;</li><li>\(C\) : « on obtient au moins un pile » ;</li><li>\(D\) : « on obtient au plus un pile » ;</li><li>\(E\) : « on obtient le premier pile au 3<sup>e</sup> lancer » ;</li><li>\(F\) : « l'éventuel premier pile n'est pas obtenu avant le 3<sup>e</sup> lancer » ;</li><li>\(G\) : « on obtient au moins un pile mais pas avant le 3<sup>e</sup> lancer ».</li></ul></div><details class="tex2jax_ignore"><summary>Voir la correction</summary><div class="copie"><p class="lab">Correction</p><p>On note que \(F_i=\overline{P_i}\) : à chaque lancer, on obtient pile ou face, pas les deux.</p>
+<p><u>A.</u> « Que des piles » : <strong>chaque</strong> lancer donne pile. « Pour tout » donne une intersection :</p>\[A=\bigcap_{i=1}^nP_i=P_1\cap P_2\cap\dots\cap P_n.\]
+<p><u>B.</u> « Exactement un pile » : il existe un rang \(i\) où l'on a pile, et à tous les autres rangs on a face. Pour un rang \(i\) fixé, cela s'écrit \(P_i\cap\displaystyle\bigcap_{j\neq i}F_j\). Puis « il existe \(i\) » donne une réunion :</p>\[B=\bigcup_{i=1}^n\Big(P_i\cap\bigcap_{\substack{j=1\\j\neq i}}^nF_j\Big).\]
+<p><u>C.</u> « Au moins un pile » : il existe un rang où l'on a pile : \(C=\displaystyle\bigcup_{i=1}^nP_i\).</p>
+<p><u>D.</u> « Au plus un pile » : soit aucun pile, soit exactement un pile. « Aucun pile », c'est « que des faces » : \(\displaystyle\bigcap_{i=1}^nF_i\). Donc :</p>\[D=\Big(\bigcap_{i=1}^nF_i\Big)\cup B.\]
+<p><u>E.</u> Pour cet événement, il faut \(n\geq3\) (si \(n=2\), \(E=\emptyset\)). « Le premier pile est au 3<sup>e</sup> lancer » : les lancers 1 et 2 donnent face, le lancer 3 donne pile, et la suite est quelconque :</p>\[E=F_1\cap F_2\cap P_3.\]
+<p><u>F.</u> « L'éventuel premier pile n'arrive pas avant le 3<sup>e</sup> lancer » : il n'y a pas de pile aux lancers 1 et 2. Le mot « éventuel » veut dire qu'on accepte aussi qu'il n'y ait aucun pile :</p>\[F=F_1\cap F_2.\]
+<p><u>G.</u> C'est \(F\) avec en plus au moins un pile, forcément à partir du 3<sup>e</sup> lancer (\(n\geq3\)) :</p>\[G=F_1\cap F_2\cap\Big(\bigcup_{i=3}^nP_i\Big).\]
+<p>On peut aussi écrire \(G=F\cap C\), ou \(G=F\setminus\displaystyle\bigcap_{i=1}^nF_i\) (\(F\) privé de « que des faces »).</p></div><div class="prof"><p class="lab">Les erreurs fréquentes</p><ul><li>Pour \(B\), écrire \(\bigcup P_i\) : c'est « au moins un pile », pas « exactement un ». Il faut dire que <strong>les autres</strong> sont des faces.</li><li>Pour \(E\), écrire seulement \(P_3\) : on oublie que les deux premiers doivent être des faces.</li><li>Confondre \(F\) et \(G\) : dans \(F\), « que des faces » est permis, dans \(G\) il est exclu. Une seule issue les sépare : face à tous les lancers.</li></ul></div></details></article>
+<article class="exo"><p class="exo-n">Exercice 2</p><div class="exo-q"><p>Avec les notations de C-92 et \(n=3\), les familles suivantes sont-elles des systèmes complets d'événements ? Justifier.</p><p><strong>a.</strong> \((P_1,F_1)\) ; <strong>b.</strong> \((A,B,D)\) ; <strong>c.</strong> les quatre événements \(P_1\), \(F_1\cap P_2\), \(F_1\cap F_2\cap P_3\) et \(F_1\cap F_2\cap F_3\).</p></div><details class="tex2jax_ignore"><summary>Voir la correction</summary><div class="copie"><p class="lab">Correction</p><p><strong>a.</strong> Oui : \(F_1=\overline{P_1}\), et un événement et son contraire forment un système complet.</p>
+<p><strong>b.</strong> Non : \(B\subset D\), donc \(B\cap D=B\neq\emptyset\) (par exemple pile, face, face réalise les deux). Ils ne sont pas incompatibles. De plus, l'issue « pile, pile, face » (deux piles) ne réalise ni \(A\), ni \(B\), ni \(D\) : la réunion n'est pas \(\Omega\).</p>
+<p><strong>c.</strong> Oui : ce sont « premier pile au rang 1 », « au rang 2 », « au rang 3 » et « jamais de pile ». Deux à deux incompatibles (le premier pile n'a qu'un rang), et toute issue réalise l'un d'eux. C'est l'exemple 3 du cours, avec pile à la place de face.</p></div></details></article>
+</div></section>
+
+<section class="lesson" id="a3" data-part="Partie A · Univers, événements, probabilités" data-title="Probabilité : définition et règles de calcul" hidden><header class="lhead"><p class="eyebrow">Partie A · Univers, événements, probabilités · Étape 4 sur 11<span class="meta">25 min</span></p><h2>Probabilité : définition et règles de calcul</h2></header><div class="lbody">
+<p class="objectif">Connaître la définition d'une probabilité (trois axiomes), savoir en déduire les sept règles de calcul de la proposition V-2, et calculer \(\Prob(A\cup B\cup C)\). Exercice C-93.</p>
+<h3>L'idée</h3>
+<p>Lance une pièce 1 000 fois : pile sort environ 500 fois. La fréquence d'un événement se stabilise quand on répète l'expérience, et cette valeur limite, c'est l'idée intuitive de sa probabilité. Mais on ne peut pas faire une infinité de lancers. Alors on fait comme en algèbre : on <strong>énonce les règles</strong> que vérifie toute fréquence, et on appelle « probabilité » toute fonction qui les vérifie.</p>
+<p>Ces règles sont simples : une fréquence est positive, celle de l'événement certain vaut 1, et quand deux événements ne peuvent pas arriver ensemble, la fréquence de « l'un ou l'autre » est la somme des deux fréquences.</p>
+<div class="retenir"><p class="lab">Définition V-1 (probabilité)</p><p>Soit \(\Omega\) un univers fini. Une <strong>probabilité</strong> sur \((\Omega,\mathcal P(\Omega))\) est une application \(\Prob:\mathcal P(\Omega)\to\R\) telle que :</p><ol><li>pour tout événement \(A\), \(\Prob(A)\geq0\) ;</li><li>\(\Prob(\Omega)=1\) ;</li><li>pour tous événements <strong>incompatibles</strong> \(A\) et \(B\) : \(\Prob(A\cup B)=\Prob(A)+\Prob(B)\).</li></ol><p>Le triplet \((\Omega,\mathcal P(\Omega),\Prob)\) est un <strong>espace probabilisé</strong>.</p></div>
+<div class="prof"><p class="lab">La notation \(A\uplus B\)</p><p>Le cours écrit parfois \(\Prob(A\uplus B)\) : le signe \(\uplus\) est une réunion, avec le rappel que \(A\) et \(B\) sont disjoints. Sur ta copie, écris plutôt « \(A\) et \(B\) sont incompatibles, donc \(\Prob(A\cup B)=\Prob(A)+\Prob(B)\) » : c'est cette justification qui rapporte des points.</p></div>
+<div class="retenir"><p class="lab">Proposition V-2 (règles de calcul)</p><p>Pour tous événements \(A\) et \(B\) :</p><ol><li>\(\Prob(\overline A)=1-\Prob(A)\) ;</li><li>\(\Prob(\emptyset)=0\) ;</li><li>si \(A\subset B\), alors \(\Prob(A)\leq\Prob(B)\) ;</li><li>\(\Prob(A)\in[0,1]\) ;</li><li>\(\Prob(A\cap\overline B)=\Prob(A)-\Prob(A\cap B)\) ;</li><li>\(\Prob(A\cup B)=\Prob(A)+\Prob(B)-\Prob(A\cap B)\) ;</li><li>si \(A_1,\dots,A_n\) sont <strong>deux à deux incompatibles</strong>, \(\Prob\Big(\displaystyle\bigcup_{i=1}^nA_i\Big)=\displaystyle\sum_{i=1}^n\Prob(A_i)\).</li></ol></div>
+<h3>Les démonstrations, une par une</h3>
+<p>Toutes suivent le même schéma : <strong>découper</strong> un événement en morceaux incompatibles, puis appliquer l'axiome 3.</p>
+<div class="copie"><p class="lab">Sur la copie : démonstrations de V-2</p><p><u>1.</u> \(A\) et \(\overline A\) sont incompatibles et \(A\cup\overline A=\Omega\). Par l'axiome 3 puis l'axiome 2 : \(\Prob(A)+\Prob(\overline A)=\Prob(\Omega)=1\), donc \(\Prob(\overline A)=1-\Prob(A)\).</p>
+<p><u>2.</u> \(\emptyset=\overline\Omega\), donc par le point 1 : \(\Prob(\emptyset)=1-\Prob(\Omega)=1-1=0\).</p>
+<p><u>3.</u> Supposons \(A\subset B\). On découpe \(B\) en deux morceaux : \(A\) et \(B\setminus A=B\cap\overline A\). Ils sont incompatibles et leur réunion est \(B\) (car \(A\subset B\)). Donc :</p>\[\Prob(B)=\Prob(A)+\underbrace{\Prob(B\cap\overline A)}_{\geq0\ \text{(axiome 1)}}\geq\Prob(A).\]
+<p><u>4.</u> \(\Prob(A)\geq0\) par l'axiome 1. Et \(A\subset\Omega\), donc par le point 3 : \(\Prob(A)\leq\Prob(\Omega)=1\).</p>
+<p><u>5.</u> On découpe \(A\) selon que \(B\) est réalisé ou non : \(A=(A\cap B)\cup(A\cap\overline B)\), et ces deux morceaux sont incompatibles. Donc \(\Prob(A)=\Prob(A\cap B)+\Prob(A\cap\overline B)\), d'où le résultat.</p>
+<p><u>6.</u> On découpe \(A\cup B\) en \(B\) et \(A\cap\overline B\) (ce qui est dans \(A\) mais pas dans \(B\)). Ces deux morceaux sont incompatibles et leur réunion est \(A\cup B\). Donc, avec le point 5 :</p>\[\begin{aligned}\Prob(A\cup B)&=\Prob(B)+\Prob(A\cap\overline B)\\&=\Prob(B)+\Prob(A)-\Prob(A\cap B).\end{aligned}\]
+<p><u>7.</u> Récurrence sur \(n\). Pour \(n=1\), rien à montrer. Si c'est vrai au rang \(n\), soient \(A_1,\dots,A_{n+1}\) deux à deux incompatibles. Posons \(U=A_1\cup\dots\cup A_n\). Alors \(U\cap A_{n+1}=\displaystyle\bigcup_{i=1}^n(A_i\cap A_{n+1})=\emptyset\) : \(U\) et \(A_{n+1}\) sont incompatibles. Par l'axiome 3 puis l'hypothèse de récurrence :</p>\[\begin{aligned}\Prob(U\cup A_{n+1})&=\Prob(U)+\Prob(A_{n+1})\\&=\sum_{i=1}^n\Prob(A_i)+\Prob(A_{n+1})=\sum_{i=1}^{n+1}\Prob(A_i).\end{aligned}\]</div>
+<div class="prof"><p class="lab">Pourquoi on retranche \(\Prob(A\cap B)\)</p><p>Dans \(\Prob(A)+\Prob(B)\), les issues qui sont à la fois dans \(A\) et dans \(B\) sont comptées <strong>deux fois</strong>. On les retire une fois. C'est la même idée que pour compter les éléments :</p>\[\begin{aligned}\card(A\cup B)&=\card(A)+\card(B)\\&\quad-\card(A\cap B).\end{aligned}\]</div>
+<div class="retenir"><p class="lab">Corollaire V-3 (probabilités totales, 1<sup>re</sup> version)</p><p>Si \((A_1,\dots,A_n)\) est un système complet d'événements, alors pour tout événement \(E\) :</p>\[\Prob(E)=\sum_{i=1}^n\Prob(E\cap A_i).\]<p>En particulier (\(E=\Omega\)) : \(\displaystyle\sum_{i=1}^n\Prob(A_i)=1\).</p></div>
+<div class="copie"><p class="lab">Sur la copie : pourquoi</p><p>Les événements \(E\cap A_1,\dots,E\cap A_n\) sont deux à deux incompatibles (car les \(A_i\) le sont) et leur réunion est \(E\cap\Big(\displaystyle\bigcup_iA_i\Big)=E\cap\Omega=E\). On applique le point 7 de V-2.</p></div>
+<h3 class="exos-h">Vérifie que tu as compris</h3>
+<article class="exo"><p class="exo-n">Exercice 1</p><div class="exo-q"><p>\(A\) et \(B\) sont deux événements tels que \(\Prob(A)=0{,}5\), \(\Prob(B)=0{,}4\) et \(\Prob(A\cup B)=0{,}7\). Calculer \(\Prob(A\cap B)\), \(\Prob(A\cap\overline B)\) et \(\Prob(\overline A\cap\overline B)\).</p></div><details class="tex2jax_ignore"><summary>Voir la correction</summary><div class="copie"><p class="lab">Correction</p><p>Par V-2.6 :</p>\[\Prob(A\cap B)=\Prob(A)+\Prob(B)-\Prob(A\cup B)\]\[=0{,}5+0{,}4-0{,}7=\boxed{0{,}2}.\]
+<p>Par V-2.5 : \(\Prob(A\cap\overline B)=0{,}5-0{,}2=\boxed{0{,}3}\).</p>
+<p>Par De Morgan, \(\overline A\cap\overline B=\overline{A\cup B}\), donc par V-2.1 : \(\Prob(\overline A\cap\overline B)=1-0{,}7=\boxed{0{,}3}\).</p></div><div class="prof"><p class="lab">Vérification</p><p>Les quatre morceaux \(A\cap B\), \(A\cap\overline B\), \(\overline A\cap B\), \(\overline A\cap\overline B\) forment un système complet. On a \(\Prob(\overline A\cap B)=0{,}4-0{,}2=0{,}2\), et \(0{,}2+0{,}3+0{,}2+0{,}3=1\). Faire ce contrôle prend 20 secondes et évite bien des erreurs.</p></div></details></article>
+<article class="exo"><p class="exo-n">Exercice C-93</p><div class="exo-q"><p>On considère un espace probabilisé fini \((\Omega,\mathcal P(\Omega),\Prob)\) et trois événements \(A\), \(B\) et \(C\). Calculer \(\Prob(A\cup B\cup C)\).</p></div><details class="tex2jax_ignore"><summary>Voir la correction</summary><div class="copie"><p class="lab">Correction</p><p><strong>L'idée</strong> : on se ramène à deux événements en regroupant \(A\cup B\), puis on applique deux fois la formule V-2.6.</p>
+<p><u>Étape 1.</u> On pose \(D=A\cup B\). Par V-2.6 appliquée à \(D\) et \(C\) :</p>\[\begin{aligned}\Prob(A\cup B\cup C)&=\Prob(D\cup C)\\&=\Prob(D)+\Prob(C)-\Prob(D\cap C).\end{aligned}\]
+<p><u>Étape 2.</u> Par V-2.6 : \(\Prob(D)=\Prob(A)+\Prob(B)-\Prob(A\cap B)\).</p>
+<p><u>Étape 3.</u> Par distributivité, \(D\cap C=(A\cup B)\cap C=(A\cap C)\cup(B\cap C)\). On applique encore V-2.6 :</p>\[\begin{aligned}\Prob(D\cap C)&=\Prob(A\cap C)+\Prob(B\cap C)\\&\quad-\Prob\big((A\cap C)\cap(B\cap C)\big)\\&=\Prob(A\cap C)+\Prob(B\cap C)\\&\quad-\Prob(A\cap B\cap C).\end{aligned}\]
+<p><u>Étape 4.</u> On remplace dans l'étape 1 :</p>\[\boxed{\begin{aligned}&\Prob(A\cup B\cup C)\\&=\Prob(A)+\Prob(B)+\Prob(C)\\&\quad-\Prob(A\cap B)-\Prob(A\cap C)\\&\quad-\Prob(B\cap C)+\Prob(A\cap B\cap C)\end{aligned}}\]</div><div class="prof"><p class="lab">Comment s'en souvenir</p><p>On ajoute les trois, on retire les trois intersections deux à deux, on rajoute l'intersection des trois. Fais un dessin à trois cercles : la zone centrale est comptée 3 fois, retirée 3 fois, il faut donc la rajouter une fois. C'est la <strong>formule du crible</strong> (de Poincaré) pour trois événements.</p><p><strong>Erreur fréquente</strong> : oublier le \(+\Prob(A\cap B\cap C)\) final.</p></div></details></article>
+<article class="exo"><p class="exo-n">Exercice 3</p><div class="exo-q"><p>Montrer que pour tous événements \(A\) et \(B\) : \(\Prob(A\cup B)\leq\Prob(A)+\Prob(B)\). Dans quel cas a-t-on l'égalité ?</p></div><details class="tex2jax_ignore"><summary>Voir la correction</summary><div class="copie"><p class="lab">Correction</p><p>Par V-2.6, \(\Prob(A\cup B)=\Prob(A)+\Prob(B)-\Prob(A\cap B)\), et \(\Prob(A\cap B)\geq0\) (axiome 1). Donc \(\Prob(A\cup B)\leq\Prob(A)+\Prob(B)\).</p><p>L'égalité a lieu si et seulement si \(\Prob(A\cap B)=0\). C'est le cas en particulier si \(A\) et \(B\) sont incompatibles.</p></div><div class="prof"><p class="lab">Nuance</p><p>\(\Prob(A\cap B)=0\) n'oblige pas \(A\cap B=\emptyset\) en général, car un événement non vide peut avoir une probabilité nulle (on le verra avec les probabilités qui donnent 0 à certaines issues).</p></div></details></article>
+</div></section>
+
+<section class="lesson" id="a4" data-part="Partie A · Univers, événements, probabilités" data-title="Construire une probabilité, la probabilité uniforme" hidden><header class="lhead"><p class="eyebrow">Partie A · Univers, événements, probabilités · Étape 5 sur 11<span class="meta">20 min</span></p><h2>Construire une probabilité, la probabilité uniforme</h2></header><div class="lbody">
+<p class="objectif">Savoir qu'une probabilité sur un univers fini est entièrement fixée par les probabilités des issues, et connaître la probabilité uniforme « cas favorables sur cas possibles ». Exercice C-94.</p>
+<h3>L'idée</h3>
+<p>Sur un univers fini, tout événement est une réunion d'événements élémentaires deux à deux incompatibles. Par exemple, avec un dé, « obtenir un nombre pair » est \(\{2\}\cup\{4\}\cup\{6\}\). Donc, par V-2.7 :</p>
+\[\Prob(\{2,4,6\})=\Prob(\{2\})+\Prob(\{4\})+\Prob(\{6\}).\]
+<p>Conclusion : <strong>il suffit de connaître la probabilité de chaque issue</strong>. Et ces nombres ne sont pas quelconques : ils sont positifs et leur somme vaut 1 (corollaire V-3 avec le système complet des événements élémentaires).</p>
+<div class="retenir"><p class="lab">Construire une probabilité</p><p>Soit \(\Omega=\{\omega_1,\dots,\omega_n\}\) et des réels \(p_1,\dots,p_n\) tels que</p>\[\forall i\in[\![1,n]\!],\ p_i\geq0\quad\text{et}\quad\sum_{i=1}^np_i=1.\]<p>Alors il existe une <strong>unique</strong> probabilité \(\Prob\) telle que \(\Prob(\{\omega_i\})=p_i\) pour tout \(i\). Elle est donnée par :</p>\[\forall A\in\mathcal P(\Omega),\quad\Prob(A)=\sum_{i\,:\,\omega_i\in A}p_i.\]</div>
+<div class="retenir"><p class="lab">Définition V-4 et proposition V-5 (probabilité uniforme)</p><p>Une probabilité sur \(\Omega\) fini est <strong>uniforme</strong> si toutes les issues ont la même probabilité ; on dit qu'elles sont <strong>équiprobables</strong>. Il en existe une seule, et :</p>\[\forall A\in\mathcal P(\Omega),\quad\Prob(A)=\frac{\card(A)}{\card(\Omega)}\]<p>c'est-à-dire « nombre de cas favorables sur nombre de cas possibles ».</p></div>
+<div class="copie"><p class="lab">Sur la copie : démonstration de V-5</p><p>Soit \(\Omega=\{\omega_1,\dots,\omega_n\}\).</p><p><u>Unicité.</u> Soit \(\Prob\) une probabilité uniforme : il existe un réel \(p\) tel que \(\Prob(\{\omega_i\})=p\) pour tout \(i\). Les événements élémentaires forment un système complet, donc \(\displaystyle\sum_{i=1}^n\Prob(\{\omega_i\})=1\), c'est-à-dire \(np=1\), et \(p=\dfrac1n\). Toutes les probabilités des issues sont imposées, donc \(\Prob\) est unique.</p>
+<p><u>Existence.</u> Les nombres \(p_i=\dfrac1n\) sont positifs et de somme \(n\times\dfrac1n=1\) : il existe bien une probabilité qui les donne.</p>
+<p><u>La formule.</u> Pour \(A\) un événement : \(\Prob(A)=\displaystyle\sum_{i\,:\,\omega_i\in A}\frac1n=\frac{\card(A)}{n}=\frac{\card(A)}{\card(\Omega)}\).</p></div>
+<div class="prof"><p class="lab">Quand a-t-on le droit d'utiliser « favorables sur possibles » ?</p><p><strong>Seulement</strong> si les issues sont équiprobables, et il faut le <strong>justifier</strong> par l'énoncé : « dé équilibré », « pièce non truquée », « tirage au hasard », « boules indiscernables au toucher ». Avec un dé truqué, la formule est fausse. Et avec l'univers des sommes de deux dés \(\{2,\dots,12\}\), elle est fausse aussi : ces issues ne sont pas équiprobables.</p></div>
+<h3 class="exos-h">Vérifie que tu as compris</h3>
+<article class="exo"><p class="exo-n">Exercice C-94</p><div class="exo-q"><p>Déterminer la probabilité d'obtenir 6 avec un dé truqué de telle manière que la probabilité d'avoir une face soit proportionnelle au numéro de la face.</p></div><details class="tex2jax_ignore"><summary>Voir la correction</summary><div class="copie"><p class="lab">Correction</p><p><strong>L'idée</strong> : « proportionnelle au numéro » donne la forme des probabilités à une constante près ; la somme égale à 1 fixe la constante.</p>
+<p><u>Étape 1 : le modèle.</u> L'univers est \(\Omega=[\![1,6]\!]\). Les faces ne sont pas équiprobables : on ne peut <strong>pas</strong> utiliser la probabilité uniforme. Dire que \(\Prob(\{k\})\) est proportionnelle à \(k\), c'est dire qu'il existe un réel \(\lambda\) tel que :</p>\[\forall k\in[\![1,6]\!],\quad\Prob(\{k\})=\lambda k.\]
+<p><u>Étape 2 : trouver \(\lambda\).</u> Les événements élémentaires forment un système complet, donc :</p>\[\sum_{k=1}^6\Prob(\{k\})=1\iff\lambda(1+2+\dots+6)=1\]\[\iff21\lambda=1\iff\lambda=\frac1{21}.\]
+<p>On vérifie que \(\lambda k\geq0\) pour tout \(k\) : c'est bien une probabilité.</p>
+<p><u>Étape 3 : conclure.</u> \(\Prob(\{6\})=6\lambda=\dfrac6{21}=\boxed{\dfrac27}\).</p></div><div class="prof"><p class="lab">Pour aller plus loin</p><p>La probabilité d'obtenir un nombre pair est \(\dfrac{2+4+6}{21}=\dfrac{12}{21}=\dfrac47\), plus que \(\frac12\) : logique, le dé favorise les grands numéros. Le 6 sort environ 2 fois sur 7, contre 1 fois sur 6 pour un dé équilibré.</p><p><strong>Erreur fréquente</strong> : répondre \(\frac16\) en appliquant « favorables sur possibles » alors que le dé est truqué.</p></div></details></article>
+<article class="exo"><p class="exo-n">Exercice 2</p><div class="exo-q"><p>Sur \(\Omega=\{a,b,c,d\}\), peut-on définir une probabilité telle que \(\Prob(\{a,b\})=0{,}7\), \(\Prob(\{b,c\})=0{,}5\) et \(\Prob(\{c,d\})=0{,}2\) ? Si oui, est-elle unique ?</p></div><details class="tex2jax_ignore"><summary>Voir la correction</summary><div class="copie"><p class="lab">Correction</p><p>Notons \(p_a,p_b,p_c,p_d\) les probabilités des issues. On doit avoir \(p_a+p_b=0{,}7\), \(p_b+p_c=0{,}5\), \(p_c+p_d=0{,}2\) et \(p_a+p_b+p_c+p_d=1\).</p>
+<p>De \(p_a+p_b=0{,}7\) et de la somme totale, on tire \(p_c+p_d=1-0{,}7=0{,}3\). Or l'énoncé impose \(p_c+p_d=0{,}2\) : contradiction.</p><p><strong>Non</strong>, aucune probabilité ne vérifie ces conditions : \(\{a,b\}\) et \(\{c,d\}\) sont contraires, leurs probabilités devraient avoir pour somme 1, et \(0{,}7+0{,}2=0{,}9\neq1\).</p></div></details></article>
+</div></section>
+
+<section class="lesson" id="a5" data-part="Partie A · Univers, événements, probabilités" data-title="Équiprobabilité : compter les cas favorables" hidden><header class="lhead"><p class="eyebrow">Partie A · Univers, événements, probabilités · Étape 6 sur 11<span class="meta">22 min</span></p><h2>Équiprobabilité : compter les cas favorables</h2></header><div class="lbody">
+<p class="objectif">Mener un calcul complet en situation d'équiprobabilité : univers, justification, dénombrement, et passage au contraire pour les « au moins un ». Exercice C-91 (questions 4 et 5) et exemple du cours.</p>
+<h3>La méthode en quatre temps</h3>
+<div class="retenir"><p class="lab">Calculer une probabilité par dénombrement</p><ol><li><strong>Décrire l'univers</strong> \(\Omega\) (couples ? listes ? parties ?) et calculer \(\card(\Omega)\).</li><li><strong>Justifier l'équiprobabilité</strong> par l'énoncé et dire qu'on munit \(\Omega\) de la probabilité uniforme.</li><li><strong>Nommer l'événement</strong> par une lettre et compter ses éléments.</li><li><strong>Conclure</strong> avec \(\dfrac{\card(A)}{\card(\Omega)}\), sous forme de fraction simplifiée.</li></ol></div>
+<div class="retenir"><p class="lab">Le réflexe « au moins un »</p><p>« Au moins un » se calcule presque toujours par le <strong>contraire</strong> : le contraire de « au moins un » est « aucun », bien plus simple à compter.</p>\[\Prob(\text{au moins un})=1-\Prob(\text{aucun}).\]</div>
+<div class="copie"><p class="lab">Sur la copie : l'exemple du cours (cheveux et yeux)</p><p>Dans un groupe de 200 personnes, 90 sont blondes, 80 ont les yeux bleus, et 50 sont blondes aux yeux bleus. On choisit une personne au hasard.</p>
+<p>L'univers est l'ensemble des 200 personnes. Le choix se fait au hasard, donc on le munit de la probabilité uniforme. On note \(A\) : « la personne est blonde » et \(B\) : « la personne a les yeux bleus ». Alors :</p>\[\Prob(A)=\frac{90}{200},\quad\Prob(B)=\frac{80}{200},\quad\Prob(A\cap B)=\frac{50}{200}.\]
+<p>L'événement « au moins l'un des deux caractères » est \(A\cup B\), donc par V-2.6 :</p>\[\Prob(A\cup B)=\frac{90+80-50}{200}=\frac{120}{200}=\boxed{\frac35}.\]</div>
+<div class="prof"><p class="lab">Remarque</p><p>On aurait pu compter directement : \(90+80-50=120\) personnes ont au moins un des deux caractères. La formule \(\Prob(A\cup B)=\Prob(A)+\Prob(B)-\Prob(A\cap B)\) fait exactement ce comptage.</p></div>
+<h3 class="exos-h">Vérifie que tu as compris</h3>
+<article class="exo"><p class="exo-n">Exercice C-91 (questions 4 et 5)</p><div class="exo-q"><p>On lance deux fois un dé usuel équilibré. On reprend \(A\) : « on obtient un double » et \(B\) : « la somme est inférieure ou égale à 4 » (voir l'étape 2).</p><ol start="4"><li>Calculer la probabilité de \(A\), \(B\), \(A\cap B\) et \(A\cup B\).</li><li>Quelle est la probabilité d'avoir au moins un chiffre pair ?</li></ol></div><details class="tex2jax_ignore"><summary>Voir la correction</summary><div class="copie"><p class="lab">Correction</p><p><u>Le modèle.</u> \(\Omega=[\![1,6]\!]^2\), \(\card(\Omega)=36\). Le dé est équilibré et les lancers se font au hasard : les 36 couples sont équiprobables, on munit \(\Omega\) de la probabilité uniforme.</p>
+<p><u>4.</u> \(A=\{(1,1),\dots,(6,6)\}\) a 6 éléments : \(\Prob(A)=\dfrac6{36}=\boxed{\dfrac16}\).</p>
+<p>\(B=\{(1,1),(1,2),(2,1),(1,3),(2,2),(3,1)\}\) a 6 éléments : \(\Prob(B)=\dfrac6{36}=\boxed{\dfrac16}\).</p>
+<p>\(A\cap B\) : les doubles de somme au plus 4, soit \(\{(1,1),(2,2)\}\). Donc \(\Prob(A\cap B)=\dfrac2{36}=\boxed{\dfrac1{18}}\).</p>
+<p>Par V-2.6 :</p>\[\Prob(A\cup B)=\frac16+\frac16-\frac1{18}\]\[=\frac{3+3-1}{18}=\boxed{\frac5{18}}.\]
+<p><u>5.</u> On note \(C\) : « au moins un des deux numéros est pair ». Son contraire \(\overline C\) est « les deux numéros sont impairs », c'est-à-dire \(\overline C=\{1,3,5\}^2\), qui a \(3\times3=9\) éléments. Donc :</p>\[\Prob(C)=1-\Prob(\overline C)=1-\frac9{36}=1-\frac14=\boxed{\frac34}.\]</div><div class="prof"><p class="lab">Vérification et erreur fréquente</p><p>Contrôle de \(A\cup B\) en comptant : \(6+6-2=10\) issues, et \(\frac{10}{36}=\frac5{18}\). C'est bon.</p><p>Pour la question 5, ne réponds pas « \(\frac12+\frac12=1\) » en additionnant « le premier est pair » et « le second est pair » : ces événements <strong>ne sont pas incompatibles</strong> (\((2,4)\) réalise les deux). Le calcul direct donne \(\frac12+\frac12-\frac14=\frac34\), comme par le contraire.</p></div></details></article>
+<article class="exo"><p class="exo-n">Exercice 2</p><div class="exo-q"><p>Une urne contient 5 boules indiscernables au toucher, numérotées de 1 à 5. On en tire deux successivement <strong>sans remise</strong>. Quelle est la probabilité que la somme des deux numéros soit paire ?</p></div><details class="tex2jax_ignore"><summary>Voir la correction</summary><div class="copie"><p class="lab">Correction</p><p><u>Le modèle.</u> Une issue est un couple \((i,j)\) de numéros <strong>distincts</strong> (sans remise, et l'ordre du tirage compte). \(\Omega\) est l'ensemble des arrangements de 2 éléments de \([\![1,5]\!]\) : \(\card(\Omega)=5\times4=20\). Les boules sont indiscernables au toucher, donc les tirages sont équiprobables : probabilité uniforme.</p>
+<p><u>Compter.</u> On note \(S\) : « la somme est paire ». La somme est paire quand les deux numéros ont la même parité :</p><ul><li>deux impairs parmi \(\{1,3,5\}\) : \(3\times2=6\) couples ;</li><li>deux pairs parmi \(\{2,4\}\) : \(2\times1=2\) couples.</li></ul><p>Donc \(\card(S)=8\) et \(\Prob(S)=\dfrac8{20}=\boxed{\dfrac25}\).</p></div><div class="prof"><p class="lab">On pouvait aussi ne pas tenir compte de l'ordre</p><p>Avec \(\Omega\) = les parties à 2 éléments de \([\![1,5]\!]\), \(\card(\Omega)=\binom52=10\), et \(\card(S)=\binom32+\binom22=4\) : on trouve encore \(\frac4{10}=\frac25\). L'essentiel est de compter <strong>de la même façon</strong> en haut et en bas.</p></div></details></article>
+</div></section>
+
+<section class="lesson" id="a6" data-part="Partie A · Univers, événements, probabilités" data-title="Tirages simultanés : les mains de cartes" hidden><header class="lhead"><p class="eyebrow">Partie A · Univers, événements, probabilités · Étape 7 sur 11<span class="meta">30 min</span></p><h2>Tirages simultanés : les mains de cartes</h2></header><div class="lbody">
+<p class="objectif">Modéliser un tirage simultané par des combinaisons, et compter une main en la construisant étape par étape (principe multiplicatif). Exercice C-95.</p>
+<h3>Le jeu de 32 cartes</h3>
+<p>Il a <strong>8 hauteurs</strong> (7, 8, 9, 10, valet, dame, roi, as) et <strong>4 couleurs</strong> (pique, cœur, carreau, trèfle) : \(8\times4=32\) cartes. Les <strong>figures</strong> sont les valets, dames et rois : \(3\times4=12\) cartes.</p>
+<h3>L'idée : construire la main comme une suite de choix</h3>
+<p>Quand on tire 5 cartes <strong>simultanément</strong>, l'ordre n'a pas de sens : une main est une partie à 5 éléments du jeu. Pour compter les mains d'un certain type, on <strong>décrit comment en fabriquer une</strong>, par une suite de choix, et on multiplie le nombre de possibilités à chaque choix. La seule règle : chaque main du type voulu doit être fabriquée <strong>exactement une fois</strong>.</p>
+<div class="retenir"><p class="lab">Le modèle du tirage simultané</p><p>On tire \(p\) objets simultanément parmi \(n\) : \(\Omega\) est l'ensemble des parties à \(p\) éléments, \(\card(\Omega)=\dbinom np\). Le tirage se fait au hasard : probabilité uniforme.</p><p>Ici : \(\card(\Omega)=\dbinom{32}5=201\,376\).</p></div>
+<h3 class="exos-h">Vérifie que tu as compris</h3>
+<article class="exo"><p class="exo-n">Exercice C-95</p><div class="exo-q"><p>On tire 5 cartes d'un jeu de 32 cartes. Quelle est la probabilité d'obtenir un full ? un brelan ? deux paires ? deux as ? au moins deux as ? au moins une figure ?</p></div><details class="tex2jax_ignore"><summary>Voir la correction</summary><div class="copie"><p class="lab">Le modèle</p><p>\(\Omega\) est l'ensemble des parties à 5 éléments du jeu de 32 cartes : \(\card(\Omega)=\dbinom{32}5=201\,376\). Le tirage se fait au hasard, donc toutes les mains sont équiprobables : on munit \(\Omega\) de la probabilité uniforme. Pour tout événement \(E\), \(\Prob(E)=\dfrac{\card(E)}{201\,376}\).</p>
+<p>On rappelle les mains du poker (on compte les mains <strong>exactement</strong> de ce type) :</p><ul><li><strong>full</strong> : trois cartes d'une même hauteur et deux d'une autre (par exemple trois rois et deux 7) ;</li><li><strong>brelan</strong> : trois cartes d'une même hauteur, les deux autres de deux hauteurs différentes, différentes de la première ;</li><li><strong>deux paires</strong> : deux cartes d'une hauteur, deux d'une autre, et une cinquième d'une troisième hauteur.</li></ul></div>
+<div class="copie"><p class="lab">Full</p><p>On fabrique un full en quatre choix :</p><ol><li>la hauteur du brelan : 8 choix ;</li><li>les 3 cartes de cette hauteur parmi les 4 : \(\binom43=4\) choix ;</li><li>la hauteur de la paire, différente : 7 choix ;</li><li>les 2 cartes de cette hauteur parmi les 4 : \(\binom42=6\) choix.</li></ol>\[\card(\text{Full})=8\times4\times7\times6=1\,344,\]\[\Prob(\text{Full})=\frac{1\,344}{201\,376}=\boxed{\frac6{899}}\approx0{,}0067.\]</div>
+<div class="copie"><p class="lab">Brelan</p><ol><li>la hauteur du brelan : 8 choix, puis ses 3 cartes : \(\binom43=4\) choix ;</li><li>les <strong>deux</strong> hauteurs des cartes restantes, parmi les 7 autres : \(\binom72=21\) choix (pas \(7\times6\) : les deux cartes isolées jouent le même rôle, l'ordre ne compte pas) ;</li><li>une carte de chacune de ces hauteurs : \(4\times4=16\) choix.</li></ol>\[\card(\text{Brelan})=8\times4\times21\times16=10\,752,\]\[\Prob(\text{Brelan})=\frac{10\,752}{201\,376}=\boxed{\frac{48}{899}}\approx0{,}053.\]</div>
+<div class="copie"><p class="lab">Deux paires</p><ol><li>les <strong>deux</strong> hauteurs des paires : \(\binom82=28\) choix (les deux paires jouent le même rôle) ;</li><li>les 2 cartes de chaque paire : \(\binom42\times\binom42=36\) choix ;</li><li>la hauteur de la 5<sup>e</sup> carte, parmi les 6 restantes : 6 choix, puis sa couleur : 4 choix.</li></ol>\[\card(\text{2P})=28\times36\times6\times4=24\,192,\]\[\Prob(\text{2P})=\frac{24\,192}{201\,376}=\boxed{\frac{108}{899}}\approx0{,}12.\]</div>
+<div class="copie"><p class="lab">Deux as (exactement)</p><p>On choisit les 2 as parmi les 4 as, puis les 3 autres cartes parmi les 28 cartes qui ne sont pas des as :</p>\[\card(\text{2 as})=\binom42\binom{28}3=6\times3\,276\]\[=19\,656,\]\[\Prob(\text{2 as})=\frac{19\,656}{201\,376}=\boxed{\frac{351}{3\,596}}\approx0{,}098.\]</div>
+<div class="copie"><p class="lab">Au moins deux as</p><p>On passe par le contraire : « au plus un as », qui est la réunion de deux événements incompatibles, « aucun as » et « exactement un as ».</p><ul><li>aucun as : \(\binom{28}5=98\,280\) mains ;</li><li>exactement un as : \(\binom41\binom{28}4=4\times20\,475=81\,900\) mains.</li></ul><p>Le nombre de mains avec au moins deux as est donc</p>\[201\,376-98\,280-81\,900=21\,196,\]<p>et la probabilité cherchée vaut</p>\[\frac{21\,196}{201\,376}=\boxed{\frac{757}{7\,192}}\approx0{,}105.\]<p>Contrôle direct, selon le nombre d'as (2, 3 ou 4) :</p>\[\tbinom42\tbinom{28}3+\tbinom43\tbinom{28}2+\tbinom44\tbinom{28}1\]\[=19\,656+1\,512+28=21\,196.\]<p>Les deux calculs concordent.</p></div>
+<div class="copie"><p class="lab">Au moins une figure</p><p>Le contraire est « aucune figure » : les 5 cartes sont choisies parmi les \(32-12=20\) cartes qui ne sont pas des figures, soit \(\binom{20}5=15\,504\) mains.</p>\[\Prob(\text{au moins une figure})=1-\frac{15\,504}{201\,376}\]\[=\frac{185\,872}{201\,376}=\boxed{\frac{11\,617}{12\,586}}\approx0{,}92.\]</div>
+<div class="prof"><p class="lab">Les erreurs fréquentes</p><ul><li><strong>Brelan</strong> : écrire \(8\times4\times7\times4\times6\times4\). On compte alors chaque main deux fois (« un 9 puis un valet » et « un valet puis un 9 » donnent la même main). Il faut \(\binom72\) pour les deux hauteurs isolées, ou bien diviser par 2.</li><li><strong>Deux paires</strong> : écrire \(8\times7\) au lieu de \(\binom82\), pour la même raison.</li><li><strong>Au moins deux as</strong> : écrire \(\binom42\binom{30}3\) (« je choisis deux as, puis n'importe quoi »). Une main avec trois as est alors comptée trois fois, une fois pour chaque paire d'as choisie en premier. Passe par le contraire.</li><li><strong>« Deux as »</strong> : en l'absence de précision, on comprend « exactement deux ». Écris-le sur ta copie.</li></ul></div></details></article>
+</div></section>
+
+<section class="lesson" id="a7" data-part="Partie A · Univers, événements, probabilités" data-title="Tirages successifs avec remise, lancers de dés" hidden><header class="lhead"><p class="eyebrow">Partie A · Univers, événements, probabilités · Étape 8 sur 11<span class="meta">30 min</span></p><h2>Tirages successifs avec remise, lancers de dés</h2></header><div class="lbody">
+<p class="objectif">Modéliser des tirages successifs avec remise par des listes, compter en choisissant d'abord les positions, et programmer un calcul de probabilité en Python. Exercices C-96 et C-97.</p>
+<div class="retenir"><p class="lab">Les trois modèles de tirage</p><div class="table-wrap"><table><thead><tr><th>Tirage de \(p\) objets parmi \(n\)</th><th>Une issue est…</th><th>\(\card(\Omega)\)</th></tr></thead><tbody>
+<tr><td>simultané</td><td>une partie à \(p\) éléments</td><td>\(\dbinom np\)</td></tr>
+<tr><td>successif sans remise</td><td>une liste de \(p\) éléments distincts</td><td>\(\dfrac{n!}{(n-p)!}\)</td></tr>
+<tr><td>successif avec remise</td><td>une \(p\)-liste</td><td>\(n^p\)</td></tr></tbody></table></div></div>
+<h3>L'idée : d'abord les places, ensuite le contenu</h3>
+<p>Avec des listes, on compte souvent en deux temps : on choisit <strong>les positions</strong> (les rangs des tirages) où se trouve ce qu'on veut, puis on remplit chaque position. Par exemple, pour « exactement 2 as en 5 tirages avec remise » : \(\binom52\) façons de placer les deux as, \(4^2\) façons de choisir ces as, \(28^3\) façons de remplir les trois autres places avec des cartes qui ne sont pas des as.</p>
+<h3 class="exos-h">Vérifie que tu as compris</h3>
+<article class="exo"><p class="exo-n">Exercice C-96</p><div class="exo-q"><p>On tire au hasard successivement avec remise 5 cartes d'un jeu de 32 cartes. Quelle est la probabilité d'obtenir 4 as ? 4 as consécutivement ? 3 cœurs et 2 rois exactement ?</p></div><details class="tex2jax_ignore"><summary>Voir la correction</summary><div class="copie"><p class="lab">Le modèle</p><p>Une issue est la liste des 5 cartes tirées, dans l'ordre. Avec remise, une même carte peut sortir plusieurs fois : \(\Omega\) est l'ensemble des 5-listes du jeu, \(\card(\Omega)=32^5=33\,554\,432\). Les tirages se font au hasard : probabilité uniforme.</p>
+<p>On comprend « 4 as » comme « exactement 4 as ».</p></div>
+<div class="copie"><p class="lab">4 as</p><ol><li>la position de la carte qui n'est pas un as : 5 choix (ce qui revient à choisir les 4 places des as : \(\binom54=5\)) ;</li><li>les 4 as, un par place, avec remise : \(4^4=256\) choix ;</li><li>la carte restante, qui n'est pas un as : 28 choix.</li></ol>\[\card=5\times256\times28=35\,840,\]\[\Prob=\frac{35\,840}{32^5}=\boxed{\frac{35}{32\,768}}\approx0{,}0011.\]</div>
+<div class="copie"><p class="lab">4 as consécutivement</p><p>Les 4 as doivent occuper 4 places qui se suivent : les places 1 à 4, ou les places 2 à 5. Seulement 2 choix de positions au lieu de 5 :</p>\[\card=2\times4^4\times28=14\,336,\]\[\Prob=\frac{14\,336}{32^5}=\boxed{\frac7{16\,384}}\approx0{,}0004.\]</div>
+<div class="copie"><p class="lab">3 cœurs et 2 rois exactement</p><p><strong>Le piège</strong> : le roi de cœur est à la fois un cœur et un roi. On range les cartes en quatre familles :</p><ul><li>le roi de cœur (1 carte), noté \(R_\heartsuit\) ;</li><li>les autres cœurs (7 cartes) ;</li><li>les autres rois (3 cartes) ;</li><li>les autres cartes, ni cœur ni roi (\(32-7-3-1=21\) cartes).</li></ul><p>Si \(k\) est le nombre de fois où sort \(R_\heartsuit\), il faut \(3-k\) autres cœurs, \(2-k\) autres rois, et le reste en « autres cartes ». Comme le tirage est avec remise, \(R_\heartsuit\) peut sortir 0, 1 ou 2 fois.</p>
+<p><u>Cas \(k=0\)</u> : 3 autres cœurs et 2 autres rois. Places des 3 cœurs : \(\binom53=10\) (les rois prennent les 2 autres). Contenu : \(7^3\times3^2\).</p>\[10\times343\times9=30\,870.\]
+<p><u>Cas \(k=1\)</u> : \(R_\heartsuit\), 2 autres cœurs, 1 autre roi, 1 autre carte. Places : 5 pour \(R_\heartsuit\), puis \(\binom42=6\) pour les 2 cœurs, puis 2 pour le roi (la dernière place est pour l'autre carte), soit \(5\times6\times2=60\). Contenu : \(7^2\times3\times21\).</p>\[60\times49\times3\times21=185\,220.\]
+<p><u>Cas \(k=2\)</u> : \(R_\heartsuit\) deux fois, 1 autre cœur, 0 autre roi, 2 autres cartes. Places : \(\binom52=10\) pour \(R_\heartsuit\), puis 3 pour le cœur, soit \(30\). Contenu : \(1\times7\times21^2\).</p>\[30\times7\times441=92\,610.\]
+<p>Ces trois cas sont incompatibles, donc :</p>\[\card=30\,870+185\,220+92\,610=308\,700,\]\[\Prob=\frac{308\,700}{32^5}=\boxed{\frac{77\,175}{8\,388\,608}}\approx0{,}0092.\]</div>
+<div class="prof"><p class="lab">Les erreurs fréquentes</p><ul><li>Ne compter que le cas \(k=0\) (oublier le roi de cœur) : on trouve \(30\,870\) au lieu de \(308\,700\), dix fois trop peu.</li><li>Oublier le cas \(k=2\) : avec remise, le roi de cœur peut sortir deux fois. Sans remise, ce cas n'existerait pas.</li><li>Oublier de choisir les positions : \(7^3\times3^2\) seul compte une seule disposition (cœurs d'abord, rois ensuite).</li></ul><p>Quand une carte appartient à deux catégories à la fois, découpe toujours en cas selon le nombre de fois où elle apparaît.</p></div></details></article>
+<article class="exo"><p class="exo-n">Exercice C-97</p><div class="exo-q"><p>On lance trois fois de suite un dé classique (non pipé) et on désigne par \((a,b,c)\) la liste des résultats obtenus. On considère le polynôme \(P(x)=ax^2+bx+c\) et les événements :</p><ul><li>\(A\) : « \(P\) a deux racines réelles distinctes » ;</li><li>\(B\) : « \(P\) a une racine réelle double » ;</li><li>\(C\) : « \(P\) n'a pas de racine réelle ».</li></ul><ol><li>Calculer les probabilités des événements \(A\), \(B\) et \(C\).</li><li>Écrire un programme Python permettant de calculer ces trois probabilités.</li></ol></div><details class="tex2jax_ignore"><summary>Voir la correction</summary><div class="copie"><p class="lab">Correction</p><p><u>Le modèle.</u> \(\Omega=[\![1,6]\!]^3\), \(\card(\Omega)=216\), probabilité uniforme (dé non pipé). Comme \(a\geq1\), \(P\) est de degré 2, de discriminant \(\Delta=b^2-4ac\). Donc :</p><p>\(A\) : « \(b^2&gt;4ac\) », \(B\) : « \(b^2=4ac\) », \(C\) : « \(b^2&lt;4ac\) ».</p>
+<p><u>1. L'idée</u> : on fixe \(b\), puis on compte les couples \((a,c)\).</p>
+<p><strong>Événement \(B\)</strong> : \(b^2=4ac\) impose \(b\) pair. \(b=2\) : \(ac=1\), un couple \((1,1)\). \(b=4\) : \(ac=4\), trois couples \((1,4),(2,2),(4,1)\). \(b=6\) : \(ac=9\), un couple \((3,3)\). Donc \(\card(B)=5\) et \(\Prob(B)=\boxed{\dfrac5{216}}\).</p>
+<p><strong>Événement \(A\)</strong> : \(ac&lt;\dfrac{b^2}4\).</p><ul><li>\(b=1\) ou \(b=2\) : \(ac&lt;\frac14\) ou \(ac&lt;1\), impossible : 0 couple.</li><li>\(b=3\) : \(ac&lt;2{,}25\), soit \(ac\leq2\) : \((1,1),(1,2),(2,1)\) : 3 couples.</li><li>\(b=4\) : \(ac&lt;4\), soit \(ac\leq3\) : \((1,1),(1,2),(2,1),(1,3),(3,1)\) : 5 couples.</li><li>\(b=5\) : \(ac&lt;6{,}25\), soit \(ac\leq6\). Pour \(a=1\) : \(c\leq6\), 6 choix ; \(a=2\) : \(c\leq3\), 3 choix ; \(a=3\) : \(c\leq2\), 2 choix ; \(a=4,5,6\) : \(c=1\), 1 choix chacun. Total : \(6+3+2+1+1+1=14\).</li><li>\(b=6\) : \(ac&lt;9\), soit \(ac\leq8\). \(a=1\) : 6 ; \(a=2\) : \(c\leq4\), 4 ; \(a=3\) : \(c\leq2\), 2 ; \(a=4\) : \(c\leq2\), 2 ; \(a=5,6\) : 1 chacun. Total : \(6+4+2+2+1+1=16\).</li></ul><p>\(\card(A)=0+0+3+5+14+16=38\) et \(\Prob(A)=\dfrac{38}{216}=\boxed{\dfrac{19}{108}}\).</p>
+<p><strong>Événement \(C\)</strong> : \(A\), \(B\), \(C\) forment un système complet (selon le signe de \(\Delta\)), donc \(\Prob(C)=1-\dfrac{38}{216}-\dfrac5{216}=\dfrac{173}{216}\). Ainsi \(\Prob(C)=\boxed{\dfrac{173}{216}}\approx0{,}80\).</p></div>
+<div class="copie"><p class="lab">2. Le programme Python</p><p>On parcourt les 216 triplets avec trois boucles et on compte selon le signe de \(\Delta\) :</p>
+<pre class="code"><code>def probas():
+    nA, nB, nC = 0, 0, 0
+    for a in range(1, 7):
+        for b in range(1, 7):
+            for c in range(1, 7):
+                delta = b**2 - 4*a*c
+                if delta &gt; 0:
+                    nA += 1
+                elif delta == 0:
+                    nB += 1
+                else:
+                    nC += 1
+    return nA / 216, nB / 216, nC / 216
+
+print(probas())   # (0.1759..., 0.0231..., 0.8009...)</code></pre>
+<p>Le programme affiche environ \(0{,}176\), \(0{,}023\) et \(0{,}801\), ce qui confirme \(\frac{38}{216}\), \(\frac5{216}\) et \(\frac{173}{216}\).</p></div><div class="prof"><p class="lab">À retenir</p><ul><li><code>range(1, 7)</code> donne 1, 2, …, 6 : la borne de droite est exclue.</li><li>Pour \(C\), passer par le système complet évite de recompter 173 cas.</li><li>Si le dé n'avait pas été équilibré, le programme se modifie facilement : on ajouterait au compteur la probabilité du triplet au lieu de 1.</li></ul></div></details></article>
+</div></section>
+
+<section class="lesson" id="eval-a-cours" data-part="Partie A · Univers, événements, probabilités" data-title="Évaluation de partie A : cours et démonstrations" hidden><header class="lhead"><p class="eyebrow">Partie A · Univers, événements, probabilités · Étape 9 sur 11<span class="meta">15 min</span></p><h2>Évaluation de partie A : cours et démonstrations</h2></header><div class="lbody">
+<p class="objectif">Restituer les définitions et refaire les démonstrations du cours, en 15 minutes, sur une feuille, sans le cours. Notée sur 20.</p>
+<div class="chrono" data-min="15"><p class="chrono-lab">Évaluation cours de la partie A, 15 minutes</p><p class="chrono-t" aria-live="off">15:00</p><div class="chrono-b"><button type="button" class="btn c-start">Démarrer</button><button type="button" class="btn ghost c-reset">Remettre à zéro</button></div><p class="chrono-end" hidden>Temps écoulé. Pose ton stylo, puis ouvre les corrections.</p></div>
+<div class="prof"><p class="lab">Après l'évaluation</p><p>Moins de 12/20 : relis l'étape 4 (questions 1 à 3) ou l'étape 5 (question 4) ou l'étape 3 (question 5), note dans ton carnet d'erreurs ce qui manquait, et refais l'évaluation le lendemain.</p></div>
+<h3 class="exos-h">Vérifie que tu as compris</h3>
+<article class="exo"><p class="exo-n">Question 1 · 3 points</p><div class="exo-q"><p>Donner la définition d'une probabilité sur un univers fini \(\Omega\).</p></div><details class="tex2jax_ignore"><summary>Voir la correction</summary><div class="copie"><p class="lab">Correction</p><p>Une probabilité sur \((\Omega,\mathcal P(\Omega))\) est une application \(\Prob:\mathcal P(\Omega)\to\R\) telle que : (i) \(\Prob(A)\geq0\) pour tout événement \(A\) ; (ii) \(\Prob(\Omega)=1\) ; (iii) pour tous événements <strong>incompatibles</strong> \(A\) et \(B\), \(\Prob(A\cup B)=\Prob(A)+\Prob(B)\).</p></div><div class="prof"><p class="lab">Barème</p><p>1 point par axiome. Oublier « incompatibles » dans (iii) : 0 point pour cet axiome.</p></div></details></article>
+<article class="exo"><p class="exo-n">Question 2 · 5 points</p><div class="exo-q"><p>À partir de la définition, démontrer que pour tous événements \(A\) et \(B\) : <strong>a.</strong> \(\Prob(\overline A)=1-\Prob(A)\) ; <strong>b.</strong> si \(A\subset B\), alors \(\Prob(A)\leq\Prob(B)\).</p></div><details class="tex2jax_ignore"><summary>Voir la correction</summary><div class="copie"><p class="lab">Correction</p><p><strong>a.</strong> \(A\) et \(\overline A\) sont incompatibles et \(A\cup\overline A=\Omega\). Par (iii) puis (ii) : \(\Prob(A)+\Prob(\overline A)=\Prob(\Omega)=1\), donc \(\Prob(\overline A)=1-\Prob(A)\).</p>
+<p><strong>b.</strong> Si \(A\subset B\), alors \(B=A\cup(B\cap\overline A)\), et \(A\), \(B\cap\overline A\) sont incompatibles. Par (iii) : \(\Prob(B)=\Prob(A)+\Prob(B\cap\overline A)\). Par (i), \(\Prob(B\cap\overline A)\geq0\), donc \(\Prob(B)\geq\Prob(A)\).</p></div><div class="prof"><p class="lab">Barème</p><p>a. 2 points (1 pour « incompatibles et réunion égale à \(\Omega\) », 1 pour le calcul). b. 3 points (1,5 pour le découpage de \(B\) justifié, 1 pour l'axiome (iii), 0,5 pour la positivité citée).</p></div></details></article>
+<article class="exo"><p class="exo-n">Question 3 · 4 points</p><div class="exo-q"><p>Démontrer que pour tous événements \(A\) et \(B\) : \(\Prob(A\cup B)=\Prob(A)+\Prob(B)-\Prob(A\cap B)\).</p></div><details class="tex2jax_ignore"><summary>Voir la correction</summary><div class="copie"><p class="lab">Correction</p><p>On a \(A=(A\cap B)\cup(A\cap\overline B)\), réunion de deux événements incompatibles, donc \(\Prob(A\cap\overline B)=\Prob(A)-\Prob(A\cap B)\).</p>
+<p>Puis \(A\cup B=B\cup(A\cap\overline B)\), réunion de deux événements incompatibles, donc :</p>\[\begin{aligned}\Prob(A\cup B)&=\Prob(B)+\Prob(A\cap\overline B)\\&=\Prob(A)+\Prob(B)-\Prob(A\cap B).\end{aligned}\]</div><div class="prof"><p class="lab">Barème</p><p>2 points par découpage justifié (le mot « incompatibles » est exigé à chaque fois).</p></div></details></article>
+<article class="exo"><p class="exo-n">Question 4 · 4 points</p><div class="exo-q"><p>Soit \(\Omega=\{\omega_1,\dots,\omega_n\}\). Démontrer que s'il existe une probabilité uniforme \(\Prob\) sur \(\Omega\), alors \(\Prob(A)=\dfrac{\card(A)}{\card(\Omega)}\) pour tout événement \(A\).</p></div><details class="tex2jax_ignore"><summary>Voir la correction</summary><div class="copie"><p class="lab">Correction</p><p>Il existe \(p\) tel que \(\Prob(\{\omega_i\})=p\) pour tout \(i\). Les événements élémentaires forment un système complet, donc \(\displaystyle\sum_{i=1}^n\Prob(\{\omega_i\})=1\), soit \(np=1\) et \(p=\frac1n\).</p><p>Soit \(A\) un événement. \(A\) est la réunion des \(\{\omega_i\}\) pour \(\omega_i\in A\), deux à deux incompatibles. Par V-2.7 : \(\Prob(A)=\displaystyle\sum_{\omega_i\in A}\frac1n=\frac{\card(A)}n=\frac{\card(A)}{\card(\Omega)}\).</p></div><div class="prof"><p class="lab">Barème</p><p>2 points pour \(p=\frac1n\) (système complet cité), 2 points pour la formule (découpage en événements élémentaires incompatibles).</p></div></details></article>
+<article class="exo"><p class="exo-n">Question 5 · 4 points</p><div class="exo-q"><p>Définir un système complet d'événements. On lance deux fois une pièce : donner un système complet de 3 événements, en justifiant.</p></div><details class="tex2jax_ignore"><summary>Voir la correction</summary><div class="copie"><p class="lab">Correction</p><p>Une famille finie \((B_i)_{i\in I}\) d'événements est un système complet si les \(B_i\) sont deux à deux incompatibles et si leur réunion est \(\Omega\).</p><p>Exemple : \(N_0\), \(N_1\), \(N_2\) : « on obtient exactement 0, 1, 2 fois pile ». Le nombre de piles prend une seule valeur, donc ces événements sont deux à deux incompatibles ; et ce nombre est forcément 0, 1 ou 2, donc leur réunion est \(\Omega\).</p></div><div class="prof"><p class="lab">Barème</p><p>2 points pour la définition (1 par condition), 2 points pour l'exemple justifié. Tout autre exemple correct et justifié est accepté, par exemple \(P_1\cap P_2\), \(F_1\cap F_2\), « un pile et un face ».</p></div></details></article>
+</div></section>
+
+<section class="lesson" id="eval-a-exos" data-part="Partie A · Univers, événements, probabilités" data-title="Évaluation de partie A : exercices" hidden><header class="lhead"><p class="eyebrow">Partie A · Univers, événements, probabilités · Étape 10 sur 11<span class="meta">15 min</span></p><h2>Évaluation de partie A : exercices</h2></header><div class="lbody">
+<p class="objectif">Trois exercices en 15 minutes, sur une feuille, sans le cours. Notés sur 20.</p>
+<div class="chrono" data-min="15"><p class="chrono-lab">Évaluation exercices de la partie A, 15 minutes</p><p class="chrono-t" aria-live="off">15:00</p><div class="chrono-b"><button type="button" class="btn c-start">Démarrer</button><button type="button" class="btn ghost c-reset">Remettre à zéro</button></div><p class="chrono-end" hidden>Temps écoulé. Pose ton stylo, puis ouvre les corrections.</p></div>
+<div class="prof"><p class="lab">Après l'évaluation</p><p>Moins de 12/20 : refais l'étape de la méthode manquée (7 pour l'exercice 1, 5 pour l'exercice 2, 8 pour l'exercice 3), puis refais l'évaluation le lendemain.</p></div>
+<h3 class="exos-h">Vérifie que tu as compris</h3>
+<article class="exo"><p class="exo-n">Exercice 1 · 6 points</p><div class="exo-q"><p>Une urne contient 4 boules rouges et 6 boules noires, indiscernables au toucher. On tire simultanément 3 boules. Calculer la probabilité d'obtenir :</p><p><strong>a.</strong> exactement 2 boules rouges ; <strong>b.</strong> au moins une boule rouge ; <strong>c.</strong> trois boules de la même couleur.</p></div><details class="tex2jax_ignore"><summary>Voir la correction</summary><div class="copie"><p class="lab">Correction</p><p>\(\Omega\) est l'ensemble des parties à 3 éléments des 10 boules : \(\card(\Omega)=\binom{10}3=120\). Boules indiscernables au toucher, tirage au hasard : probabilité uniforme.</p>
+<p><strong>a.</strong> 2 rouges parmi 4 et 1 noire parmi 6 : \(\binom42\binom61=6\times6=36\). Probabilité \(\dfrac{36}{120}=\boxed{\dfrac3{10}}\).</p>
+<p><strong>b.</strong> Contraire : « aucune rouge », soit 3 noires parmi 6 : \(\binom63=20\). Probabilité \(1-\dfrac{20}{120}=\boxed{\dfrac56}\).</p>
+<p><strong>c.</strong> « Trois rouges » et « trois noires » sont incompatibles : \(\binom43+\binom63=4+20=24\). Probabilité \(\dfrac{24}{120}=\boxed{\dfrac15}\).</p></div><div class="prof"><p class="lab">Barème</p><p>Modèle et équiprobabilité justifiés : 1,5 pt. a : 1,5 pt ; b : 1,5 pt (passage au contraire) ; c : 1,5 pt (incompatibilité citée).</p></div></details></article>
+<article class="exo"><p class="exo-n">Exercice 2 · 6 points</p><div class="exo-q"><p>Un dé à six faces est truqué de sorte que la probabilité d'obtenir la face \(k\) soit proportionnelle à \(k^2\).</p><p><strong>a.</strong> Déterminer \(\Prob(\{k\})\) pour tout \(k\in[\![1,6]\!]\). <strong>b.</strong> Calculer la probabilité d'obtenir un nombre pair. <strong>c.</strong> Calculer la probabilité d'obtenir au moins 5.</p></div><details class="tex2jax_ignore"><summary>Voir la correction</summary><div class="copie"><p class="lab">Correction</p><p><strong>a.</strong> Il existe \(\lambda\) tel que \(\Prob(\{k\})=\lambda k^2\) pour tout \(k\). Les événements élémentaires forment un système complet :</p>\[\lambda(1+4+9+16+25+36)=1\]\[\iff91\lambda=1\iff\lambda=\frac1{91}.\]<p>Donc \(\Prob(\{k\})=\boxed{\dfrac{k^2}{91}}\), positif : c'est bien une probabilité.</p>
+<p><strong>b.</strong> \(\Prob(\{2,4,6\})=\dfrac{4+16+36}{91}=\dfrac{56}{91}=\boxed{\dfrac8{13}}\).</p>
+<p><strong>c.</strong> \(\Prob(\{5,6\})=\dfrac{25+36}{91}=\boxed{\dfrac{61}{91}}\).</p></div><div class="prof"><p class="lab">Barème</p><p>a : 3 pts (forme \(\lambda k^2\) : 1 ; somme égale à 1 justifiée : 1,5 ; résultat : 0,5). b et c : 1,5 pt chacun. Utiliser la probabilité uniforme : 0 point.</p></div></details></article>
+<article class="exo"><p class="exo-n">Exercice 3 · 8 points</p><div class="exo-q"><p>Un code secret est formé de 4 chiffres (de 0 à 9), choisis au hasard ; un même chiffre peut apparaître plusieurs fois. Calculer la probabilité que :</p><p><strong>a.</strong> les quatre chiffres soient distincts ; <strong>b.</strong> le code contienne au moins un 0 ; <strong>c.</strong> le code contienne exactement deux fois le chiffre 7 ; <strong>d.</strong> le code contienne au moins un 0 ou au moins un 1.</p></div><details class="tex2jax_ignore"><summary>Voir la correction</summary><div class="copie"><p class="lab">Correction</p><p>\(\Omega=[\![0,9]\!]^4\) (4-listes de chiffres), \(\card(\Omega)=10^4\). Choix au hasard : probabilité uniforme.</p>
+<p><strong>a.</strong> Listes de 4 chiffres distincts : \(10\times9\times8\times7=5\,040\). Probabilité \(\dfrac{5\,040}{10\,000}=\boxed{\dfrac{63}{125}}=0{,}504\).</p>
+<p><strong>b.</strong> Contraire : « aucun 0 », soit \(9^4=6\,561\) codes. Probabilité \(1-\dfrac{6\,561}{10\,000}=\boxed{\dfrac{3\,439}{10\,000}}\).</p>
+<p><strong>c.</strong> Places des deux 7 : \(\binom42=6\) ; les deux autres places : un chiffre différent de 7, \(9^2=81\). Soit \(6\times81=486\) codes et une probabilité \(\dfrac{486}{10\,000}=\boxed{\dfrac{243}{5\,000}}\).</p>
+<p><strong>d.</strong> Le contraire de « au moins un 0 ou au moins un 1 » est « aucun 0 et aucun 1 » (De Morgan) : les 4 chiffres sont pris parmi les 8 autres, \(8^4=4\,096\) codes. Probabilité \(1-\dfrac{4\,096}{10\,000}=\dfrac{5\,904}{10\,000}=\boxed{\dfrac{369}{625}}\).</p></div><div class="prof"><p class="lab">Barème</p><p>Modèle : 1 pt. a : 1,5 pt ; b : 1,5 pt ; c : 2 pts (choix des places : 1) ; d : 2 pts (De Morgan : 1). En d, additionner les probabilités de « au moins un 0 » et de « au moins un 1 » sans retrancher l'intersection : 0 point.</p></div></details></article>
+</div></section>
+
+<section class="lesson" id="copie" data-part="Pour finir" data-title="Ce que le correcteur attend" hidden><header class="lhead"><p class="eyebrow">Pour finir · Étape 11 sur 11<span class="meta">6 min</span></p><h2>Ce que le correcteur attend</h2></header><div class="lbody">
+<p class="objectif">Les réflexes de rédaction qui rapportent des points sur une copie de probabilités.</p>
+<div class="retenir"><p class="lab">Les six réflexes</p><ol><li><strong>Décrire l'univers</strong> (« une issue est … ») et donner son cardinal.</li><li><strong>Justifier l'équiprobabilité</strong> par un mot de l'énoncé (« au hasard », « équilibré », « indiscernables ») avant d'écrire « favorables sur possibles ».</li><li><strong>Nommer chaque événement</strong> par une lettre, avec sa phrase entre guillemets.</li><li><strong>Citer la propriété utilisée</strong> : « incompatibles, donc … », « événement contraire », « système complet ».</li><li><strong>« Au moins un »</strong> : passer au contraire.</li><li><strong>Contrôler le résultat</strong> : une probabilité est dans \([0,1]\) ; des événements d'un système complet ont des probabilités de somme 1.</li></ol></div>
+<h3>Quel outil pour quelle question</h3>
+<div class="table-wrap"><table><thead><tr><th>On te demande…</th><th>L'outil</th></tr></thead><tbody>
+<tr><td>d'écrire un événement avec des \(P_i\), \(F_i\)</td><td>« pour tout » → \(\cap\) ; « il existe » → \(\cup\) ; De Morgan pour le contraire</td></tr>
+<tr><td>\(\Prob(A\cup B)\)</td><td>\(\Prob(A)+\Prob(B)-\Prob(A\cap B)\), ou somme si incompatibles</td></tr>
+<tr><td>une probabilité avec un dé truqué</td><td>\(\Prob(\{k\})\) sous la forme donnée, puis somme égale à 1</td></tr>
+<tr><td>un tirage simultané</td><td>parties : \(\binom np\), on construit la main par choix successifs</td></tr>
+<tr><td>des tirages successifs avec remise</td><td>\(p\)-listes : \(n^p\) ; d'abord les positions, puis le contenu</td></tr>
+<tr><td>des tirages successifs sans remise</td><td>arrangements : \(n(n-1)\cdots(n-p+1)\)</td></tr>
+<tr><td>une carte dans deux catégories (roi de cœur)</td><td>découper en cas selon le nombre de fois où elle apparaît</td></tr></tbody></table></div>
+<div class="prof"><p class="lab">Le mot du prof</p><p>Quand tu hésites entre deux façons de compter, fais les deux sur un petit cas (2 ou 3 cartes, 2 lancers) que tu peux lister à la main. Si les nombres ne concordent pas, l'une des deux compte certains cas deux fois. C'est la meilleure assurance contre les erreurs de dénombrement.</p></div>
+</div></section>
+    <div class="pager">
+      <a class="btn ghost" id="prev" href="#accueil">← Étape précédente</a>
+      <div class="right">
+        <p class="done-note" id="done-note" hidden>Étape validée</p>
+        <button type="button" class="linkbtn" id="undo" hidden>Annuler la validation</button>
+        <a class="btn" id="next" href="#a1">J'ai compris, étape suivante →</a>
+      </div>
+    </div>
+  </main>
+</div>
+
+<script>
+window.MathJax = {
+  tex: { inlineMath: [['\\(','\\)']], displayMath: [['\\[','\\]']],
+         macros: { R: '\\mathbb{R}', N: '\\mathbb{N}', Prob: '\\mathbb{P}', card: '\\operatorname{card}' } },
+  svg: { fontCache: 'global' },
+  startup: { typeset: false }
+};
+</script>
+<script src="assets/mathjax/tex-svg.js"></script>
+<script>
+(function(){
+  var lessons = Array.prototype.slice.call(document.querySelectorAll('.lesson'));
+  var ids = lessons.map(function(s){ return s.id; });
+  var KEY = 'parcours-probabilites-etapes';
+  var done = {};
+  try { done = JSON.parse(localStorage.getItem(KEY) || '{}') || {}; } catch(e){ done = {}; }
+  function save(){ try { localStorage.setItem(KEY, JSON.stringify(done)); } catch(e){} }
+
+  // ----- sommaire -----
+  var nav = document.getElementById('nav'), html = '', part = null, n = 0;
+  lessons.forEach(function(s){
+    var p = s.dataset.part || '';
+    if (p !== part){ if (part !== null) html += '</ol>'; html += (p ? '<p class="nav-part">' + p + '</p>' : '') + '<ol class="nav-list">'; part = p; }
+    var num = s.id === 'accueil' ? 'i' : String(++n);
+    html += '<li><a href="#' + s.id + '" data-id="' + s.id + '"><span class="nav-n">' + num + '</span><span>' + s.dataset.title + '</span></a></li>';
+  });
+  nav.innerHTML = html + '</ol>';
+  var links = Array.prototype.slice.call(nav.querySelectorAll('a'));
+  var total = ids.length - 1;
+
+  links.forEach(function(a){ a.dataset.num = a.querySelector('.nav-n').textContent; });
+  var resetBtn = document.getElementById('reset');
+
+  function refreshProgress(){
+    var c = 0;
+    links.forEach(function(a){
+      var d = !!done[a.dataset.id] && a.dataset.id !== 'accueil';
+      a.classList.toggle('done', d);
+      a.querySelector('.nav-n').textContent = d ? '✓' : a.dataset.num;
+      if (d) c++;
+    });
+    document.getElementById('prog-fill').style.width = (100 * c / total) + '%';
+    document.getElementById('prog-txt').textContent = c + ' étape' + (c > 1 ? 's' : '') + ' validée' + (c > 1 ? 's' : '') + ' sur ' + total;
+    document.getElementById('mini-prog').textContent = c + ' / ' + total;
+    resetBtn.hidden = c === 0;
+    disarmReset();
+  }
+
+  // remise à zéro : deux appuis, sans fenêtre de confirmation
+  var armed = false, armTimer = null;
+  function disarmReset(){ armed = false; clearTimeout(armTimer); resetBtn.textContent = 'Remettre ma progression à zéro'; resetBtn.classList.remove('warn'); }
+  resetBtn.addEventListener('click', function(){
+    if (!armed){ armed = true; resetBtn.textContent = 'Appuie encore pour tout effacer'; resetBtn.classList.add('warn'); armTimer = setTimeout(disarmReset, 5000); return; }
+    done = {}; save(); refreshProgress(); refreshDone();
+  });
+
+  // ----- formules : rendues à l'ouverture de l'étape -----
+  var typeset = {};
+  function renderMath(el){
+    if (typeset[el.id] || !window.MathJax || !MathJax.typesetPromise) return;
+    typeset[el.id] = true;
+    MathJax.typesetPromise([el]).catch(function(){ typeset[el.id] = false; });
+  }
+
+  var side = document.getElementById('side'), scrim = document.getElementById('scrim'), menuBtn = document.getElementById('menu-btn');
+  function closeMenu(){ side.classList.remove('open'); scrim.hidden = true; menuBtn.setAttribute('aria-expanded','false'); }
+  menuBtn.addEventListener('click', function(){
+    var o = !side.classList.contains('open');
+    side.classList.toggle('open', o); scrim.hidden = !o; menuBtn.setAttribute('aria-expanded', String(o));
+  });
+  scrim.addEventListener('click', closeMenu);
+
+  var prev = document.getElementById('prev'), next = document.getElementById('next'), doneNote = document.getElementById('done-note'), undo = document.getElementById('undo');
+  var current = 0;
+  function refreshDone(){ var d = !!done[ids[current]] && current > 0; doneNote.hidden = !d; undo.hidden = !d; }
+  undo.addEventListener('click', function(){ delete done[ids[current]]; save(); refreshProgress(); refreshDone(); });
+  function show(id, scroll){
+    var i = ids.indexOf(id); if (i < 0) i = 0;
+    current = i;
+    document.querySelectorAll('video').forEach(function(v){ try { v.pause(); } catch(e){} });
+    lessons.forEach(function(s, k){ s.hidden = k !== i; });
+    links.forEach(function(a){ if (a.dataset.id === ids[i]) a.setAttribute('aria-current','page'); else a.removeAttribute('aria-current'); });
+    renderMath(lessons[i]);
+    prev.hidden = i === 0;
+    if (i > 0) prev.setAttribute('href', '#' + ids[i-1]);
+    var last = i === ids.length - 1;
+    next.setAttribute('href', last ? '#accueil' : '#' + ids[i+1]);
+    next.textContent = i === 0 ? 'Commencer le parcours →' : (last ? 'Valider et revenir au début' : "J'ai compris, étape suivante →");
+    refreshDone();
+    closeMenu();
+    if (scroll) window.scrollTo(0, 0);
+  }
+  next.addEventListener('click', function(){ if (current > 0){ done[ids[current]] = true; save(); refreshProgress(); } });
+  window.addEventListener('hashchange', function(){ show(location.hash.slice(1), true); });
+
+  // ----- chronomètres : calculés sur l'heure réelle, donc justes même si l'onglet passe en arrière-plan -----
+  document.querySelectorAll('.chrono').forEach(function(c){
+    var totalS = (+c.dataset.min || 15) * 60, left = totalS, timer = null, endAt = 0;
+    var t = c.querySelector('.chrono-t'), b = c.querySelector('.c-start'), r = c.querySelector('.c-reset'), end = c.querySelector('.chrono-end');
+    function draw(){ var m = Math.floor(left / 60), s = left % 60; t.textContent = (m < 10 ? '0' : '') + m + ':' + (s < 10 ? '0' : '') + s; }
+    function stop(){ clearInterval(timer); timer = null; b.textContent = left === totalS ? 'Démarrer' : 'Reprendre'; }
+    function tick(){
+      left = Math.max(0, Math.ceil((endAt - Date.now()) / 1000)); draw();
+      if (left <= 0){ stop(); b.textContent = 'Terminé'; end.hidden = false; }
+    }
+    b.addEventListener('click', function(){
+      if (timer){ tick(); if (timer) stop(); return; }
+      if (left === 0) return;
+      end.hidden = true; b.textContent = 'Pause';
+      endAt = Date.now() + left * 1000;
+      timer = setInterval(tick, 250);
+    });
+    r.addEventListener('click', function(){ clearInterval(timer); timer = null; left = totalS; draw(); b.textContent = 'Démarrer'; end.hidden = true; });
+    document.addEventListener('visibilitychange', function(){ if (timer && !document.hidden) tick(); });
+  });
+
+  // corrections : formules rendues à l'ouverture
+  document.querySelectorAll('.exo details').forEach(function(d){
+    d.addEventListener('toggle', function(){
+      if (!d.open || !d.classList.contains('tex2jax_ignore')) return;
+      d.classList.remove('tex2jax_ignore');
+      if (window.MathJax && MathJax.typesetPromise) MathJax.typesetPromise([d]).catch(function(){});
+    });
+  });
+
+  refreshProgress();
+  show(location.hash.slice(1) || 'accueil', true);
+  // si MathJax arrive après le premier affichage
+  var tries = 0, wait = setInterval(function(){
+    if (window.MathJax && MathJax.typesetPromise){ clearInterval(wait); renderMath(lessons[current]); }
+    else if (++tries > 100) clearInterval(wait);
+  }, 150);
+})();
+</script>
+
+</body>
+</html>
