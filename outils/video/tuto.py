@@ -5,7 +5,8 @@ Un tuto s'écrit en Python (outils/video/tutos/<nom>.py) comme une suite de rép
 par la voix, et les gestes faits au tableau pendant qu'elle est prononcée.
 
     python3 outils/video/tuto.py outils/video/tutos/<nom>.py --brouillon /tmp/images   # contrôle de mise en page
-    KOKORO_DIR=/chemin/modeles python3 outils/video/tuto.py outils/video/tutos/<nom>.py  # la vidéo
+    python3 outils/video/tuto.py outils/video/tutos/<nom>.py --edge                   # la vidéo, voix Henri (gratuite)
+    KOKORO_DIR=/chemin/modeles python3 outils/video/tuto.py outils/video/tutos/<nom>.py  # la vidéo, voix Kokoro
 
 Voix de synthèse Kokoro (ff_siwis) → minutage des gestes → capture image par image de tableau.html
 (Playwright, 1920 × 1080) → assemblage ffmpeg → sous-titres WebVTT. Sorties : videos/<nom>.mp4 et .vtt.
@@ -237,14 +238,55 @@ def decouper_narration(son, textes, synth, hz=24000):
     return pistes
 
 
-def produire(tuto, kokoro_dir, narration=None):
+def voix_edge(nom="fr-FR-HenriNeural", hz=24000):
+    """Voix neuronale Microsoft (edge-tts, gratuite, sans clé). Chaque réplique est mise en cache
+    (outils/video/.cache-voix), si bien qu'une vidéo refaite garde exactement la même voix."""
+    import asyncio
+    import hashlib
+    import numpy as np
+    import edge_tts
+    if os.path.exists("/root/.ccr/ca-bundle.crt"):
+        os.environ.setdefault("SSL_CERT_FILE", "/root/.ccr/ca-bundle.crt")
+    cache = os.path.join(ICI, ".cache-voix")
+    os.makedirs(cache, exist_ok=True)
+    proxy = os.environ.get("HTTPS_PROXY") or os.environ.get("https_proxy")
+
+    def dire(texte):
+        cle = hashlib.sha1((nom + "|" + texte).encode()).hexdigest()[:16]
+        mp3 = os.path.join(cache, cle + ".mp3")
+        if not os.path.exists(mp3) or os.path.getsize(mp3) == 0:
+            for essai in range(4):
+                try:
+                    asyncio.run(edge_tts.Communicate(texte, nom, rate="-4%", proxy=proxy).save(mp3 + ".tmp"))
+                    os.replace(mp3 + ".tmp", mp3)
+                    break
+                except Exception as e:
+                    print("  edge-tts, nouvel essai :", e, flush=True)
+            else:
+                raise RuntimeError("edge-tts indisponible")
+        son = lire_audio(mp3, hz)
+        # on retire les silences de début et de fin : les pauses sont gérées par le minutage.
+        fort = np.where(np.abs(son) > 0.01)[0]
+        if len(fort):
+            son = son[max(0, fort[0] - int(0.03 * hz)): fort[-1] + int(0.08 * hz)]
+        return son
+    return dire
+
+
+def produire(tuto, kokoro_dir, narration=None, edge=None):
     import numpy as np
     import soundfile as sf
     hz = 24000
-    from kokoro_onnx import Kokoro
-    k = Kokoro(os.path.join(kokoro_dir, "kokoro-v1.0.onnx"), os.path.join(kokoro_dir, "voices-v1.0.bin"))
-    kokoro = lambda texte: k.create(texte, voice="ff_siwis", speed=1.0, lang="fr-fr")[0]
-    if narration:
+    if edge and not narration:
+        dire = voix_edge(edge, hz)
+        kokoro = None
+    else:
+        from kokoro_onnx import Kokoro
+        k = Kokoro(os.path.join(kokoro_dir, "kokoro-v1.0.onnx"), os.path.join(kokoro_dir, "voices-v1.0.bin"))
+        kokoro = lambda texte: k.create(texte, voice="ff_siwis", speed=1.0, lang="fr-fr")[0]
+    if edge and not narration:
+        synth = lambda texte: dire(parle(texte))
+    elif narration:
         voix = [r for r in tuto.repliques if r["type"] == "voix"]
         pistes = iter(decouper_narration(lire_audio(narration, hz), [parle(r["texte"]) for r in voix], kokoro, hz))
         synth = lambda texte: next(pistes)
@@ -333,5 +375,10 @@ if __name__ == "__main__":
         print("\n\n".join(parle(r["texte"]) for r in t.repliques if r["type"] == "voix"))
     else:
         # --voix narration.mp3 : la narration enregistrée d'un seul tenant, découpée en répliques.
+        # --edge [fr-FR-HenriNeural] : voix neuronale Microsoft gratuite (sinon Kokoro).
         voix = sys.argv[sys.argv.index("--voix") + 1] if "--voix" in sys.argv else None
-        produire(charger(sys.argv[1]), os.environ.get("KOKORO_DIR", os.path.join(ICI, "modeles")), voix)
+        edge = None
+        if "--edge" in sys.argv:
+            i = sys.argv.index("--edge")
+            edge = sys.argv[i + 1] if i + 1 < len(sys.argv) and not sys.argv[i + 1].startswith("-") else "fr-FR-HenriNeural"
+        produire(charger(sys.argv[1]), os.environ.get("KOKORO_DIR", os.path.join(ICI, "modeles")), voix, edge)

@@ -13,6 +13,11 @@ V={
  'proba-uniforme':('<div class="copie"><p class="lab">Sur la copie : démonstration de V-5','before','Construire une probabilité, la probabilité uniforme (V-5) et l\'exercice C-94'),
  'proba-cartes':(None,None,'Correction de C-95 : full, brelan, deux paires, as et figures'),
  'proba-roi-de-coeur':(None,None,'Correction de C-96 : quatre as et le piège du roi de cœur'),
+ 'proba-discriminant':(None,None,'Correction de C-97 : compter selon le signe du discriminant, puis le programme Python'),
+ 'proba-denombrer':('<div class="prof"><p class="lab">Pourquoi ces formules ?</p>','before','D\'où viennent les formules de dénombrement : listes, arrangements, combinaisons'),
+ 'proba-traduire':('<div class="prof"><p class="lab">Pourquoi « et » donne une intersection</p>','before','Traduire une phrase en ensembles : l\'exercice C-90 et les lois de De Morgan'),
+ 'proba-pile-face':('Teste toujours les deux conditions.</p></div>','after','Lancers répétés : événements briques (C-92) et systèmes complets'),
+ 'proba-urne':('<div class="copie"><p class="lab">Sur la copie : l\'exemple du cours (cheveux et yeux)','before','Compter avec ou sans ordre (l\'urne sans remise) et le réflexe « au moins un »'),
 }
 p=R+'probabilites.html'; s=open(p).read()
 for n in sys.argv[1:]:
@@ -20,7 +25,7 @@ for n in sys.argv[1:]:
     if 'videos/%s.mp4'%n in s: continue
     if ancre is None:
         # au début de la correction de l'exercice (C-95 ou C-96)
-        ex={'proba-cartes':'Exercice C-95','proba-roi-de-coeur':'Exercice C-96'}[n]
+        ex={'proba-cartes':'Exercice C-95','proba-roi-de-coeur':'Exercice C-96','proba-discriminant':'Exercice C-97'}[n]
         i=s.index(ex); j=s.index('<summary>Voir la correction</summary>',i)+len('<summary>Voir la correction</summary>')
         s=s[:j]+fig(n,titre)+s[j:]
     else:

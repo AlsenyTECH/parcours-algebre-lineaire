@@ -1,0 +1,221 @@
+WEBVTT
+
+1
+00:00:00.600 --> 00:00:04.089
+Bonjour ! Exercice C quatre-vingt-dix-sept.
+
+2
+00:00:04.089 --> 00:00:07.903
+On lance trois fois un dé : on obtient a, b, c.
+
+3
+00:00:07.903 --> 00:00:12.122
+Et on regarde le polynôme a x carré plus b x plus c.
+
+4
+00:00:12.472 --> 00:00:15.147
+Une issue, c'est le triplet a, b, c :
+
+5
+00:00:15.147 --> 00:00:18.328
+six puissance trois, deux cent seize issues.
+
+6
+00:00:18.328 --> 00:00:21.508
+Le dé n'est pas pipé : probabilité uniforme.
+
+7
+00:00:21.858 --> 00:00:25.019
+Comme a vaut au moins un, P est vraiment de degré deux.
+
+8
+00:00:25.019 --> 00:00:28.065
+Le nombre de racines dépend du signe du discriminant,
+
+9
+00:00:28.065 --> 00:00:30.192
+delta égale b carré moins quatre a c.
+
+10
+00:00:30.542 --> 00:00:36.432
+Deux racines distinctes : delta positif. Une racine double : delta nul.
+
+11
+00:00:36.432 --> 00:00:39.502
+Pas de racine réelle : delta négatif.
+
+12
+00:00:39.852 --> 00:00:41.677
+Comment compter ? L'idée :
+
+13
+00:00:41.677 --> 00:00:46.592
+on fixe b, et on compte les couples a, c qui conviennent. Pourquoi b ?
+
+14
+00:00:46.592 --> 00:00:52.068
+Parce que la condition s'écrit avec b d'un côté, et le produit a c de l'autre.
+
+15
+00:00:53.018 --> 00:00:55.307
+Dressons la table des produits a fois c.
+
+16
+00:00:55.307 --> 00:00:59.540
+C'est une simple table de multiplication, et elle va tout faire pour nous.
+
+17
+00:00:59.890 --> 00:01:01.743
+Racine double d'abord :
+
+18
+00:01:01.743 --> 00:01:05.045
+b carré égale quatre a c. Il faut b pair.
+
+19
+00:01:05.045 --> 00:01:08.187
+Si b vaut deux, a c vaut un : une case.
+
+20
+00:01:08.537 --> 00:01:11.042
+Si b vaut quatre, a c vaut quatre :
+
+21
+00:01:11.042 --> 00:01:14.263
+trois cases, un quatre, deux deux, quatre un.
+
+22
+00:01:14.263 --> 00:01:16.410
+Si b vaut six, a c vaut neuf :
+
+23
+00:01:16.410 --> 00:01:17.985
+une case, trois trois.
+
+24
+00:01:18.335 --> 00:01:19.838
+Cinq triplets en tout.
+
+25
+00:01:19.838 --> 00:01:22.433
+P de B égale cinq sur deux cent seize.
+
+26
+00:01:23.783 --> 00:01:25.452
+Deux racines distinctes :
+
+27
+00:01:25.452 --> 00:01:28.590
+a c strictement inférieur à b carré sur quatre.
+
+28
+00:01:28.590 --> 00:01:32.196
+Si b vaut un ou deux, il faudrait a c inférieur à un :
+
+29
+00:01:32.196 --> 00:01:33.665
+impossible, zéro case.
+
+30
+00:01:34.015 --> 00:01:39.640
+b égale trois : a c inférieur à deux virgule vingt-cinq, donc a c au plus deux : trois cases.
+
+31
+00:01:39.990 --> 00:01:44.672
+b égale quatre : a c inférieur à quatre, donc au plus trois : cinq cases.
+
+32
+00:01:45.022 --> 00:01:49.841
+b égale cinq : a c inférieur à six virgule vingt-cinq, donc au plus six.
+
+33
+00:01:49.841 --> 00:01:52.853
+On compte toutes les cases jaunes : quatorze.
+
+34
+00:01:53.203 --> 00:01:57.204
+b égale six : a c inférieur à neuf, donc au plus huit.
+
+35
+00:01:57.204 --> 00:01:59.945
+Les cases avec huit et moins : seize.
+
+36
+00:02:00.295 --> 00:02:05.410
+Total : zéro plus zéro plus trois plus cinq plus quatorze plus seize, trente-huit.
+
+37
+00:02:05.410 --> 00:02:10.025
+P de A égale trente-huit sur deux cent seize, soit dix-neuf sur cent huit.
+
+38
+00:02:10.375 --> 00:02:14.603
+Et pour C, pas besoin de recompter cent soixante-treize cas !
+
+39
+00:02:14.603 --> 00:02:17.930
+Delta est soit positif, soit nul, soit négatif :
+
+40
+00:02:17.930 --> 00:02:20.356
+A, B, C forment un système complet.
+
+41
+00:02:20.356 --> 00:02:22.920
+Leurs probabilités ont pour somme un.
+
+42
+00:02:23.870 --> 00:02:26.444
+Deuxième question : un programme Python.
+
+43
+00:02:26.444 --> 00:02:29.275
+L'ordinateur, lui, n'a pas besoin d'astuce :
+
+44
+00:02:29.275 --> 00:02:33.329
+il parcourt les deux cent seize triplets, un par un, et compte.
+
+45
+00:02:33.679 --> 00:02:35.885
+On met trois compteurs à zéro.
+
+46
+00:02:35.885 --> 00:02:40.149
+Puis trois boucles imbriquées, une par lancer. Attention :
+
+47
+00:02:40.149 --> 00:02:43.605
+range de un à sept donne un, deux, jusqu'à six.
+
+48
+00:02:43.605 --> 00:02:45.811
+La borne de droite est exclue.
+
+49
+00:02:46.161 --> 00:02:50.953
+Au cœur des boucles, on calcule delta, et on ajoute un au bon compteur selon son signe.
+
+50
+00:02:51.303 --> 00:02:54.549
+À la fin, on divise chaque compteur par deux cent seize.
+
+51
+00:02:54.549 --> 00:02:58.143
+Le programme affiche environ zéro virgule cent soixante-seize,
+
+52
+00:02:58.143 --> 00:03:01.215
+zéro virgule zéro vingt-trois, et zéro virgule huit :
+
+53
+00:03:01.215 --> 00:03:02.664
+exactement nos fractions.
+
+54
+00:03:03.014 --> 00:03:07.303
+À retenir : à la main, on découpe selon une variable bien choisie ;
+
+55
+00:03:07.303 --> 00:03:11.592
+et on utilise le système complet pour éviter un calcul. À bientôt !

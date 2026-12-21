@@ -1,0 +1,417 @@
+WEBVTT
+
+1
+00:00:00.600 --> 00:00:04.342
+Bonjour ! Aujourd'hui, l'exercice C quatre-vingt-seize.
+
+2
+00:00:04.342 --> 00:00:10.192
+On tire au hasard, successivement et avec remise, cinq cartes d'un jeu de trente-deux.
+
+3
+00:00:10.542 --> 00:00:12.468
+Successivement : l'ordre compte.
+
+4
+00:00:12.468 --> 00:00:16.863
+Une issue, c'est la liste des cinq cartes, dans l'ordre où elles sortent.
+
+5
+00:00:17.213 --> 00:00:21.146
+Avec remise : on remet la carte dans le jeu avant le tirage suivant.
+
+6
+00:00:21.146 --> 00:00:25.310
+Une même carte peut donc sortir plusieurs fois, comme ici l'as de pique.
+
+7
+00:00:25.660 --> 00:00:29.089
+Pour chacun des cinq tirages, il y a trente-deux possibilités.
+
+8
+00:00:29.089 --> 00:00:31.578
+Oméga est l'ensemble des cinq-listes du jeu :
+
+9
+00:00:31.578 --> 00:00:35.726
+trente-deux puissance cinq, environ trente-trois millions et demi d'issues.
+
+10
+00:00:36.076 --> 00:00:37.864
+Le tirage se fait au hasard :
+
+11
+00:00:37.864 --> 00:00:40.452
+on munit oméga de la probabilité uniforme.
+
+12
+00:00:40.452 --> 00:00:43.596
+Tout le travail consiste donc à compter des listes.
+
+13
+00:00:43.946 --> 00:00:46.600
+Et voici l'idée qui va tout débloquer :
+
+14
+00:00:46.600 --> 00:00:49.390
+avec des listes, on compte en deux temps.
+
+15
+00:00:49.390 --> 00:00:51.499
+D'abord, on choisit les places.
+
+16
+00:00:51.499 --> 00:00:53.745
+Ensuite, on remplit chaque place.
+
+17
+00:00:54.695 --> 00:00:58.867
+Première question : la probabilité d'obtenir quatre as. On comprend :
+
+18
+00:00:58.867 --> 00:01:02.797
+exactement quatre as, et une cinquième carte qui n'est pas un as.
+
+19
+00:01:03.147 --> 00:01:05.508
+Voici les cinq places, vides pour l'instant.
+
+20
+00:01:05.858 --> 00:01:11.160
+Les places d'abord. La carte qui n'est pas un as peut être à la première, à la deuxième,
+
+21
+00:01:11.160 --> 00:01:13.751
+ou jusqu'à la cinquième place : cinq choix.
+
+22
+00:01:13.751 --> 00:01:18.331
+C'est la même chose que choisir les quatre places des as, quatre parmi cinq.
+
+23
+00:01:18.681 --> 00:01:24.883
+Ensuite le contenu. Sur chacune des quatre places des as, on met un as, au choix parmi quatre.
+
+24
+00:01:24.883 --> 00:01:27.391
+Avec remise, le même as peut revenir :
+
+25
+00:01:27.391 --> 00:01:30.624
+quatre puissance quatre, deux cent cinquante-six.
+
+26
+00:01:30.974 --> 00:01:33.825
+Et sur la place restante, une carte qui n'est pas un as :
+
+27
+00:01:33.825 --> 00:01:35.977
+trente-deux moins quatre, vingt-huit choix.
+
+28
+00:01:36.326 --> 00:01:39.682
+On multiplie : cinq fois deux cent cinquante-six fois vingt-huit,
+
+29
+00:01:39.682 --> 00:01:41.954
+trente-cinq mille huit cent quarante listes.
+
+30
+00:01:41.954 --> 00:01:44.123
+On divise par trente-deux puissance cinq :
+
+31
+00:01:44.123 --> 00:01:48.305
+trente-cinq sur trente-deux mille sept cent soixante-huit, environ un pour mille.
+
+32
+00:01:48.655 --> 00:01:53.463
+Deuxième question : quatre as consécutivement, c'est-à-dire sur quatre places qui se suivent.
+
+33
+00:01:53.813 --> 00:01:56.858
+Le contenu ne change pas, seules les places changent.
+
+34
+00:01:56.858 --> 00:01:59.271
+Les quatre as sont aux places un à quatre,
+
+35
+00:01:59.621 --> 00:02:02.159
+ou aux places deux à cinq. C'est tout :
+
+36
+00:02:02.159 --> 00:02:04.632
+deux choix de places, au lieu de cinq.
+
+37
+00:02:04.982 --> 00:02:07.817
+Donc deux fois deux cent cinquante-six fois vingt-huit :
+
+38
+00:02:07.817 --> 00:02:09.690
+quatorze mille trois cent trente-six.
+
+39
+00:02:09.690 --> 00:02:13.335
+La probabilité vaut sept sur seize mille trois cent quatre-vingt-quatre.
+
+40
+00:02:24.485 --> 00:02:27.157
+Alors, ce piège ? C'est le roi de cœur.
+
+41
+00:02:27.157 --> 00:02:29.556
+Il est à la fois un cœur et un roi.
+
+42
+00:02:29.556 --> 00:02:34.490
+Si on compte les cœurs d'un côté et les rois de l'autre, sans réfléchir,
+
+43
+00:02:34.490 --> 00:02:36.546
+le roi de cœur est mal compté.
+
+44
+00:02:36.896 --> 00:02:42.018
+La solution : on range les trente-deux cartes en quatre familles, sans recouvrement.
+
+45
+00:02:42.018 --> 00:02:44.762
+D'abord le roi de cœur tout seul : une carte.
+
+46
+00:02:45.112 --> 00:02:48.618
+Les autres cœurs, du sept à l'as sauf le roi : sept cartes.
+
+47
+00:02:48.968 --> 00:02:52.505
+Les autres rois, pique, carreau et trèfle : trois cartes.
+
+48
+00:02:52.855 --> 00:02:54.714
+Et toutes les autres, ni cœur ni roi :
+
+49
+00:02:54.714 --> 00:02:57.894
+trente-deux moins sept moins trois moins un, vingt-et-une cartes.
+
+50
+00:02:58.244 --> 00:03:01.319
+Appelons k le nombre de fois où sort le roi de cœur.
+
+51
+00:03:01.319 --> 00:03:03.685
+Il compte comme un cœur et comme un roi.
+
+52
+00:03:03.685 --> 00:03:08.180
+Il faut donc encore trois moins k autres cœurs, et deux moins k autres rois.
+
+53
+00:03:08.530 --> 00:03:15.177
+Et comme le tirage est avec remise, le roi de cœur peut sortir zéro fois, une fois, ou même deux fois !
+
+54
+00:03:15.177 --> 00:03:16.791
+Trois cas, incompatibles.
+
+55
+00:03:17.741 --> 00:03:21.026
+Premier cas : k égal zéro. Pas de roi de cœur :
+
+56
+00:03:21.026 --> 00:03:23.751
+trois autres cœurs et deux autres rois.
+
+57
+00:03:23.751 --> 00:03:28.643
+Par exemple sept, neuf et dame de cœur, roi de pique et roi de trèfle.
+
+58
+00:03:28.993 --> 00:03:33.539
+Les places : on choisit les trois places des cœurs, trois parmi cinq, dix.
+
+59
+00:03:33.539 --> 00:03:36.242
+Les rois prennent les deux places restantes.
+
+60
+00:03:36.592 --> 00:03:40.929
+Le contenu : sept choix pour chaque cœur, trois choix pour chaque roi.
+
+61
+00:03:40.929 --> 00:03:42.973
+Sept au cube fois trois au carré.
+
+62
+00:03:43.323 --> 00:03:47.882
+Total : dix fois trois cent quarante-trois fois neuf, trente mille huit cent soixante-dix.
+
+63
+00:03:48.232 --> 00:03:49.944
+Deuxième cas : k égal un.
+
+64
+00:03:49.944 --> 00:03:51.929
+Le roi de cœur sort une fois.
+
+65
+00:03:51.929 --> 00:03:54.120
+Il joue déjà un cœur et un roi :
+
+66
+00:03:54.120 --> 00:03:59.323
+il faut encore deux autres cœurs, un autre roi, et une carte ni cœur ni roi.
+
+67
+00:03:59.673 --> 00:04:05.923
+Les places : cinq pour le roi de cœur, puis deux parmi les quatre restantes pour les cœurs, six,
+
+68
+00:04:05.923 --> 00:04:07.746
+puis deux choix pour le roi.
+
+69
+00:04:07.746 --> 00:04:10.481
+La dernière place revient à l'autre carte.
+
+70
+00:04:10.481 --> 00:04:12.760
+Cinq fois six fois deux : soixante.
+
+71
+00:04:13.110 --> 00:04:18.246
+Le contenu : sept au carré pour les deux cœurs, trois pour le roi, vingt-et-un pour l'autre carte.
+
+72
+00:04:18.596 --> 00:04:21.545
+Total : soixante fois quarante-neuf fois trois fois vingt-et-un,
+
+73
+00:04:21.545 --> 00:04:23.618
+cent quatre-vingt-cinq mille deux cent vingt.
+
+74
+00:04:24.569 --> 00:04:28.732
+Troisième cas, celui que presque tout le monde oublie : k égal deux.
+
+75
+00:04:28.732 --> 00:04:30.569
+Le roi de cœur sort deux fois.
+
+76
+00:04:30.569 --> 00:04:33.202
+Il joue alors deux cœurs et les deux rois :
+
+77
+00:04:33.202 --> 00:04:37.917
+il faut encore un autre cœur, aucun autre roi, et deux cartes ni cœur ni roi.
+
+78
+00:04:38.267 --> 00:04:44.365
+Les places : deux parmi cinq pour les deux rois de cœur, dix, puis trois choix pour le cœur.
+
+79
+00:04:44.365 --> 00:04:45.889
+Dix fois trois, trente.
+
+80
+00:04:46.239 --> 00:04:49.712
+Le contenu : un seul choix pour le roi de cœur, sept pour le cœur,
+
+81
+00:04:49.712 --> 00:04:52.291
+vingt-et-un au carré pour les deux autres cartes.
+
+82
+00:04:52.641 --> 00:04:57.486
+Total : trente fois sept fois quatre cent quarante-et-un, quatre-vingt-douze mille six cent dix.
+
+83
+00:04:57.836 --> 00:05:00.347
+Les trois cas sont incompatibles, on additionne :
+
+84
+00:05:00.347 --> 00:05:04.804
+trente mille huit cent soixante-dix, plus cent quatre-vingt-cinq mille deux cent vingt,
+
+85
+00:05:04.804 --> 00:05:07.007
+plus quatre-vingt-douze mille six cent dix.
+
+86
+00:05:07.007 --> 00:05:09.056
+Trois cent huit mille sept cents listes.
+
+87
+00:05:09.406 --> 00:05:14.040
+Et la probabilité : soixante-dix-sept mille cent soixante-quinze sur huit millions trois cent
+
+88
+00:05:14.040 --> 00:05:15.933
+quatre-vingt-huit mille six cent huit.
+
+89
+00:05:15.933 --> 00:05:17.378
+Un peu moins de un pour cent.
+
+90
+00:05:17.728 --> 00:05:22.086
+Regarde bien : le cas k égal zéro, le seul auquel on pense spontanément,
+
+91
+00:05:22.086 --> 00:05:24.204
+ne fait que dix pour cent du total.
+
+92
+00:05:24.204 --> 00:05:28.440
+Oublier le roi de cœur, c'est trouver un résultat dix fois trop petit.
+
+93
+00:05:29.390 --> 00:05:30.263
+Récapitulons.
+
+94
+00:05:30.613 --> 00:05:32.221
+Tirage successif avec remise :
+
+95
+00:05:32.221 --> 00:05:36.348
+une issue est une cinq-liste, et oméga a trente-deux puissance cinq éléments.
+
+96
+00:05:36.698 --> 00:05:38.023
+On compte en deux temps :
+
+97
+00:05:38.023 --> 00:05:40.939
+d'abord les places, ensuite le contenu de chaque place.
+
+98
+00:05:41.289 --> 00:05:44.555
+Quand une carte appartient à deux catégories, comme le roi de cœur,
+
+99
+00:05:44.555 --> 00:05:46.212
+on découpe en familles disjointes,
+
+100
+00:05:46.212 --> 00:05:48.942
+et on fait des cas selon le nombre de fois où elle sort.
+
+101
+00:05:49.292 --> 00:05:53.376
+Et avec remise, n'oublie pas qu'une même carte peut sortir plusieurs fois :
+
+102
+00:05:53.376 --> 00:05:56.045
+sans remise, le cas k égal deux n'existerait pas.
+
+103
+00:05:56.395 --> 00:06:01.229
+Le contrôle : on peut faire compter un ordinateur sur les trente-trois millions de listes,
+
+104
+00:06:01.229 --> 00:06:04.559
+on retrouve bien trois cent huit mille sept cents. À bientôt !
