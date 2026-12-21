@@ -20,5 +20,5 @@ jobs:
     uses: AlsenyTECH/mathnexus-moteur/.github/workflows/paquet-plateforme.yml@5e08ad637a9466495824e2bdd330dfb0bfd82d1e
     with:
       version: 5e08ad637a9466495824e2bdd330dfb0bfd82d1e
-      dossiers: plateforme/prepa-algebre-lineaire plateforme/prepa-limites-suites plateforme/prepa-suites-fonctions
+      dossiers: plateforme/prepa-algebre-lineaire plateforme/prepa-limites-suites plateforme/prepa-suites-fonctions plateforme/prepa-probabilites
     secrets: inherit

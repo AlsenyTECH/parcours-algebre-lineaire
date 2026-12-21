@@ -1,0 +1,20 @@
+# Parcours Probabilités (chapitre V) : le texte des étapes est dans contenu/etapes/, recopié depuis
+# probabilites.html par outils/plateforme/etapes.py ; les clés ne doivent plus changer (cles.lock).
+[parcours]
+titre = "Probabilités sur un univers fini (ECG1)"
+titre_long = "Probabilités sur un univers fini (ECG1)"
+description = "Univers, événements, probabilité uniforme, tirages et dénombrement."
+auteur = "MathNexus"
+slug = "prepa-probabilites"
+matiere = "Mathématiques"
+cycle = "prepa"
+theme = "Probabilités"
+niveau = "ECG1"
+couverture_symbole = "ℙ(A)"
+couverture_couleur = "#7a2fb8"
+
+[site]
+url = "https://alsenytech.github.io/parcours-algebre-lineaire/"
+
+[mathjax]
+macros = { Prob = "\\mathbb{P}", card = "\\operatorname{card}", R = "\\mathbb{R}", N = "\\mathbb{N}" }

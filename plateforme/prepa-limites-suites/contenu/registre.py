@@ -31,7 +31,18 @@ PARTIES = [
         E('eval-b-demos', 'Évaluation de partie B : démonstrations', 15, "", statut="publie", acces='inscrit'),
         E('eval-b-exos', 'Évaluation de partie B : exercices', 15, "", statut="publie", acces='inscrit'),
     ], cle='partie-b'),
-    Partie(4, 'Pour finir', "", [
+    Partie(4, 'Comparaison de suites', "", [
+        E('ct', "Test d'entrée : les outils de la partie C", 6, "", statut="publie", acces='inscrit'),
+        E('c1', 'Négligeabilité : la définition', 20, "", statut="publie", acces='inscrit'),
+        E('c2', "Croissances comparées : l'échelle de référence", 25, "", statut="publie", acces='inscrit'),
+        E('c3', 'Calculer avec les petits o', 20, "", statut="publie", acces='inscrit'),
+        E('c4', 'Suites équivalentes : la définition', 25, "", statut="publie", acces='inscrit'),
+        E('c5', 'Calculer avec les équivalents', 25, "", statut="publie", acces='inscrit'),
+        E('c6', 'Équivalents usuels et calcul de limites', 30, "", statut="publie", acces='inscrit'),
+        E('eval-c-demos', 'Évaluation de partie C : cours et démonstrations', 15, "", statut="publie", acces='inscrit'),
+        E('eval-c-exos', 'Évaluation de partie C : exercices', 15, "", statut="publie", acces='inscrit'),
+    ], cle='partie-c'),
+    Partie(5, 'Pour finir', "", [
         E('copie', 'Ce que le correcteur attend', 6, "", statut="publie", acces='inscrit'),
     ], cle='pour-finir'),
 ]

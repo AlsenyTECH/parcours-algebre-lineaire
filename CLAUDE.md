@@ -38,4 +38,8 @@ Faites : `proba-regles` (a3, V-2 et crible), `proba-uniforme` (a4, V-5 et C-94).
 ## Probabilités : conventions
 - Page `probabilites.html`, clé de progression `parcours-probabilites-etapes`. Macros MathJax `\Prob` (ℙ) et `\card`.
 - Les nouvelles parties s'insèrent avant l'étape `copie` (qui reste la dernière et s'enrichit à chaque partie) ; renuméroter « Étape k sur N » et mettre à jour `steps` dans `index.html`.
-- Pas encore de dossier `plateforme/` pour ce parcours (comme la partie C des limites) : à créer avec `moteur` quand le chapitre sera plus avancé.
+- Dossier plateforme : `plateforme/prepa-probabilites` (macros développées via `[mathjax]` de parcours.toml).
+
+## Plateforme MathNexus (app.mathnexus.net)
+- Après toute modification d'une page, recopier les étapes : `python3 outils/plateforme/etapes.py <page>.html <slug> [clés]` (`--controle` pour comparer) ; nouvelle étape : l'ajouter aussi dans `contenu/registre.py` et `cles.lock`. Contrôle : `moteur verifier --dossier plateforme/<slug>`.
+- La tâche « Plateforme » n'envoie en brouillon que si le secret `MATHNEXUS_CLE_DEPLOIEMENT` existe dans le dépôt (absent au 21/12/2026 : paquets construits, pas envoyés).
