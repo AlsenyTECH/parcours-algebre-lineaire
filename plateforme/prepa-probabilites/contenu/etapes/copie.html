@@ -1,5 +1,6 @@
-<p class="objectif">Les réflexes de rédaction qui rapportent des points sur une copie de probabilités.</p>
+<p class="objectif">Les réflexes de rédaction qui rapportent des points sur une copie de probabilités, pour les parties A et B.</p>
 <div class="retenir"><p class="lab">Les six réflexes</p><ol><li><strong>Décrire l'univers</strong> (« une issue est … ») et donner son cardinal.</li><li><strong>Justifier l'équiprobabilité</strong> par un mot de l'énoncé (« au hasard », « équilibré », « indiscernables ») avant d'écrire « favorables sur possibles ».</li><li><strong>Nommer chaque événement</strong> par une lettre, avec sa phrase entre guillemets.</li><li><strong>Citer la propriété utilisée</strong> : « incompatibles, donc … », « événement contraire », « système complet ».</li><li><strong>« Au moins un »</strong> : passer au contraire.</li><li><strong>Contrôler le résultat</strong> : une probabilité est dans \([0,1]\) ; des événements d'un système complet ont des probabilités de somme 1.</li></ol></div>
+<div class="retenir"><p class="lab">Les réflexes du conditionnement (partie B)</p><ol><li><strong>Traduire les « parmi », « si », « sachant »</strong> en probabilités conditionnelles, avec les événements nommés : « parmi les hommes, 50 % fument » s'écrit \(\Prob_H(F)=0{,}5\).</li><li><strong>Avant une formule des probabilités totales</strong>, écrire : « \((A_1,\dots,A_n)\) est un système complet d'événements de probabilités non nulles ».</li><li><strong>Avant de diviser par \(\Prob(B)\)</strong> (définition, Bayes), vérifier que \(\Prob(B)\neq0\).</li><li><strong>Citer l'indépendance</strong> chaque fois qu'on multiplie des probabilités : « les lancers étant mutuellement indépendants ».</li><li><strong>Ne jamais confondre</strong> \(\Prob_B(A)\), \(\Prob_A(B)\) et \(\Prob(A\cap B)\), ni « indépendants » et « incompatibles ».</li></ol></div>
 <h3>Quel outil pour quelle question</h3>
 <div class="table-wrap"><table><thead><tr><th>On te demande…</th><th>L'outil</th></tr></thead><tbody>
 <tr><td>d'écrire un événement avec des \(P_i\), \(F_i\)</td><td>« pour tout » → \(\cap\) ; « il existe » → \(\cup\) ; De Morgan pour le contraire</td></tr>
@@ -8,5 +9,11 @@
 <tr><td>un tirage simultané</td><td>parties : \(\binom np\), on construit la main par choix successifs</td></tr>
 <tr><td>des tirages successifs avec remise</td><td>\(p\)-listes : \(n^p\) ; d'abord les positions, puis le contenu</td></tr>
 <tr><td>des tirages successifs sans remise</td><td>arrangements : \(n(n-1)\cdots(n-p+1)\)</td></tr>
-<tr><td>une carte dans deux catégories (roi de cœur)</td><td>découper en cas selon le nombre de fois où elle apparaît</td></tr></tbody></table></div>
+<tr><td>une carte dans deux catégories (roi de cœur)</td><td>découper en cas selon le nombre de fois où elle apparaît</td></tr>
+<tr><td>\(\Prob(A\cap B)\) quand on connaît une proportion « parmi »</td><td>formule de conditionnement \(\Prob(A)\Prob_A(B)\)</td></tr>
+<tr><td>des tirages successifs sans remise, dans un ordre donné</td><td>probabilités composées (le long d'un chemin de l'arbre)</td></tr>
+<tr><td>\(\Prob(E)\) connue seulement cas par cas</td><td>probabilités totales sur un système complet</td></tr>
+<tr><td>la probabilité d'une cause sachant l'effet</td><td>formule de Bayes</td></tr>
+<tr><td>des expériences répétées indépendantes</td><td>on multiplie ; « au moins un » par le contraire</td></tr>
+<tr><td>le jour \(n+1\) dépend du jour \(n\)</td><td>probabilités totales avec le système complet du jour \(n\), puis une suite</td></tr></tbody></table></div>
 <div class="prof"><p class="lab">Le mot du prof</p><p>Quand tu hésites entre deux façons de compter, fais les deux sur un petit cas (2 ou 3 cartes, 2 lancers) que tu peux lister à la main. Si les nombres ne concordent pas, l'une des deux compte certains cas deux fois. C'est la meilleure assurance contre les erreurs de dénombrement.</p></div>

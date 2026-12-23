@@ -18,6 +18,11 @@ V={
  'proba-traduire':('<div class="prof"><p class="lab">Pourquoi « et » donne une intersection</p>','before','Traduire une phrase en ensembles : l\'exercice C-90 et les lois de De Morgan'),
  'proba-pile-face':('Teste toujours les deux conditions.</p></div>','after','Lancers répétés : événements briques (C-92) et systèmes complets'),
  'proba-urne':('<div class="copie"><p class="lab">Sur la copie : l\'exemple du cours (cheveux et yeux)','before','Compter avec ou sans ordre (l\'urne sans remise) et le réflexe « au moins un »'),
+ 'proba-conditionnelle':('<div class="prof"><p class="lab">Pourquoi ce quotient ?</p>','before','Probabilité de A sachant B : d\'où vient le quotient, et pourquoi P_B est une probabilité (V-6)'),
+ 'proba-arbres':('<div class="prof"><p class="lab">Pourquoi enchaîner les conditionnements ?</p>','before','Probabilités composées et arbres : l\'urne sans remise, la démonstration de V-7 et l\'urne qui se remplit'),
+ 'proba-totales':('<div class="prof"><p class="lab">Pourquoi ça marche</p>','before','Probabilités totales : le concours, la démonstration de V-8 et l\'exercice C-98'),
+ 'proba-bayes':('<div class="prof"><p class="lab">Pourquoi cette formule et pas une nouvelle idée</p>','before','Bayes : le paradoxe du dépistage avec 100 000 personnes, puis le dé pipé de C-100'),
+ 'proba-independance':('<div class="prof"><p class="lab">Pourquoi un produit ?</p>','before','Indépendance : pas incompatibilité, les familles d\'enfants, deux à deux contre mutuellement'),
 }
 p=R+'probabilites.html'; s=open(p).read()
 for n in sys.argv[1:]:
