@@ -40,7 +40,8 @@ Page `limites.html` : 33 étapes.
 
 ## Parcours Probabilités sur un univers fini (chapitre V)
 
-Page `probabilites.html` : 11 étapes pour l'instant.
+Page `probabilites.html` : 21 étapes pour l'instant.
 
 - **Partie A, univers, événements et probabilités** : test d'entrée (dénombrement), 7 étapes (univers et événements, systèmes complets, définition et règles de calcul, probabilité uniforme, tirages simultanés et successifs ; exercices C-90 à C-97 de la fiche corrigés en détail), deux évaluations chronométrées, 9 vidéos (d'où viennent les formules de dénombrement, traduire en ensembles et De Morgan, lancers répétés et systèmes complets, démonstrations des règles de calcul, probabilité uniforme, compter avec ou sans ordre, corrections de C-95, C-96 et C-97) et des encadrés « Pourquoi ? » qui expliquent l'origine des méthodes.
-- **À venir** : partie B (conditionnement, probabilités totales, Bayes, indépendance), C (variables aléatoires), D (espérance, variance), E (lois usuelles).
+- **Partie B, conditionnement et indépendance** : test d'entrée, 7 étapes (probabilité conditionnelle, probabilités composées et arbres, probabilités totales, Bayes, indépendance de deux événements, indépendance mutuelle, deux problèmes de concours ; exercices C-98 à C-103 corrigés en détail), deux évaluations chronométrées, 5 vidéos (probabilité conditionnelle, arbres, probabilités totales et C-98, Bayes et dépistage, indépendance) et des encadrés « Pourquoi ? ».
+- **À venir** : partie C (variables aléatoires), D (espérance, variance), E (lois usuelles).

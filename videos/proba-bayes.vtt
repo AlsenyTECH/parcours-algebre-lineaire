@@ -1,0 +1,225 @@
+WEBVTT
+
+1
+00:00:00.600 --> 00:00:03.071
+Bonjour ! Un test détecte une maladie.
+
+2
+00:00:03.071 --> 00:00:08.988
+Si le patient est malade, le test est positif dans quatre-vingt-dix-neuf pour cent des cas.
+
+3
+00:00:08.988 --> 00:00:13.669
+S'il est sain, le test se trompe quand même dans deux pour cent des cas.
+
+4
+00:00:13.669 --> 00:00:16.075
+Et une personne sur mille est malade.
+
+5
+00:00:16.425 --> 00:00:23.410
+Ton test est positif. À ton avis, quelle est la probabilité que tu sois malade ? Beaucoup répondent :
+
+6
+00:00:23.410 --> 00:00:25.624
+quatre-vingt-dix-neuf pour cent.
+
+7
+00:00:25.624 --> 00:00:29.912
+La vraie réponse est moins de cinq pour cent. Voyons pourquoi.
+
+8
+00:00:30.862 --> 00:00:32.555
+Imaginons cent mille personnes.
+
+9
+00:00:32.555 --> 00:00:33.976
+Une sur mille est malade :
+
+10
+00:00:33.976 --> 00:00:37.964
+cent malades, et quatre-vingt-dix-neuf mille neuf cents personnes saines.
+
+11
+00:00:38.314 --> 00:00:41.685
+Parmi les cent malades, quatre-vingt-dix-neuf ont un test positif.
+
+12
+00:00:41.685 --> 00:00:45.056
+Parmi les quatre-vingt-dix-neuf mille neuf cents personnes saines,
+
+13
+00:00:45.056 --> 00:00:47.201
+deux pour cent ont aussi un test positif :
+
+14
+00:00:47.201 --> 00:00:50.215
+cela fait mille neuf cent quatre-vingt-dix-huit personnes !
+
+15
+00:00:50.565 --> 00:00:53.894
+Au total, deux mille quatre-vingt-dix-sept tests positifs.
+
+16
+00:00:53.894 --> 00:00:56.994
+Et parmi eux, seulement quatre-vingt-dix-neuf malades.
+
+17
+00:00:56.994 --> 00:01:00.438
+Quatre-vingt-dix-neuf sur deux mille quatre-vingt-dix-sept :
+
+18
+00:01:00.438 --> 00:01:02.620
+environ quatre virgule sept pour cent.
+
+19
+00:01:02.970 --> 00:01:07.856
+Pourquoi si peu ? Le test est bon, mais les gens sains sont mille fois plus nombreux.
+
+20
+00:01:07.856 --> 00:01:09.811
+Deux pour cent d'une foule énorme,
+
+21
+00:01:09.811 --> 00:01:13.548
+c'est plus que quatre-vingt-dix-neuf pour cent d'un petit groupe.
+
+22
+00:01:13.548 --> 00:01:15.560
+Les faux positifs noient les vrais.
+
+23
+00:01:16.510 --> 00:01:18.918
+Ce calcul, c'est la formule de Bayes.
+
+24
+00:01:18.918 --> 00:01:21.392
+Elle ne contient aucune idée nouvelle.
+
+25
+00:01:21.392 --> 00:01:24.776
+P de A inter B peut se calculer dans les deux sens :
+
+26
+00:01:24.776 --> 00:01:28.812
+P de A fois P de B sachant A, ou P de B fois P de A sachant B.
+
+27
+00:01:29.162 --> 00:01:32.518
+On résout en P de A sachant B : on divise par P de B.
+
+28
+00:01:32.518 --> 00:01:37.457
+Et quand on ne connaît pas P de B, on le calcule par les probabilités totales.
+
+29
+00:01:37.807 --> 00:01:41.293
+Pour le test, on note M : malade, et T : test positif.
+
+30
+00:01:41.293 --> 00:01:46.327
+P de T vaut zéro virgule zéro zéro un fois zéro virgule quatre-vingt-dix-neuf,
+
+31
+00:01:46.327 --> 00:01:51.361
+plus zéro virgule neuf cent quatre-vingt-dix-neuf fois zéro virgule zéro deux.
+
+32
+00:01:51.361 --> 00:01:53.814
+Zéro virgule zéro deux zéro neuf sept.
+
+33
+00:01:54.163 --> 00:02:00.839
+Et Bayes donne : zéro virgule zéro zéro zéro neuf neuf, divisé par zéro virgule zéro deux zéro neuf sept.
+
+34
+00:02:00.839 --> 00:02:05.481
+Onze sur deux cent trente-trois, environ zéro virgule zéro quarante-sept.
+
+35
+00:02:05.481 --> 00:02:09.868
+Exactement le calcul des cent mille personnes, divisé par cent mille.
+
+36
+00:02:10.218 --> 00:02:12.065
+Sur un arbre, la lecture est simple :
+
+37
+00:02:12.065 --> 00:02:14.711
+le chemin qui passe par la cause et arrive à l'effet,
+
+38
+00:02:14.711 --> 00:02:17.856
+divisé par la somme de tous les chemins qui arrivent à l'effet.
+
+39
+00:02:18.806 --> 00:02:24.786
+Un lot de dés contient un quart de dés pipés, qui donnent six avec probabilité un demi.
+
+40
+00:02:24.786 --> 00:02:26.642
+Les autres sont équilibrés.
+
+41
+00:02:26.642 --> 00:02:29.667
+On prend un dé au hasard, on le lance : six.
+
+42
+00:02:29.667 --> 00:02:31.935
+Probabilité que le dé soit pipé ?
+
+43
+00:02:32.285 --> 00:02:33.798
+Probabilités totales :
+
+44
+00:02:33.798 --> 00:02:37.716
+un quart fois un demi, plus trois quarts fois un sixième.
+
+45
+00:02:37.716 --> 00:02:41.359
+Un huitième plus un huitième : un quart. Puis Bayes :
+
+46
+00:02:41.359 --> 00:02:43.696
+un huitième sur un quart, un demi.
+
+47
+00:02:44.046 --> 00:02:46.460
+On relance le même dé : encore six.
+
+48
+00:02:46.460 --> 00:02:50.186
+Une fois le dé choisi, les lancers sont indépendants :
+
+49
+00:02:50.186 --> 00:02:53.567
+sachant pipé, deux six ont probabilité un quart ;
+
+50
+00:02:53.567 --> 00:02:56.119
+sachant équilibré, un trente-sixième.
+
+51
+00:02:56.119 --> 00:02:58.465
+Le même calcul donne trois quarts.
+
+52
+00:02:58.815 --> 00:03:01.405
+Un quart, puis un demi, puis trois quarts :
+
+53
+00:03:01.405 --> 00:03:05.141
+chaque six est un indice qui rend la cause pipé plus probable,
+
+54
+00:03:05.141 --> 00:03:08.093
+parce qu'un dé pipé produit plus souvent des six.
+
+55
+00:03:08.093 --> 00:03:09.900
+C'est tout l'esprit de Bayes :
+
+56
+00:03:09.900 --> 00:03:14.177
+mettre à jour une probabilité quand une information arrive. À bientôt !

@@ -1,0 +1,265 @@
+WEBVTT
+
+1
+00:00:00.600 --> 00:00:05.040
+Bonjour ! On a vu qu'une information peut changer une probabilité.
+
+2
+00:00:05.040 --> 00:00:07.394
+Mais parfois, elle ne change rien :
+
+3
+00:00:07.394 --> 00:00:11.564
+savoir que B est réalisé laisse la probabilité de A identique.
+
+4
+00:00:11.564 --> 00:00:13.986
+On dit que A et B sont indépendants.
+
+5
+00:00:14.336 --> 00:00:17.326
+Exemple : trente pour cent de la population est blonde,
+
+6
+00:00:17.326 --> 00:00:21.131
+et la couleur des cheveux n'a rien à voir avec le fait d'être gaucher.
+
+7
+00:00:21.131 --> 00:00:24.773
+Alors, parmi les gauchers, il y a aussi trente pour cent de blonds.
+
+8
+00:00:25.123 --> 00:00:27.809
+La proportion de personnes blondes et gauchères,
+
+9
+00:00:27.809 --> 00:00:30.160
+c'est donc trente pour cent des gauchers :
+
+10
+00:00:30.160 --> 00:00:32.902
+zéro virgule trois fois P de gaucher. Un produit.
+
+11
+00:00:33.252 --> 00:00:39.030
+D'où la définition : A et B sont indépendants lorsque P de A inter B égale P de A fois P de B.
+
+12
+00:00:39.030 --> 00:00:43.394
+Cette égalité est symétrique, et elle a un sens même si P de B est nul.
+
+13
+00:00:44.344 --> 00:00:46.162
+Le piège le plus classique :
+
+14
+00:00:46.162 --> 00:00:48.759
+confondre indépendants et incompatibles.
+
+15
+00:00:48.759 --> 00:00:50.577
+C'est presque le contraire !
+
+16
+00:00:50.577 --> 00:00:56.225
+Si A et B sont incompatibles, savoir que B est réalisé nous apprend que A ne l'est pas.
+
+17
+00:00:56.225 --> 00:00:58.108
+C'est une information énorme.
+
+18
+00:00:58.458 --> 00:01:03.478
+En calcul : P de A inter B vaut zéro, alors que P de A fois P de B n'est pas nul.
+
+19
+00:01:03.478 --> 00:01:07.381
+Donc deux événements incompatibles, de probabilités non nulles,
+
+20
+00:01:07.381 --> 00:01:09.117
+ne sont jamais indépendants.
+
+21
+00:01:09.467 --> 00:01:14.395
+Retiens : incompatible est une propriété des ensembles, on la voit sur un dessin.
+
+22
+00:01:14.395 --> 00:01:17.376
+Indépendant est une propriété de la probabilité :
+
+23
+00:01:17.376 --> 00:01:19.080
+on la vérifie par un calcul.
+
+24
+00:01:20.030 --> 00:01:21.754
+Un exemple qui surprend.
+
+25
+00:01:21.754 --> 00:01:28.002
+Chaque enfant est une fille ou un garçon, avec probabilité un demi, indépendamment. A :
+
+26
+00:01:28.002 --> 00:01:31.162
+la famille a des enfants des deux sexes. B :
+
+27
+00:01:31.162 --> 00:01:33.388
+la famille a au plus une fille.
+
+28
+00:01:33.738 --> 00:01:36.398
+Avec deux enfants : quatre issues.
+
+29
+00:01:36.398 --> 00:01:40.155
+A, c'est fille garçon ou garçon fille : un demi.
+
+30
+00:01:40.155 --> 00:01:43.754
+B, c'est tout sauf deux filles : trois quarts.
+
+31
+00:01:43.754 --> 00:01:46.258
+Et A inter B, c'est A : un demi.
+
+32
+00:01:46.258 --> 00:01:51.736
+Or un demi fois trois quarts, c'est trois huitièmes. Pas indépendants.
+
+33
+00:01:52.086 --> 00:01:54.521
+Avec trois enfants : huit issues.
+
+34
+00:01:54.521 --> 00:01:59.243
+A, c'est tout sauf trois filles ou trois garçons : trois quarts.
+
+35
+00:01:59.243 --> 00:02:00.866
+B, zéro ou une fille :
+
+36
+00:02:00.866 --> 00:02:03.227
+quatre issues sur huit, un demi.
+
+37
+00:02:03.227 --> 00:02:06.915
+A inter B, exactement une fille : trois huitièmes.
+
+38
+00:02:06.915 --> 00:02:11.858
+Et trois quarts fois un demi, c'est trois huitièmes. Indépendants !
+
+39
+00:02:12.209 --> 00:02:15.765
+Les deux événements parlent des mêmes enfants, et pourtant :
+
+40
+00:02:15.765 --> 00:02:18.551
+indépendants avec trois enfants, pas avec deux.
+
+41
+00:02:18.551 --> 00:02:20.092
+L'intuition ne suffit pas.
+
+42
+00:02:20.092 --> 00:02:24.834
+Quand l'indépendance n'est pas donnée par l'énoncé, on la vérifie par le calcul.
+
+43
+00:02:25.784 --> 00:02:29.491
+Avec trois événements, il y a un piège de plus.
+
+44
+00:02:29.491 --> 00:02:32.645
+On lance un dé blanc et un dé rouge. A :
+
+45
+00:02:32.645 --> 00:02:36.746
+le blanc donne quatre. B : le rouge donne trois. C :
+
+46
+00:02:36.746 --> 00:02:39.586
+les deux dés donnent le même nombre.
+
+47
+00:02:39.586 --> 00:02:42.109
+Chacun a probabilité un sixième.
+
+48
+00:02:42.459 --> 00:02:44.814
+Deux par deux, tout va bien.
+
+49
+00:02:44.814 --> 00:02:47.506
+A inter B, c'est quatre, trois :
+
+50
+00:02:47.506 --> 00:02:51.879
+un trente-sixième, c'est un sixième fois un sixième.
+
+51
+00:02:51.879 --> 00:02:55.327
+A inter C, c'est quatre, quatre : pareil.
+
+52
+00:02:55.327 --> 00:02:58.103
+B inter C, trois, trois : pareil.
+
+53
+00:02:58.103 --> 00:03:00.205
+Deux à deux indépendants.
+
+54
+00:03:00.555 --> 00:03:02.119
+Mais les trois ensemble ?
+
+55
+00:03:02.119 --> 00:03:06.373
+Si le blanc donne quatre et le rouge trois, ce n'est pas un double :
+
+56
+00:03:06.373 --> 00:03:08.062
+A inter B inter C est vide.
+
+57
+00:03:08.062 --> 00:03:11.565
+Sa probabilité vaut zéro, et pas un sur deux cent seize.
+
+58
+00:03:11.915 --> 00:03:14.030
+Chacun, seul, ne dit rien sur un autre.
+
+59
+00:03:14.030 --> 00:03:16.144
+Mais A et B ensemble disent tout sur C.
+
+60
+00:03:16.144 --> 00:03:17.825
+Être mutuellement indépendants,
+
+61
+00:03:17.825 --> 00:03:21.295
+c'est qu'aucun groupe d'événements ne renseigne sur les autres :
+
+62
+00:03:21.295 --> 00:03:23.898
+il faut l'égalité pour toutes les sous-familles.
+
+63
+00:03:24.248 --> 00:03:26.428
+En pratique, quand un énoncé dit :
+
+64
+00:03:26.428 --> 00:03:31.303
+lancers indépendants, ou tirages avec remise, c'est l'indépendance mutuelle.
+
+65
+00:03:31.303 --> 00:03:36.241
+On multiplie alors les probabilités, et on cite l'indépendance à chaque fois.
+
+66
+00:03:36.241 --> 00:03:42.398
+Par exemple, la probabilité d'aucun six en n lancers vaut cinq sixièmes puissance n. À bientôt !
