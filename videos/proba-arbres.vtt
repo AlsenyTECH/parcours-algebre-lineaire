@@ -1,225 +1,245 @@
 WEBVTT
 
 1
-00:00:00.600 --> 00:00:06.422
+00:00:00.600 --> 00:00:07.395
 Bonjour ! Dans les énoncés, on connaît souvent une proportion, puis une proportion parmi celle-là.
 
 2
-00:00:06.422 --> 00:00:11.472
+00:00:08.295 --> 00:00:12.896
 Par exemple : vingt-cinq pour cent des sportifs prennent un médicament, et parmi eux,
 
 3
-00:00:11.472 --> 00:00:14.680
+00:00:12.896 --> 00:00:15.819
 quatre-vingt-quinze pour cent sont contrôlés négatifs.
 
 4
-00:00:15.030 --> 00:00:16.881
+00:00:16.719 --> 00:00:18.585
 Ces données se traduisent ainsi :
 
 5
-00:00:16.881 --> 00:00:18.899
+00:00:18.585 --> 00:00:20.621
 P de M vaut zéro virgule vingt-cinq,
 
 6
-00:00:18.899 --> 00:00:22.151
+00:00:20.621 --> 00:00:23.900
 et P de N sachant M vaut zéro virgule quatre-vingt-quinze.
 
 7
-00:00:22.151 --> 00:00:25.572
+00:00:24.800 --> 00:00:28.065
 Le mot parmi annonce toujours une probabilité conditionnelle.
 
 8
-00:00:25.922 --> 00:00:29.916
+00:00:28.965 --> 00:00:32.483
 Quelle proportion des sportifs prend le médicament et passe le contrôle ?
 
 9
-00:00:29.916 --> 00:00:32.049
+00:00:33.383 --> 00:00:36.013
 On multiplie la définition par P de M :
 
 10
-00:00:32.049 --> 00:00:34.785
+00:00:36.013 --> 00:00:39.384
 P de M inter N égale P de M fois P de N sachant M.
 
 11
-00:00:34.785 --> 00:00:37.794
+00:00:40.284 --> 00:00:43.121
 Vingt-cinq pour cent de quatre-vingt-quinze pour cent :
 
 12
-00:00:37.794 --> 00:00:39.654
+00:00:43.121 --> 00:00:44.874
 zéro virgule deux trois sept cinq.
 
 13
-00:00:40.604 --> 00:00:44.817
+00:00:46.374 --> 00:00:51.026
 Enchaînons. Une urne contient trois boules blanches et trois noires.
 
 14
-00:00:44.817 --> 00:00:48.225
+00:00:51.026 --> 00:00:54.789
 On tire trois boules, l'une après l'autre, sans remise.
 
 15
-00:00:48.225 --> 00:00:52.376
+00:00:55.689 --> 00:00:59.047
 Quelle est la probabilité d'obtenir une blanche, puis deux noires ?
 
 16
-00:00:52.726 --> 00:00:55.089
+00:00:59.947 --> 00:01:02.519
 On suit l'histoire. Premier tirage :
 
 17
-00:00:55.089 --> 00:00:58.897
+00:01:02.519 --> 00:01:06.662
 trois blanches sur six boules, probabilité trois sixièmes.
 
 18
-00:00:59.247 --> 00:01:03.556
+00:01:07.562 --> 00:01:12.248
 Sachant qu'on a retiré une blanche, il reste cinq boules, dont trois noires.
 
 19
-00:01:03.556 --> 00:01:07.297
+00:01:12.248 --> 00:01:16.318
 La probabilité de tirer une noire est maintenant trois cinquièmes.
 
 20
-00:01:07.647 --> 00:01:13.012
+00:01:17.218 --> 00:01:23.068
 Sachant qu'on a retiré une blanche et une noire, il reste quatre boules, dont deux noires : deux quarts.
 
 21
-00:01:13.362 --> 00:01:16.525
+00:01:23.968 --> 00:01:26.928
 Pour que les trois choses arrivent, il faut la première,
 
 22
-00:01:16.525 --> 00:01:22.059
-puis la deuxième sachant la première, puis la troisième sachant les deux premières. On multiplie :
+00:01:26.928 --> 00:01:31.316
+puis la deuxième sachant la première, puis la troisième sachant les deux premières.
 
 23
-00:01:22.059 --> 00:01:23.019
-trois vingtièmes.
+00:01:32.216 --> 00:01:34.297
+On multiplie : trois vingtièmes.
 
 24
-00:01:23.369 --> 00:01:25.993
+00:01:35.197 --> 00:01:38.043
 C'est la formule des probabilités composées.
 
 25
-00:01:25.993 --> 00:01:27.425
+00:01:38.043 --> 00:01:39.594
 Sur un arbre, elle dit :
 
 26
-00:01:27.425 --> 00:01:31.958
+00:01:39.594 --> 00:01:44.509
 le long d'un chemin, on multiplie les probabilités écrites sur les branches.
 
 27
-00:01:31.958 --> 00:01:35.238
+00:01:45.409 --> 00:01:48.430
 Et chaque branche porte une probabilité conditionnelle,
 
 28
-00:01:35.238 --> 00:01:37.743
+00:01:48.430 --> 00:01:50.737
 sachant tout ce qui précède sur le chemin.
 
 29
-00:01:38.693 --> 00:01:40.883
+00:01:52.237 --> 00:01:54.618
 La démonstration tient en une ligne.
 
 30
-00:01:40.883 --> 00:01:45.630
+00:01:54.618 --> 00:01:59.776
 On remplace chaque probabilité conditionnelle par sa définition : un quotient.
 
 31
-00:01:45.980 --> 00:01:49.894
+00:02:00.676 --> 00:02:04.482
 Chaque numérateur se simplifie avec le dénominateur suivant :
 
 32
-00:01:49.894 --> 00:01:52.911
+00:02:04.482 --> 00:02:07.414
 P de A un s'en va, puis P de A un inter A deux.
 
 33
-00:01:52.911 --> 00:01:55.413
+00:02:08.314 --> 00:02:10.958
 Il ne reste que le dernier numérateur :
 
 34
-00:01:55.413 --> 00:01:57.788
+00:02:10.958 --> 00:02:13.467
 P de A un inter A deux inter A trois.
 
 35
-00:01:57.788 --> 00:01:59.713
+00:02:13.467 --> 00:02:15.501
 C'est un produit télescopique.
 
 36
-00:02:00.063 --> 00:02:04.440
+00:02:16.401 --> 00:02:21.170
 Et l'hypothèse ? Il faut que P de A un inter A deux soit non nulle.
 
 37
-00:02:04.440 --> 00:02:07.576
+00:02:21.170 --> 00:02:24.587
 Alors P de A un, plus grand, est non nul aussi :
 
 38
-00:02:07.576 --> 00:02:09.405
+00:02:24.587 --> 00:02:26.581
 tous les quotients existent.
 
 39
-00:02:10.355 --> 00:02:14.210
+00:02:28.081 --> 00:02:32.429
 Un exemple où l'urne change à chaque étape. Au départ :
 
 40
-00:02:14.210 --> 00:02:15.822
+00:02:32.429 --> 00:02:34.247
 une rouge, une blanche.
 
 41
-00:02:15.822 --> 00:02:18.275
+00:02:34.247 --> 00:02:37.014
 Si on tire la blanche, on la remet.
 
 42
-00:02:18.275 --> 00:02:22.270
+00:02:37.914 --> 00:02:41.574
 Si on tire une rouge, on la remet avec une rouge de plus.
 
 43
-00:02:22.270 --> 00:02:25.984
+00:02:41.574 --> 00:02:44.977
 Probabilité de ne tirer que des rouges en n tirages ?
 
 44
-00:02:26.334 --> 00:02:28.702
+00:02:45.877 --> 00:02:48.657
 Premier tirage : une rouge sur deux.
 
 45
-00:02:28.702 --> 00:02:31.266
+00:02:48.657 --> 00:02:51.669
 Sachant une rouge, on en a ajouté une :
 
 46
-00:02:31.266 --> 00:02:32.713
+00:02:51.669 --> 00:02:53.368
 deux rouges sur trois.
 
 47
-00:02:32.713 --> 00:02:34.160
+00:02:53.368 --> 00:02:55.067
 Puis trois sur quatre.
 
 48
-00:02:34.160 --> 00:02:38.171
+00:02:55.967 --> 00:02:59.288
 Et sachant k moins un rouges, on a ajouté k moins un boules :
 
 49
-00:02:38.171 --> 00:02:40.802
+00:02:59.288 --> 00:03:01.466
 l'urne contient k rouges et une blanche.
 
 50
-00:02:41.152 --> 00:02:43.198
+00:03:02.366 --> 00:03:04.594
 On multiplie le long du chemin.
 
 51
-00:02:43.198 --> 00:02:45.311
+00:03:04.594 --> 00:03:06.894
 Encore un produit télescopique :
 
 52
-00:02:45.311 --> 00:02:49.074
+00:03:06.894 --> 00:03:10.991
 chaque numérateur s'en va avec le dénominateur précédent.
 
 53
-00:02:49.074 --> 00:02:50.790
+00:03:10.991 --> 00:03:12.859
 Il reste un sur n plus un.
 
 54
-00:02:51.140 --> 00:02:54.728
+00:03:13.759 --> 00:03:17.184
 Dernier conseil : un arbre aide à voir, mais sur la copie,
 
 55
-00:02:54.728 --> 00:02:58.934
+00:03:17.184 --> 00:03:21.198
 nomme les événements et écris la formule des probabilités composées.
 
 56
-00:02:58.934 --> 00:03:04.068
+00:03:22.098 --> 00:03:27.666
 Et justifie chaque facteur par la composition de l'urne à ce moment-là. À bientôt !
+
+57
+00:03:29.166 --> 00:03:32.798
+Récapitulons. Voici ce qu'il faut retenir.
+
+58
+00:03:33.698 --> 00:03:38.000
+Sur un arbre, chaque branche porte une probabilité sachant le chemin d'avant.
+
+59
+00:03:38.900 --> 00:03:41.665
+Pour un chemin : on multiplie le long des branches.
+
+60
+00:03:42.565 --> 00:03:45.637
+Pour un événement : on additionne les chemins qui y mènent.
+
+61
+00:03:46.537 --> 00:03:53.400
+Revois la vidéo autant de fois que tu veux, puis refais l'exercice seul, sans regarder. À bientôt !

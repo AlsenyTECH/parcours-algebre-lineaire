@@ -2,7 +2,7 @@
 """Probabilités, étape 2 : traduire une phrase en opérations sur les ensembles (exercice C-90, lois de De Morgan)."""
 from tuto import *
 
-T = Tuto("proba-traduire", "Traduire une phrase en ensembles")
+T = Tuto("proba-traduire", "Traduire une phrase en ensembles", lent=True)
 TUTO = T
 
 VX, VY, VW, VH = 735, 105, 510, 390
@@ -91,3 +91,13 @@ T.dit("Pourquoi c'est si important ? Parce que le contraire de au moins un, c'es
       ecrire("m4", 40, 500, "« au moins un » : son contraire est « aucun ».", couleur="vert", taille=30, d=1.8, a=0.4))
 T.dit("À retenir : on traduit mot à mot, et, ou, non, et on vérifie toujours sur un dessin. À bientôt !",
       ecrire("m5", 40, 560, "Traduire mot à mot, vérifier sur le dessin.", cadre="vert", taille=30, a=0.2))
+
+# ─── En résumé (version simple) ──────────────────────────────────────────
+T.section("En résumé", "Ce qu'il faut retenir de cette vidéo.")
+T.fait(efface(), duree=0.6)
+T.dit("Récapitulons. Voici ce qu'il faut retenir.", ecrire("rz0", 40, 95, "Ce qu'il faut retenir", couleur="rouge", taille=38, d=1.0))
+T.dit("Et : c'est l'intersection, être dans les deux.", ecrire("rz1", 60, 175, '1. « et » : intersection $\\cap$ (dans les deux).', taille=32, d=1.6))
+T.dit("Ou : c'est la réunion, être dans au moins un des deux.", ecrire("rz2", 60, 255, '2. « ou » : réunion $\\cup$ (dans au moins un).', taille=32, d=1.6))
+T.dit("Non : c'est le contraire, être en dehors.", ecrire("rz3", 60, 335, "3. « non » : le contraire (hors de l'ensemble).", taille=32, d=1.6))
+T.dit('Toujours vérifier sur un dessin.', ecrire("rz4", 60, 415, '4. Toujours vérifier sur un dessin.', taille=32, d=1.6))
+T.dit("Revois la vidéo autant de fois que tu veux, puis refais l'exercice seul, sans regarder. À bientôt !")

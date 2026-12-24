@@ -1,245 +1,265 @@
 WEBVTT
 
 1
-00:00:00.600 --> 00:00:04.744
+00:00:00.600 --> 00:00:05.453
 Bonjour ! Une urne contient cinq boules numérotées de un à cinq.
 
 2
-00:00:04.744 --> 00:00:07.981
+00:00:05.453 --> 00:00:09.244
 On en tire deux, l'une après l'autre, sans remise.
 
 3
-00:00:07.981 --> 00:00:12.383
+00:00:10.144 --> 00:00:13.283
 Quelle est la probabilité que la somme des deux numéros soit paire ?
 
 4
-00:00:12.733 --> 00:00:15.619
+00:00:14.183 --> 00:00:17.327
 Première étape, toujours : décrire une issue.
 
 5
-00:00:15.619 --> 00:00:17.863
+00:00:17.327 --> 00:00:19.772
 On tire une boule, puis une autre :
 
 6
-00:00:17.863 --> 00:00:21.646
+00:00:19.772 --> 00:00:23.894
 une issue, c'est le couple premier numéro, deuxième numéro.
 
 7
-00:00:21.646 --> 00:00:25.878
+00:00:24.794 --> 00:00:28.325
 Les deux numéros sont différents, puisqu'on ne remet pas la boule.
 
 8
-00:00:26.228 --> 00:00:31.210
+00:00:29.225 --> 00:00:34.663
 Dans le tableau, la ligne donne le premier numéro, la colonne le second.
 
 9
-00:00:31.210 --> 00:00:33.079
+00:00:34.663 --> 00:00:36.702
 La diagonale est interdite.
 
 10
-00:00:33.079 --> 00:00:35.916
+00:00:36.702 --> 00:00:39.799
 Il reste cinq fois quatre, vingt couples.
 
 11
-00:00:36.266 --> 00:00:38.918
+00:00:40.699 --> 00:00:43.590
 Les boules sont indiscernables au toucher :
 
 12
-00:00:38.918 --> 00:00:40.830
+00:00:43.590 --> 00:00:45.675
 chaque couple a la même chance.
 
 13
-00:00:40.830 --> 00:00:43.421
+00:00:45.675 --> 00:00:48.499
 On munit oméga de la probabilité uniforme.
 
 14
-00:00:43.771 --> 00:00:46.953
+00:00:49.399 --> 00:00:52.866
 Quand une somme de deux entiers est-elle paire ?
 
 15
-00:00:46.953 --> 00:00:48.942
+00:00:52.866 --> 00:00:55.033
 Quand ils ont la même parité :
 
 16
-00:00:48.942 --> 00:00:50.798
+00:00:55.033 --> 00:00:57.056
 deux impairs, ou deux pairs.
 
 17
-00:00:50.798 --> 00:00:53.052
+00:00:57.056 --> 00:00:59.512
 Impair plus pair, ça donne impair.
 
 18
-00:00:53.402 --> 00:00:55.608
+00:01:00.412 --> 00:01:02.815
 Deux impairs parmi un, trois, cinq :
 
 19
-00:00:55.608 --> 00:00:59.468
+00:01:02.815 --> 00:01:07.021
 trois choix pour le premier, deux pour le second : six couples.
 
 20
-00:00:59.818 --> 00:01:01.573
+00:01:07.921 --> 00:01:09.828
 Deux pairs parmi deux et quatre :
 
 21
-00:01:01.573 --> 00:01:03.009
+00:01:09.828 --> 00:01:11.389
 deux fois un, deux couples.
 
 22
-00:01:03.359 --> 00:01:05.189
+00:01:12.289 --> 00:01:14.276
 Huit couples favorables sur vingt :
 
 23
-00:01:05.189 --> 00:01:07.072
+00:01:14.276 --> 00:01:16.320
 la probabilité vaut deux cinquièmes.
 
 24
-00:01:08.022 --> 00:01:10.124
+00:01:17.820 --> 00:01:20.108
 Maintenant, une autre élève dit :
 
 25
-00:01:10.124 --> 00:01:12.099
+00:01:20.108 --> 00:01:22.258
 moi, je ne regarde pas l'ordre.
 
 26
-00:01:12.099 --> 00:01:15.857
+00:01:22.258 --> 00:01:26.349
 Une issue, pour moi, c'est la paire des deux numéros tirés.
 
 27
-00:01:15.857 --> 00:01:17.576
+00:01:26.349 --> 00:01:28.221
 Est-ce qu'elle a le droit ?
 
 28
-00:01:17.926 --> 00:01:20.808
+00:01:29.121 --> 00:01:32.144
 Oui. Il y a deux parmi cinq, dix paires.
 
 29
-00:01:20.808 --> 00:01:22.681
+00:01:32.144 --> 00:01:34.109
 Et les paires favorables :
 
 30
-00:01:22.681 --> 00:01:25.562
+00:01:34.109 --> 00:01:37.132
 deux impairs parmi trois, trois paires ;
 
 31
-00:01:25.562 --> 00:01:29.164
-deux pairs parmi deux, une paire. Quatre sur dix :
+00:01:37.132 --> 00:01:39.626
+deux pairs parmi deux, une paire.
 
 32
-00:01:29.164 --> 00:01:30.893
-encore deux cinquièmes !
+00:01:40.526 --> 00:01:43.080
+Quatre sur dix : encore deux cinquièmes !
 
 33
-00:01:31.243 --> 00:01:34.131
+00:01:43.980 --> 00:01:47.126
 Pourquoi trouve-t-on la même chose ? Regarde :
 
 34
-00:01:34.131 --> 00:01:37.020
+00:01:47.126 --> 00:01:50.272
 la paire un, trois correspond à deux couples :
 
 35
-00:01:37.020 --> 00:01:39.029
+00:01:50.272 --> 00:01:52.460
 un puis trois, et trois puis un.
 
 36
-00:01:39.029 --> 00:01:41.164
+00:01:52.460 --> 00:01:54.785
 Et c'est pareil pour chaque paire.
 
 37
-00:01:41.514 --> 00:01:45.218
+00:01:55.685 --> 00:01:59.445
 Donc, en comptant avec l'ordre, tout est multiplié par deux :
 
 38
-00:01:45.218 --> 00:01:50.500
+00:01:59.445 --> 00:02:04.807
 les cas possibles, vingt au lieu de dix, et les cas favorables, huit au lieu de quatre.
 
 39
-00:01:50.500 --> 00:01:53.536
+00:02:05.707 --> 00:02:08.616
 Et dans le quotient, le facteur deux se simplifie.
 
 40
-00:01:53.886 --> 00:01:57.716
+00:02:09.516 --> 00:02:13.692
 La seule règle : compter de la même façon en haut et en bas.
 
 41
-00:01:57.716 --> 00:02:01.865
+00:02:13.692 --> 00:02:18.216
 Avec l'ordre partout, ou sans l'ordre partout. Jamais un mélange.
 
 42
-00:02:02.215 --> 00:02:06.398
+00:02:19.116 --> 00:02:23.670
 L'erreur classique, c'est de compter les favorables sans ordre, quatre,
 
 43
-00:02:06.398 --> 00:02:08.459
+00:02:23.670 --> 00:02:25.915
 et les possibles avec ordre, vingt.
 
 44
-00:02:08.459 --> 00:02:10.815
+00:02:25.915 --> 00:02:28.480
 On trouverait un cinquième : c'est faux.
 
 45
-00:02:11.765 --> 00:02:13.972
+00:02:29.980 --> 00:02:32.380
 Dernière question, avec deux lancers de dé :
 
 46
-00:02:13.972 --> 00:02:16.930
+00:02:32.380 --> 00:02:35.597
 quelle est la probabilité d'avoir au moins un numéro pair ?
 
 47
-00:02:17.280 --> 00:02:18.827
+00:02:36.497 --> 00:02:38.182
 Au moins un pair, c'est :
 
 48
-00:02:18.827 --> 00:02:21.734
+00:02:38.182 --> 00:02:41.349
 le premier est pair, ou le second, ou les deux.
 
 49
-00:02:21.734 --> 00:02:24.271
+00:02:41.349 --> 00:02:44.111
 Trois cas qui se chevauchent : compliqué.
 
 50
-00:02:24.621 --> 00:02:26.652
+00:02:45.011 --> 00:02:47.224
 Le contraire est bien plus simple :
 
 51
-00:02:26.652 --> 00:02:29.959
+00:02:47.224 --> 00:02:50.827
 aucun numéro pair, c'est-à-dire les deux numéros impairs.
 
 52
-00:02:29.959 --> 00:02:33.730
+00:02:50.827 --> 00:02:54.937
 Trois choix pour le premier, trois pour le second : neuf couples.
 
 53
-00:02:34.080 --> 00:02:38.156
+00:02:55.837 --> 00:03:00.271
 Donc la probabilité d'au moins un pair vaut un moins neuf trente-sixièmes : trois quarts.
 
 54
-00:02:38.506 --> 00:02:40.628
+00:03:01.171 --> 00:03:03.059
 Pourquoi le contraire marche si bien ?
 
 55
-00:02:40.628 --> 00:02:44.145
+00:03:03.959 --> 00:03:07.503
 Parce que au moins un est une réunion, avec des chevauchements,
 
 56
-00:02:44.145 --> 00:02:46.267
+00:03:07.503 --> 00:03:09.640
 alors que aucun est une intersection :
 
 57
-00:02:46.267 --> 00:02:48.165
+00:03:09.640 --> 00:03:11.553
 il suffit de multiplier les choix.
 
 58
-00:02:48.515 --> 00:02:50.114
+00:03:12.453 --> 00:03:13.926
 Et attention à l'erreur :
 
 59
-00:02:50.114 --> 00:02:52.032
+00:03:13.926 --> 00:03:15.693
 un demi plus un demi égale un.
 
 60
-00:02:52.032 --> 00:02:57.594
+00:03:16.593 --> 00:03:22.399
 On ne peut pas additionner, car premier pair et second pair ne sont pas incompatibles :
 
 61
-00:02:57.594 --> 00:03:00.279
+00:03:22.399 --> 00:03:25.202
 deux, quatre réalise les deux. À bientôt !
+
+62
+00:03:26.702 --> 00:03:30.334
+Récapitulons. Voici ce qu'il faut retenir.
+
+63
+00:03:31.234 --> 00:03:34.309
+Décrire un résultat, puis compter les cas possibles.
+
+64
+00:03:35.209 --> 00:03:39.529
+Avec ou sans ordre : même réponse, si on compte pareil en haut et en bas.
+
+65
+00:03:40.429 --> 00:03:43.417
+Pour au moins un : passer par le contraire, aucun.
+
+66
+00:03:44.317 --> 00:03:51.180
+Revois la vidéo autant de fois que tu veux, puis refais l'exercice seul, sans regarder. À bientôt !

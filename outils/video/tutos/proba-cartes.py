@@ -2,7 +2,7 @@
 """Probabilités, étape 7 : tirages simultanés, les mains de cartes (exercice C-95)."""
 from tuto import *
 
-T = Tuto("proba-cartes", "Tirages simultanés : les mains de cartes")
+T = Tuto("proba-cartes", "Tirages simultanés : les mains de cartes", lent=True)
 TUTO = T
 
 HAUT = ["7", "8", "9", "10", "V", "D", "R", "A"]
@@ -147,3 +147,13 @@ T.dit("Et pour les « au moins », on passe par le contraire.",
       ecrire("z4", 60, 325, "« Au moins » : par le contraire.", d=1.4))
 T.dit("Le meilleur contrôle : compter de deux façons différentes, et vérifier qu'on trouve le même nombre. À bientôt !",
       ecrire("z5", 40, 400, "Contrôle : compter de deux façons et comparer.", cadre="rouge", taille=32))
+
+# ─── En résumé (version simple) ──────────────────────────────────────────
+T.section("En résumé", "Ce qu'il faut retenir de cette vidéo.")
+T.fait(efface(), duree=0.6)
+T.dit("Récapitulons. Voici ce qu'il faut retenir.", ecrire("rz0", 40, 95, "Ce qu'il faut retenir", couleur="rouge", taille=38, d=1.0))
+T.dit("Une main, c'est un groupe de cinq cartes, sans ordre.", ecrire("rz1", 60, 175, '1. Une main = un groupe de 5 cartes, sans ordre.', taille=32, d=1.6))
+T.dit('Pour compter : fabriquer la main choix par choix, et multiplier.', ecrire("rz2", 60, 255, '2. Pour compter : fabriquer la main choix par choix, et multiplier.', taille=32, d=1.6))
+T.dit('Deux cartes qui jouent le même rôle : on choisit sans ordre.', ecrire("rz3", 60, 335, '3. Deux cartes qui jouent le même rôle : on choisit sans ordre.', taille=32, d=1.6))
+T.dit('Pour au moins : passer par le contraire.', ecrire("rz4", 60, 415, '4. « Au moins » : passer par le contraire.', taille=32, d=1.6))
+T.dit("Revois la vidéo autant de fois que tu veux, puis refais l'exercice seul, sans regarder. À bientôt !")

@@ -2,7 +2,7 @@
 """Probabilités, partie B : probabilités composées et arbres. Urne 3B3N sans remise (3/20), urne qui se remplit (1/(n+1))."""
 from tuto import *
 
-T = Tuto("proba-arbres", "Probabilités composées : multiplier le long d'un chemin")
+T = Tuto("proba-arbres", "Probabilités composées : multiplier le long d'un chemin", lent=True)
 TUTO = T
 
 T.section("Retourner la définition", "P(A ∩ B) = P(A) × P_A(B) : la formule de conditionnement.")
@@ -64,3 +64,12 @@ T.dit("On multiplie le long du chemin. Encore un produit télescopique : chaque 
 T.dit("Dernier conseil : un arbre aide à voir, mais sur la copie, nomme les événements et écris la formule des probabilités composées. Et justifie chaque facteur par la composition de l'urne à ce moment-là. À bientôt !",
       ecrire("r5", 40, 490, "Sur la copie : événements nommés, formule écrite,", couleur="vert", taille=28, d=1.8),
       ecrire("r6", 40, 540, "chaque facteur justifié par l'état de l'urne.", couleur="vert", taille=28, d=1.6, a=0.3))
+
+# ─── En résumé (version simple) ──────────────────────────────────────────
+T.section("En résumé", "Ce qu'il faut retenir de cette vidéo.")
+T.fait(efface(), duree=0.6)
+T.dit("Récapitulons. Voici ce qu'il faut retenir.", ecrire("rz0", 40, 95, "Ce qu'il faut retenir", couleur="rouge", taille=38, d=1.0))
+T.dit("Sur un arbre, chaque branche porte une probabilité sachant le chemin d'avant.", ecrire("rz1", 60, 175, "1. Sur un arbre, chaque branche porte une probabilité sachant le chemin d'avant.", taille=30, d=1.6))
+T.dit('Pour un chemin : on multiplie le long des branches.', ecrire("rz2", 60, 255, '2. Pour un chemin : on multiplie le long des branches.', taille=30, d=1.6))
+T.dit('Pour un événement : on additionne les chemins qui y mènent.', ecrire("rz3", 60, 335, '3. Pour un événement : on additionne les chemins qui y mènent.', taille=30, d=1.6))
+T.dit("Revois la vidéo autant de fois que tu veux, puis refais l'exercice seul, sans regarder. À bientôt !")

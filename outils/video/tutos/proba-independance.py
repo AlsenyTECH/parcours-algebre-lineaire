@@ -2,7 +2,7 @@
 """Probabilités, partie B : indépendance (pas incompatibilité), familles de 2 et 3 enfants, deux à deux contre mutuellement (dés)."""
 from tuto import *
 
-T = Tuto("proba-independance", "Indépendants : savoir B ne change rien pour A")
+T = Tuto("proba-independance", "Indépendants : savoir B ne change rien pour A", lent=True)
 TUTO = T
 
 T.section("Quand une information ne change rien", "P_B(A) = P(A), c'est-à-dire P(A∩B) = P(A)P(B).")
@@ -56,3 +56,12 @@ T.dit("Chacun, seul, ne dit rien sur un autre. Mais A et B ensemble disent tout 
 T.dit("En pratique, quand un énoncé dit : lancers indépendants, ou tirages avec remise, c'est l'indépendance mutuelle. On multiplie alors les probabilités, et on cite l'indépendance à chaque fois. Par exemple, la probabilité d'aucun six en n lancers vaut cinq sixièmes puissance n. À bientôt !",
       ecrire("d6", 40, 515, "« Lancers indépendants » : on multiplie, en le citant.", taille=28, d=2.0),
       ecrire("d7", 40, 565, "$\\P(\\text{aucun }6\\text{ en }n\\text{ lancers})=\\left(\\dfrac56\\right)^n$", taille=30, a=0.6))
+
+# ─── En résumé (version simple) ──────────────────────────────────────────
+T.section("En résumé", "Ce qu'il faut retenir de cette vidéo.")
+T.fait(efface(), duree=0.6)
+T.dit("Récapitulons. Voici ce qu'il faut retenir.", ecrire("rz0", 40, 95, "Ce qu'il faut retenir", couleur="rouge", taille=38, d=1.0))
+T.dit("Indépendants : savoir l'un ne change rien pour l'autre.", ecrire("rz1", 60, 175, "1. Indépendants : savoir l'un ne change rien pour l'autre.", taille=30, d=1.6))
+T.dit("Le test : probabilité de l'intersection égale au produit.", ecrire("rz2", 60, 255, "2. Le test : probabilité de l'intersection égale au produit.", taille=30, d=1.6))
+T.dit('Ne pas confondre indépendants et incompatibles.', ecrire("rz3", 60, 335, '3. Ne pas confondre indépendants et incompatibles.', taille=30, d=1.6))
+T.dit("Revois la vidéo autant de fois que tu veux, puis refais l'exercice seul, sans regarder. À bientôt !")

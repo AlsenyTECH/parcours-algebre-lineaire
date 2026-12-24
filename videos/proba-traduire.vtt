@@ -1,245 +1,273 @@
 WEBVTT
 
 1
-00:00:00.600 --> 00:00:07.001
+00:00:00.600 --> 00:00:07.466
 Bonjour ! En probabilités, on passe sans arrêt d'une phrase en français à une écriture avec des ensembles.
 
 2
-00:00:07.001 --> 00:00:11.712
+00:00:08.366 --> 00:00:12.576
 On va comprendre pourquoi ça marche, puis faire l'exercice C quatre-vingt-dix.
 
 3
-00:00:12.062 --> 00:00:15.490
+00:00:13.476 --> 00:00:17.209
 Un événement, c'est une phrase sur le résultat de l'expérience.
 
 4
-00:00:15.490 --> 00:00:19.407
+00:00:17.209 --> 00:00:21.477
 On la remplace par l'ensemble de toutes les issues qui la rendent vraie.
 
 5
-00:00:19.757 --> 00:00:24.078
+00:00:22.377 --> 00:00:27.085
 Sur le dessin, le rectangle, c'est oméga : toutes les issues.
 
 6
-00:00:24.078 --> 00:00:27.335
+00:00:27.085 --> 00:00:30.636
 Le disque A, ce sont les issues où A est vrai.
 
 7
-00:00:27.335 --> 00:00:29.743
+00:00:30.636 --> 00:00:33.261
 Le disque B, celles où B est vrai.
 
 8
-00:00:30.093 --> 00:00:33.660
+00:00:34.161 --> 00:00:38.048
 A et B : il faut que les deux phrases soient vraies en même temps.
 
 9
-00:00:33.660 --> 00:00:35.876
+00:00:38.048 --> 00:00:40.463
 L'issue doit être dans les deux disques :
 
 10
-00:00:35.876 --> 00:00:38.038
+00:00:40.463 --> 00:00:42.820
 c'est l'intersection, la partie commune.
 
 11
-00:00:38.388 --> 00:00:40.954
+00:00:43.720 --> 00:00:46.522
 A ou B : il suffit qu'une des deux soit vraie.
 
 12
-00:00:40.954 --> 00:00:45.473
+00:00:46.522 --> 00:00:51.456
 L'issue est dans un disque, ou dans l'autre, ou dans les deux : c'est la réunion.
 
 13
-00:00:45.823 --> 00:00:48.740
+00:00:52.356 --> 00:00:55.531
 Attention, le ou des mathématiques est inclusif :
 
 14
-00:00:48.740 --> 00:00:52.133
+00:00:55.531 --> 00:00:59.224
 si les deux sont vraies à la fois, A ou B est vrai aussi.
 
 15
-00:00:52.133 --> 00:00:54.634
+00:00:59.224 --> 00:01:01.946
 La zone commune fait partie de la réunion.
 
 16
-00:00:54.984 --> 00:00:56.968
+00:01:02.846 --> 00:01:05.004
 Et non A : la phrase est fausse.
 
 17
-00:00:56.968 --> 00:00:59.697
+00:01:05.004 --> 00:01:07.972
 Ce sont toutes les issues hors du disque A :
 
 18
-00:00:59.697 --> 00:01:02.054
+00:01:07.972 --> 00:01:10.535
 le complémentaire, qu'on note A barre.
 
 19
-00:01:02.404 --> 00:01:03.645
+00:01:11.435 --> 00:01:12.787
 Voilà le dictionnaire :
 
 20
-00:01:03.645 --> 00:01:07.802
+00:01:12.787 --> 00:01:17.313
 et donne une intersection, ou donne une réunion, non donne le complémentaire.
 
 21
-00:01:08.752 --> 00:01:10.525
+00:01:18.813 --> 00:01:20.756
 Exercice C quatre-vingt-dix :
 
 22
-00:01:10.525 --> 00:01:12.054
+00:01:20.756 --> 00:01:22.430
 trois événements A, B, C.
 
 23
-00:01:12.054 --> 00:01:13.583
+00:01:22.430 --> 00:01:24.105
 On traduit chaque phrase.
 
 24
-00:01:13.933 --> 00:01:16.778
+00:01:25.005 --> 00:01:28.109
 Un : l'un au moins des trois est réalisé.
 
 25
-00:01:16.778 --> 00:01:19.900
+00:01:28.109 --> 00:01:31.516
 Au moins un, c'est un ou : A union B union C.
 
 26
-00:01:19.900 --> 00:01:22.954
+00:01:31.516 --> 00:01:34.848
 Sur le dessin, c'est tout ce qui est coloré.
 
 27
-00:01:23.304 --> 00:01:27.622
+00:01:35.748 --> 00:01:40.451
 Deux : A et B se réalisent, mais pas C. A et B et non C :
 
 28
-00:01:27.622 --> 00:01:29.440
+00:01:40.451 --> 00:01:42.431
 A inter B inter C barre.
 
 29
-00:01:29.440 --> 00:01:33.530
+00:01:42.431 --> 00:01:46.886
 C'est la petite zone commune à A et B, en dehors de C.
 
 30
-00:01:33.880 --> 00:01:36.934
+00:01:47.786 --> 00:01:51.118
 Trois : un seul des trois est réalisé.
 
 31
-00:01:36.934 --> 00:01:38.701
+00:01:51.118 --> 00:01:53.047
 C'est le plus délicat.
 
 32
-00:01:38.701 --> 00:01:40.550
+00:01:53.047 --> 00:01:55.063
 Un seul, ça veut dire :
 
 33
-00:01:40.550 --> 00:01:43.603
+00:01:55.063 --> 00:01:58.395
 soit A seul, soit B seul, soit C seul.
 
 34
-00:01:43.953 --> 00:01:46.970
+00:01:59.295 --> 00:02:02.582
 A seul, c'est A vrai, et B faux, et C faux :
 
 35
-00:01:46.970 --> 00:01:49.026
+00:02:02.582 --> 00:02:04.824
 A inter B barre inter C barre.
 
 36
-00:01:49.026 --> 00:01:53.139
+00:02:04.824 --> 00:02:09.307
 Sur le dessin, c'est la partie de A qui ne touche ni B ni C.
 
 37
-00:01:53.489 --> 00:01:55.172
+00:02:10.207 --> 00:02:12.049
 De même pour B seul et C seul.
 
 38
-00:01:55.172 --> 00:01:59.098
+00:02:12.049 --> 00:02:16.348
 Et comme c'est l'un ou l'autre, on fait la réunion des trois morceaux.
 
 39
-00:01:59.448 --> 00:02:01.984
+00:02:17.248 --> 00:02:20.014
 Remarque bien la différence avec la question un :
 
 40
-00:02:01.984 --> 00:02:05.193
+00:02:20.014 --> 00:02:23.515
 ici, les zones où deux événements se chevauchent sont exclues.
 
 41
-00:02:13.743 --> 00:02:16.081
+00:02:32.615 --> 00:02:35.160
 Quatre : au moins l'un n'est pas réalisé.
 
 42
-00:02:16.081 --> 00:02:18.192
+00:02:35.160 --> 00:02:37.457
 Au moins un des contraires est vrai :
 
 43
-00:02:18.192 --> 00:02:20.245
+00:02:37.457 --> 00:02:39.693
 A barre union B barre union C barre.
 
 44
-00:02:20.595 --> 00:02:22.574
+00:02:40.593 --> 00:02:42.505
 Mais on peut le dire autrement :
 
 45
-00:02:22.574 --> 00:02:25.417
+00:02:42.505 --> 00:02:45.254
 c'est le contraire de les trois sont réalisés.
 
 46
-00:02:25.417 --> 00:02:31.229
-Donc c'est aussi le complémentaire de A inter B inter C. Sur le dessin : tout, sauf le centre.
+00:02:45.254 --> 00:02:48.600
+Donc c'est aussi le complémentaire de A inter B inter C.
 
 47
-00:02:32.179 --> 00:02:34.347
-Ce qu'on vient de voir porte un nom :
+00:02:49.500 --> 00:02:52.011
+Sur le dessin : tout, sauf le centre.
 
 48
-00:02:34.347 --> 00:02:35.635
-les lois de De Morgan.
+00:02:53.511 --> 00:02:55.871
+Ce qu'on vient de voir porte un nom :
 
 49
-00:02:35.635 --> 00:02:37.745
-Comprenons-les avec deux événements.
+00:02:55.871 --> 00:02:57.275
+les lois de De Morgan.
 
 50
-00:02:38.095 --> 00:02:40.166
-Quel est le contraire de A ou B ?
+00:02:57.275 --> 00:02:59.572
+Comprenons-les avec deux événements.
 
 51
-00:02:40.166 --> 00:02:43.117
-A ou B est faux quand ni A ni B ne sont vrais :
+00:03:00.472 --> 00:03:02.727
+Quel est le contraire de A ou B ?
 
 52
-00:02:43.117 --> 00:02:44.749
-A est faux, et B est faux.
+00:03:02.727 --> 00:03:05.939
+A ou B est faux quand ni A ni B ne sont vrais :
 
 53
-00:02:44.749 --> 00:02:46.193
-Le ou est devenu un et.
+00:03:05.939 --> 00:03:07.716
+A est faux, et B est faux.
 
 54
-00:02:46.543 --> 00:02:48.343
-Et le contraire de A et B ?
+00:03:07.716 --> 00:03:09.287
+Le ou est devenu un et.
 
 55
-00:02:48.343 --> 00:02:52.675
-A et B est faux dès qu'une des deux est fausse : non A, ou non B.
+00:03:10.187 --> 00:03:12.150
+Et le contraire de A et B ?
 
 56
-00:02:52.675 --> 00:02:54.208
-Le et est devenu un ou.
+00:03:12.150 --> 00:03:16.876
+A et B est faux dès qu'une des deux est fausse : non A, ou non B.
 
 57
-00:02:54.558 --> 00:02:56.409
-Pourquoi c'est si important ?
+00:03:16.876 --> 00:03:18.549
+Le et est devenu un ou.
 
 58
-00:02:56.409 --> 00:02:59.665
-Parce que le contraire de au moins un, c'est aucun.
+00:03:19.449 --> 00:03:21.273
+Pourquoi c'est si important ?
 
 59
-00:02:59.665 --> 00:03:04.708
-Et aucun, c'est une intersection de contraires, beaucoup plus facile à compter.
+00:03:21.273 --> 00:03:24.480
+Parce que le contraire de au moins un, c'est aucun.
 
 60
-00:03:04.708 --> 00:03:06.623
-On s'en servira tout le temps.
+00:03:25.380 --> 00:03:30.555
+Et aucun, c'est une intersection de contraires, beaucoup plus facile à compter.
 
 61
-00:03:06.973 --> 00:03:13.692
+00:03:30.555 --> 00:03:32.519
+On s'en servira tout le temps.
+
+62
+00:03:33.419 --> 00:03:40.732
 À retenir : on traduit mot à mot, et, ou, non, et on vérifie toujours sur un dessin. À bientôt !
+
+63
+00:03:42.232 --> 00:03:45.864
+Récapitulons. Voici ce qu'il faut retenir.
+
+64
+00:03:46.764 --> 00:03:49.353
+Et : c'est l'intersection, être dans les deux.
+
+65
+00:03:50.253 --> 00:03:53.129
+Ou : c'est la réunion, être dans au moins un des deux.
+
+66
+00:03:54.029 --> 00:03:56.586
+Non : c'est le contraire, être en dehors.
+
+67
+00:03:57.486 --> 00:03:59.166
+Toujours vérifier sur un dessin.
+
+68
+00:04:00.066 --> 00:04:06.930
+Revois la vidéo autant de fois que tu veux, puis refais l'exercice seul, sans regarder. À bientôt !

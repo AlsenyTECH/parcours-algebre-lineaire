@@ -2,7 +2,7 @@
 """Probabilités, partie B : la formule de Bayes, le paradoxe du dépistage (100 000 personnes), C-100 (dé pipé)."""
 from tuto import *
 
-T = Tuto("proba-bayes", "Bayes : remonter de l'effet à la cause")
+T = Tuto("proba-bayes", "Bayes : remonter de l'effet à la cause", lent=True)
 TUTO = T
 
 T.section("Un test positif : malade ?", "Test fiable à 99 %, 2 % de faux positifs, 1 malade sur 1 000.")
@@ -56,3 +56,12 @@ T.dit("On relance le même dé : encore six. Une fois le dé choisi, les lancers
       formule("d4", 40, 455, r"\P_{S_1\cap S_2}(P)=\dfrac{1/16}{1/12}=\dfrac34", taille=30, cadre="rouge", a=0.6))
 T.dit("Un quart, puis un demi, puis trois quarts : chaque six est un indice qui rend la cause pipé plus probable, parce qu'un dé pipé produit plus souvent des six. C'est tout l'esprit de Bayes : mettre à jour une probabilité quand une information arrive. À bientôt !",
       ecrire("d5", 40, 565, "$\\dfrac14\\ \\to\\ \\dfrac12\\ \\to\\ \\dfrac34$ : chaque 6 est un indice.", couleur="vert", taille=32, d=2.0))
+
+# ─── En résumé (version simple) ──────────────────────────────────────────
+T.section("En résumé", "Ce qu'il faut retenir de cette vidéo.")
+T.fait(efface(), duree=0.6)
+T.dit("Récapitulons. Voici ce qu'il faut retenir.", ecrire("rz0", 40, 95, "Ce qu'il faut retenir", couleur="rouge", taille=38, d=1.0))
+T.dit("Bayes sert à remonter : on connaît la cause et on voit l'effet.", ecrire("rz1", 60, 175, "1. Bayes sert à remonter : on connaît la cause et on voit l'effet.", taille=30, d=1.6))
+T.dit('En haut : le chemin qui nous intéresse. En bas : tous les chemins.', ecrire("rz2", 60, 255, '2. En haut : le chemin qui nous intéresse. En bas : tous les chemins.', taille=30, d=1.6))
+T.dit('Un indice change la probabilité : on la met à jour.', ecrire("rz3", 60, 335, '3. Un indice change la probabilité : on la met à jour.', taille=30, d=1.6))
+T.dit("Revois la vidéo autant de fois que tu veux, puis refais l'exercice seul, sans regarder. À bientôt !")

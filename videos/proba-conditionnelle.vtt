@@ -1,241 +1,269 @@
 WEBVTT
 
 1
-00:00:00.600 --> 00:00:05.449
+00:00:00.600 --> 00:00:05.728
 Bonjour ! Une urne contient trois boules numérotées un, deux, trois.
 
 2
-00:00:05.449 --> 00:00:09.728
+00:00:05.728 --> 00:00:10.253
 On tire une boule, on la remet, puis on en tire une seconde.
 
 3
-00:00:09.728 --> 00:00:11.725
+00:00:11.153 --> 00:00:13.150
 Une issue, c'est un couple :
 
 4
-00:00:11.725 --> 00:00:14.150
+00:00:13.150 --> 00:00:15.574
 le premier numéro, puis le second.
 
 5
-00:00:14.150 --> 00:00:18.286
+00:00:15.574 --> 00:00:19.711
 Il y a trois fois trois, neuf couples, tous équiprobables.
 
 6
-00:00:18.636 --> 00:00:24.386
+00:00:20.611 --> 00:00:26.343
 Question : quelle est la probabilité que l'écart entre les deux numéros soit égal à deux ?
 
 7
-00:00:24.386 --> 00:00:28.027
+00:00:26.343 --> 00:00:29.974
 Il faut un et trois : les couples un, trois et trois, un.
 
 8
-00:00:28.027 --> 00:00:29.433
+00:00:30.874 --> 00:00:32.308
 Deux couples sur neuf.
 
 9
-00:00:29.783 --> 00:00:35.183
+00:00:33.208 --> 00:00:39.098
 Maintenant, la personne qui a tiré les boules nous donne une information : la somme fait quatre.
 
 10
-00:00:35.183 --> 00:00:36.590
+00:00:39.098 --> 00:00:40.632
 Qu'est-ce que ça change ?
 
 11
-00:00:36.940 --> 00:00:39.380
+00:00:41.532 --> 00:00:44.272
 Cette information élimine des issues.
 
 12
-00:00:39.380 --> 00:00:44.458
+00:00:44.272 --> 00:00:49.973
 Les seuls couples de somme quatre sont un, trois ; deux, deux ; et trois, un.
 
 13
-00:00:44.458 --> 00:00:48.744
+00:00:50.873 --> 00:00:54.308
 Les six autres couples sont désormais impossibles : on les barre.
 
 14
-00:00:49.094 --> 00:00:53.145
+00:00:55.208 --> 00:00:58.740
 Il reste trois issues, et elles restent équiprobables entre elles :
 
 15
-00:00:53.145 --> 00:00:55.684
+00:00:58.740 --> 00:01:00.954
 rien ne favorise l'une plutôt que l'autre.
 
 16
-00:00:55.684 --> 00:00:58.284
+00:01:01.854 --> 00:01:04.901
 Parmi ces trois, deux ont un écart de deux.
 
 17
-00:00:58.284 --> 00:01:00.340
+00:01:04.901 --> 00:01:07.310
 La probabilité devient deux tiers.
 
 18
-00:01:00.689 --> 00:01:05.267
+00:01:08.210 --> 00:01:12.071
 L'information a fait passer la probabilité de deux neuvièmes à deux tiers.
 
 19
-00:01:05.267 --> 00:01:07.865
+00:01:12.971 --> 00:01:15.830
 C'est ça, une probabilité conditionnelle :
 
 20
-00:01:07.865 --> 00:01:11.144
+00:01:15.830 --> 00:01:19.437
 la probabilité de A, quand on sait que B est réalisé.
 
 21
-00:01:12.094 --> 00:01:15.475
+00:01:20.937 --> 00:01:24.378
 Qu'a-t-on fait exactement ? Deux choses. Un :
 
 22
-00:01:15.475 --> 00:01:21.560
-on a remplacé l'univers oméga par B, puisque l'issue est forcément dans B. Deux :
+00:01:24.378 --> 00:01:30.036
+on a remplacé l'univers oméga par B, puisque l'issue est forcément dans B.
 
 23
-00:01:21.560 --> 00:01:25.316
-dans B, on a regardé quelle part est aussi dans A.
+00:01:30.936 --> 00:01:35.355
+Deux : dans B, on a regardé quelle part est aussi dans A.
 
 24
-00:01:25.316 --> 00:01:27.570
+00:01:35.355 --> 00:01:37.681
 C'est A inter B, divisé par B.
 
 25
-00:01:27.920 --> 00:01:31.980
+00:01:38.581 --> 00:01:42.752
 En probabilités, au lieu de compter, on divise les probabilités :
 
 26
-00:01:31.980 --> 00:01:36.478
+00:01:42.752 --> 00:01:47.372
 A inter B a probabilité deux neuvièmes, B a probabilité trois neuvièmes.
 
 27
-00:01:36.478 --> 00:01:38.540
+00:01:48.272 --> 00:01:49.993
 Le quotient vaut bien deux tiers.
 
 28
-00:01:38.890 --> 00:01:40.642
+00:01:50.893 --> 00:01:52.553
 C'est la définition du cours.
 
 29
-00:01:40.642 --> 00:01:43.482
+00:01:53.453 --> 00:01:56.213
 Si B est un événement de probabilité non nulle,
 
 30
-00:01:43.482 --> 00:01:48.014
+00:01:56.213 --> 00:02:00.617
 la probabilité de A sachant B est le quotient de P de A inter B par P de B.
 
 31
-00:01:48.014 --> 00:01:51.459
+00:02:01.517 --> 00:02:04.544
 On ne peut pas conditionner par un événement impossible :
 
 32
-00:01:51.459 --> 00:01:52.849
+00:02:04.544 --> 00:02:05.766
 on diviserait par zéro.
 
 33
-00:01:53.199 --> 00:01:58.178
+00:02:06.666 --> 00:02:10.975
 Et pourquoi diviser par P de B, et pas simplement garder P de A inter B ?
 
 34
-00:01:58.178 --> 00:02:01.997
+00:02:11.875 --> 00:02:16.268
 Parce que, sachant B, l'événement B est devenu certain :
 
 35
-00:02:01.997 --> 00:02:04.043
+00:02:16.268 --> 00:02:18.621
 sa probabilité doit valoir un.
 
 36
-00:02:04.043 --> 00:02:06.294
+00:02:18.621 --> 00:02:21.209
 Or P de B sur P de B, ça fait un.
 
 37
-00:02:06.294 --> 00:02:12.023
+00:02:22.109 --> 00:02:26.942
 Sans la division, le total des probabilités sachant B ne ferait que trois neuvièmes.
 
 38
-00:02:12.973 --> 00:02:14.320
+00:02:28.442 --> 00:02:29.911
 Le cours affirme plus :
 
 39
-00:02:14.320 --> 00:02:16.487
+00:02:29.911 --> 00:02:32.274
 P indice B est une vraie probabilité.
 
 40
-00:02:16.487 --> 00:02:20.119
+00:02:32.274 --> 00:02:36.232
 Toutes les règles de calcul s'appliquent donc aussi sachant B.
 
 41
-00:02:20.119 --> 00:02:21.759
+00:02:36.232 --> 00:02:38.020
 Vérifions les trois axiomes.
 
 42
-00:02:22.109 --> 00:02:28.299
+00:02:38.920 --> 00:02:45.658
 Un, la positivité : P de A inter B est positif, et P de B est strictement positif.
 
 43
-00:02:28.299 --> 00:02:30.110
+00:02:45.658 --> 00:02:47.630
 Le quotient est positif.
 
 44
-00:02:30.460 --> 00:02:32.395
+00:02:48.530 --> 00:02:50.639
 Deux, l'événement certain :
 
 45
-00:02:32.395 --> 00:02:34.043
+00:02:50.639 --> 00:02:52.436
 oméga inter B, c'est B.
 
 46
-00:02:34.043 --> 00:02:38.701
+00:02:52.436 --> 00:02:57.513
 Donc P indice B de oméga vaut P de B sur P de B, c'est-à-dire un.
 
 47
-00:02:39.051 --> 00:02:45.998
-Trois, l'additivité. Si A et A prime sont incompatibles, alors A inter B et A prime inter B le sont aussi,
+00:02:58.413 --> 00:03:00.040
+Trois, l'additivité.
 
 48
-00:02:45.998 --> 00:02:49.144
-puisqu'ils sont contenus dans A et dans A prime.
+00:03:00.940 --> 00:03:05.822
+Si A et A prime sont incompatibles, alors A inter B et A prime inter B le sont aussi,
 
 49
-00:02:49.144 --> 00:02:52.093
-Et leur réunion est A union A prime, inter B.
+00:03:05.822 --> 00:03:08.579
+puisqu'ils sont contenus dans A et dans A prime.
 
 50
-00:02:52.093 --> 00:02:56.615
-On peut donc additionner leurs probabilités, puis diviser par P de B.
+00:03:09.479 --> 00:03:12.551
+Et leur réunion est A union A prime, inter B.
 
 51
-00:02:56.965 --> 00:02:58.377
-Conséquence pratique :
+00:03:12.551 --> 00:03:17.261
+On peut donc additionner leurs probabilités, puis diviser par P de B.
 
 52
-00:02:58.377 --> 00:03:01.459
-sachant B, on a le droit de passer au contraire.
+00:03:18.161 --> 00:03:19.619
+Conséquence pratique :
 
 53
-00:03:01.459 --> 00:03:06.083
-Par exemple, P indice B du contraire de A vaut un moins P indice B de A.
+00:03:19.619 --> 00:03:22.800
+sachant B, on a le droit de passer au contraire.
 
 54
-00:03:06.083 --> 00:03:08.009
-On s'en servira tout le temps.
+00:03:22.800 --> 00:03:27.572
+Par exemple, P indice B du contraire de A vaut un moins P indice B de A.
 
 55
-00:03:08.359 --> 00:03:10.550
-Attention au piège le plus fréquent :
+00:03:28.472 --> 00:03:30.086
+On s'en servira tout le temps.
 
 56
-00:03:10.550 --> 00:03:13.036
-P indice B de A n'est pas P indice A de B.
+00:03:30.986 --> 00:03:33.146
+Attention au piège le plus fréquent :
 
 57
-00:03:13.036 --> 00:03:18.068
-La probabilité qu'un malade ait de la fièvre n'est pas la probabilité qu'une personne
+00:03:33.146 --> 00:03:35.597
+P indice B de A n'est pas P indice A de B.
 
 58
-00:03:18.068 --> 00:03:19.370
-fiévreuse soit malade.
+00:03:36.497 --> 00:03:40.830
+La probabilité qu'un malade ait de la fièvre n'est pas la probabilité qu'une personne
 
 59
-00:03:19.370 --> 00:03:21.205
-Lis toujours ce qui est connu :
+00:03:40.830 --> 00:03:41.951
+fiévreuse soit malade.
 
 60
-00:03:21.205 --> 00:03:24.283
+00:03:42.851 --> 00:03:44.798
+Lis toujours ce qui est connu :
+
+61
+00:03:44.798 --> 00:03:48.065
 c'est ce qui vient après le mot sachant. À bientôt !
+
+62
+00:03:49.565 --> 00:03:53.197
+Récapitulons. Voici ce qu'il faut retenir.
+
+63
+00:03:54.097 --> 00:03:57.294
+Sachant B : on ne regarde plus que les cas où B est vrai.
+
+64
+00:03:58.194 --> 00:04:01.224
+On divise par la probabilité de B, le nouveau tout.
+
+65
+00:04:02.124 --> 00:04:03.790
+Sachant B, puis sachant A :
+
+66
+00:04:03.790 --> 00:04:05.456
+ce n'est pas la même chose.
+
+67
+00:04:06.356 --> 00:04:13.219
+Revois la vidéo autant de fois que tu veux, puis refais l'exercice seul, sans regarder. À bientôt !

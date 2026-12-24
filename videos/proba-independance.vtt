@@ -1,265 +1,285 @@
 WEBVTT
 
 1
-00:00:00.600 --> 00:00:05.040
+00:00:00.600 --> 00:00:05.329
 Bonjour ! On a vu qu'une information peut changer une probabilité.
 
 2
-00:00:05.040 --> 00:00:07.394
+00:00:06.229 --> 00:00:08.544
 Mais parfois, elle ne change rien :
 
 3
-00:00:07.394 --> 00:00:11.564
+00:00:08.544 --> 00:00:12.644
 savoir que B est réalisé laisse la probabilité de A identique.
 
 4
-00:00:11.564 --> 00:00:13.986
+00:00:12.644 --> 00:00:15.025
 On dit que A et B sont indépendants.
 
 5
-00:00:14.336 --> 00:00:17.326
+00:00:15.925 --> 00:00:18.796
 Exemple : trente pour cent de la population est blonde,
 
 6
-00:00:17.326 --> 00:00:21.131
+00:00:18.796 --> 00:00:22.449
 et la couleur des cheveux n'a rien à voir avec le fait d'être gaucher.
 
 7
-00:00:21.131 --> 00:00:24.773
+00:00:23.349 --> 00:00:27.161
 Alors, parmi les gauchers, il y a aussi trente pour cent de blonds.
 
 8
-00:00:25.123 --> 00:00:27.809
+00:00:28.061 --> 00:00:30.987
 La proportion de personnes blondes et gauchères,
 
 9
-00:00:27.809 --> 00:00:30.160
+00:00:30.987 --> 00:00:33.548
 c'est donc trente pour cent des gauchers :
 
 10
-00:00:30.160 --> 00:00:32.902
+00:00:33.548 --> 00:00:36.535
 zéro virgule trois fois P de gaucher. Un produit.
 
 11
-00:00:33.252 --> 00:00:39.030
+00:00:37.435 --> 00:00:43.734
 D'où la définition : A et B sont indépendants lorsque P de A inter B égale P de A fois P de B.
 
 12
-00:00:39.030 --> 00:00:43.394
+00:00:43.734 --> 00:00:48.492
 Cette égalité est symétrique, et elle a un sens même si P de B est nul.
 
 13
-00:00:44.344 --> 00:00:46.162
+00:00:49.992 --> 00:00:51.851
 Le piège le plus classique :
 
 14
-00:00:46.162 --> 00:00:48.759
+00:00:51.851 --> 00:00:54.505
 confondre indépendants et incompatibles.
 
 15
-00:00:48.759 --> 00:00:50.577
+00:00:54.505 --> 00:00:56.364
 C'est presque le contraire !
 
 16
-00:00:50.577 --> 00:00:56.225
+00:00:57.264 --> 00:01:02.950
 Si A et B sont incompatibles, savoir que B est réalisé nous apprend que A ne l'est pas.
 
 17
-00:00:56.225 --> 00:00:58.108
+00:01:02.950 --> 00:01:04.846
 C'est une information énorme.
 
 18
-00:00:58.458 --> 00:01:03.478
+00:01:05.746 --> 00:01:11.043
 En calcul : P de A inter B vaut zéro, alors que P de A fois P de B n'est pas nul.
 
 19
-00:01:03.478 --> 00:01:07.381
+00:01:11.943 --> 00:01:15.596
 Donc deux événements incompatibles, de probabilités non nulles,
 
 20
-00:01:07.381 --> 00:01:09.117
+00:01:15.596 --> 00:01:17.219
 ne sont jamais indépendants.
 
 21
-00:01:09.467 --> 00:01:14.395
+00:01:18.119 --> 00:01:23.493
 Retiens : incompatible est une propriété des ensembles, on la voit sur un dessin.
 
 22
-00:01:14.395 --> 00:01:17.376
+00:01:23.493 --> 00:01:26.744
 Indépendant est une propriété de la probabilité :
 
 23
-00:01:17.376 --> 00:01:19.080
+00:01:26.744 --> 00:01:28.602
 on la vérifie par un calcul.
 
 24
-00:01:20.030 --> 00:01:21.754
+00:01:30.102 --> 00:01:31.765
 Un exemple qui surprend.
 
 25
-00:01:21.754 --> 00:01:28.002
-Chaque enfant est une fille ou un garçon, avec probabilité un demi, indépendamment. A :
+00:01:31.765 --> 00:01:37.514
+Chaque enfant est une fille ou un garçon, avec probabilité un demi, indépendamment.
 
 26
-00:01:28.002 --> 00:01:31.162
-la famille a des enfants des deux sexes. B :
+00:01:38.414 --> 00:01:42.131
+A : la famille a des enfants des deux sexes. B :
 
 27
-00:01:31.162 --> 00:01:33.388
+00:01:42.131 --> 00:01:44.530
 la famille a au plus une fille.
 
 28
-00:01:33.738 --> 00:01:36.398
+00:01:45.430 --> 00:01:48.101
 Avec deux enfants : quatre issues.
 
 29
-00:01:36.398 --> 00:01:40.155
+00:01:48.101 --> 00:01:51.871
 A, c'est fille garçon ou garçon fille : un demi.
 
 30
-00:01:40.155 --> 00:01:43.754
+00:01:51.871 --> 00:01:55.485
 B, c'est tout sauf deux filles : trois quarts.
 
 31
-00:01:43.754 --> 00:01:46.258
+00:01:56.385 --> 00:01:59.046
 Et A inter B, c'est A : un demi.
 
 32
-00:01:46.258 --> 00:01:51.736
+00:01:59.046 --> 00:02:04.867
 Or un demi fois trois quarts, c'est trois huitièmes. Pas indépendants.
 
 33
-00:01:52.086 --> 00:01:54.521
+00:02:05.767 --> 00:02:07.973
 Avec trois enfants : huit issues.
 
 34
-00:01:54.521 --> 00:01:59.243
+00:02:07.973 --> 00:02:12.252
 A, c'est tout sauf trois filles ou trois garçons : trois quarts.
 
 35
-00:01:59.243 --> 00:02:00.866
+00:02:13.152 --> 00:02:14.942
 B, zéro ou une fille :
 
 36
-00:02:00.866 --> 00:02:03.227
+00:02:14.942 --> 00:02:17.546
 quatre issues sur huit, un demi.
 
 37
-00:02:03.227 --> 00:02:06.915
+00:02:17.546 --> 00:02:21.615
 A inter B, exactement une fille : trois huitièmes.
 
 38
-00:02:06.915 --> 00:02:11.858
+00:02:22.515 --> 00:02:27.027
 Et trois quarts fois un demi, c'est trois huitièmes. Indépendants !
 
 39
-00:02:12.209 --> 00:02:15.765
+00:02:27.927 --> 00:02:31.727
 Les deux événements parlent des mêmes enfants, et pourtant :
 
 40
-00:02:15.765 --> 00:02:18.551
+00:02:31.727 --> 00:02:34.703
 indépendants avec trois enfants, pas avec deux.
 
 41
-00:02:18.551 --> 00:02:20.092
+00:02:34.703 --> 00:02:36.350
 L'intuition ne suffit pas.
 
 42
-00:02:20.092 --> 00:02:24.834
+00:02:37.250 --> 00:02:41.589
 Quand l'indépendance n'est pas donnée par l'énoncé, on la vérifie par le calcul.
 
 43
-00:02:25.784 --> 00:02:29.491
+00:02:43.089 --> 00:02:47.005
 Avec trois événements, il y a un piège de plus.
 
 44
-00:02:29.491 --> 00:02:32.645
+00:02:47.005 --> 00:02:50.338
 On lance un dé blanc et un dé rouge. A :
 
 45
-00:02:32.645 --> 00:02:36.746
-le blanc donne quatre. B : le rouge donne trois. C :
+00:02:50.338 --> 00:02:54.337
+le blanc donne quatre. B : le rouge donne trois.
 
 46
-00:02:36.746 --> 00:02:39.586
-les deux dés donnent le même nombre.
+00:02:55.237 --> 00:02:58.291
+C : les deux dés donnent le même nombre.
 
 47
-00:02:39.586 --> 00:02:42.109
+00:02:58.291 --> 00:03:00.735
 Chacun a probabilité un sixième.
 
 48
-00:02:42.459 --> 00:02:44.814
+00:03:01.635 --> 00:03:03.709
 Deux par deux, tout va bien.
 
 49
-00:02:44.814 --> 00:02:47.506
+00:03:03.709 --> 00:03:06.080
 A inter B, c'est quatre, trois :
 
 50
-00:02:47.506 --> 00:02:51.879
+00:03:06.080 --> 00:03:09.932
 un trente-sixième, c'est un sixième fois un sixième.
 
 51
-00:02:51.879 --> 00:02:55.327
+00:03:10.832 --> 00:03:14.978
 A inter C, c'est quatre, quatre : pareil.
 
 52
-00:02:55.327 --> 00:02:58.103
+00:03:14.978 --> 00:03:18.315
 B inter C, trois, trois : pareil.
 
 53
-00:02:58.103 --> 00:03:00.205
+00:03:18.315 --> 00:03:20.844
 Deux à deux indépendants.
 
 54
-00:03:00.555 --> 00:03:02.119
+00:03:21.744 --> 00:03:23.311
 Mais les trois ensemble ?
 
 55
-00:03:02.119 --> 00:03:06.373
+00:03:23.311 --> 00:03:27.574
 Si le blanc donne quatre et le rouge trois, ce n'est pas un double :
 
 56
-00:03:06.373 --> 00:03:08.062
+00:03:27.574 --> 00:03:29.267
 A inter B inter C est vide.
 
 57
-00:03:08.062 --> 00:03:11.565
+00:03:30.167 --> 00:03:33.612
 Sa probabilité vaut zéro, et pas un sur deux cent seize.
 
 58
-00:03:11.915 --> 00:03:14.030
+00:03:34.512 --> 00:03:37.585
 Chacun, seul, ne dit rien sur un autre.
 
 59
-00:03:14.030 --> 00:03:16.144
+00:03:37.585 --> 00:03:40.658
 Mais A et B ensemble disent tout sur C.
 
 60
-00:03:16.144 --> 00:03:17.825
+00:03:41.558 --> 00:03:43.090
 Être mutuellement indépendants,
 
 61
-00:03:17.825 --> 00:03:21.295
+00:03:43.090 --> 00:03:46.254
 c'est qu'aucun groupe d'événements ne renseigne sur les autres :
 
 62
-00:03:21.295 --> 00:03:23.898
+00:03:46.254 --> 00:03:48.626
 il faut l'égalité pour toutes les sous-familles.
 
 63
-00:03:24.248 --> 00:03:26.428
+00:03:49.526 --> 00:03:51.648
 En pratique, quand un énoncé dit :
 
 64
-00:03:26.428 --> 00:03:31.303
+00:03:51.648 --> 00:03:56.392
 lancers indépendants, ou tirages avec remise, c'est l'indépendance mutuelle.
 
 65
-00:03:31.303 --> 00:03:36.241
+00:03:57.292 --> 00:04:01.517
 On multiplie alors les probabilités, et on cite l'indépendance à chaque fois.
 
 66
-00:03:36.241 --> 00:03:42.398
+00:04:02.417 --> 00:04:09.012
 Par exemple, la probabilité d'aucun six en n lancers vaut cinq sixièmes puissance n. À bientôt !
+
+67
+00:04:10.512 --> 00:04:14.144
+Récapitulons. Voici ce qu'il faut retenir.
+
+68
+00:04:15.044 --> 00:04:18.016
+Indépendants : savoir l'un ne change rien pour l'autre.
+
+69
+00:04:18.916 --> 00:04:22.343
+Le test : probabilité de l'intersection égale au produit.
+
+70
+00:04:23.243 --> 00:04:25.707
+Ne pas confondre indépendants et incompatibles.
+
+71
+00:04:26.607 --> 00:04:33.471
+Revois la vidéo autant de fois que tu veux, puis refais l'exercice seul, sans regarder. À bientôt !

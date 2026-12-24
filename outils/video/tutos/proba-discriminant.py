@@ -2,7 +2,7 @@
 """Probabilités, étape 8 : exercice C-97 (signe du discriminant d'un polynôme à coefficients tirés au dé) et son programme Python."""
 from tuto import *
 
-T = Tuto("proba-discriminant", "C-97 : le discriminant au hasard")
+T = Tuto("proba-discriminant", "C-97 : le discriminant au hasard", lent=True)
 TUTO = T
 
 PROD = [["$a \\backslash c$", "1", "2", "3", "4", "5", "6"]] + [[str(a)] + [str(a * c) for c in range(1, 7)] for a in range(1, 7)]
@@ -89,3 +89,13 @@ T.dit("À la fin, on divise chaque compteur par deux cent seize. Le programme af
       ecrire("y10", 60, 560, "→ $0{,}176\\qquad0{,}023\\qquad0{,}801$", couleur="vert", taille=30, d=1.4, a=0.5))
 T.dit("À retenir : à la main, on découpe selon une variable bien choisie ; et on utilise le système complet pour éviter un calcul. À bientôt !",
       ecrire("y11", 700, 560, "Fixer $b$ ;  système complet pour $C$.", cadre="rouge", taille=28, a=0.2))
+
+# ─── En résumé (version simple) ──────────────────────────────────────────
+T.section("En résumé", "Ce qu'il faut retenir de cette vidéo.")
+T.fait(efface(), duree=0.6)
+T.dit("Récapitulons. Voici ce qu'il faut retenir.", ecrire("rz0", 40, 95, "Ce qu'il faut retenir", couleur="rouge", taille=38, d=1.0))
+T.dit("D'abord, traduire la question en calcul : delta positif, nul ou négatif.", ecrire("rz1", 60, 175, '1. Traduire la question en calcul ($\\Delta>0$, $=0$, $<0$).', taille=32, d=1.6))
+T.dit('Ensuite, fixer b, puis compter les couples a, c qui conviennent.', ecrire("rz2", 60, 255, '2. Fixer $b$, puis compter les couples $(a,c)$.', taille=32, d=1.6))
+T.dit('Le dernier cas : tout le reste (système complet).', ecrire("rz3", 60, 335, '3. Le dernier cas : tout le reste (système complet).', taille=32, d=1.6))
+T.dit('Le programme fait le même comptage, case par case.', ecrire("rz4", 60, 415, '4. Le programme fait le même comptage, case par case.', taille=32, d=1.6))
+T.dit("Revois la vidéo autant de fois que tu veux, puis refais l'exercice seul, sans regarder. À bientôt !")
