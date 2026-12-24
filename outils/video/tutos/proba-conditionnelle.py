@@ -2,7 +2,7 @@
 """Probabilités, partie B : la probabilité conditionnelle. Pourquoi on se restreint à B, pourquoi on divise par P(B)."""
 from tuto import *
 
-T = Tuto("proba-conditionnelle", "Probabilité de A sachant B : pourquoi ce quotient ?")
+T = Tuto("proba-conditionnelle", "Probabilité de A sachant B : pourquoi ce quotient ?", lent=True)
 TUTO = T
 
 G = [["", "1", "2", "3"], ["1", "·", "·", "·"], ["2", "·", "·", "·"], ["3", "·", "·", "·"]]
@@ -60,3 +60,12 @@ T.dit("Conséquence pratique : sachant B, on a le droit de passer au contraire. 
       ecrire("p6", 40, 540, "$\\P_B(\\text{non }A)=1-\\P_B(A)$", couleur="vert", taille=32, cadre="vert", a=0.4))
 T.dit("Attention au piège le plus fréquent : P indice B de A n'est pas P indice A de B. La probabilité qu'un malade ait de la fièvre n'est pas la probabilité qu'une personne fiévreuse soit malade. Lis toujours ce qui est connu : c'est ce qui vient après le mot sachant. À bientôt !",
       ecrire("p7", 40, 602, "Piège : $\\P_B(A)\\neq\\P_A(B)$ en général.", couleur="rouge", taille=30, d=1.8))
+
+# ─── En résumé (version simple) ──────────────────────────────────────────
+T.section("En résumé", "Ce qu'il faut retenir de cette vidéo.")
+T.fait(efface(), duree=0.6)
+T.dit("Récapitulons. Voici ce qu'il faut retenir.", ecrire("rz0", 40, 95, "Ce qu'il faut retenir", couleur="rouge", taille=38, d=1.0))
+T.dit('Sachant B : on ne regarde plus que les cas où B est vrai.', ecrire("rz1", 60, 175, '1. Sachant B : on ne regarde plus que les cas où B est vrai.', taille=30, d=1.6))
+T.dit('On divise par la probabilité de B, le nouveau tout.', ecrire("rz2", 60, 255, '2. On divise par la probabilité de B, le nouveau « tout ».', taille=30, d=1.6))
+T.dit("Sachant B, puis sachant A : ce n'est pas la même chose.", ecrire("rz3", 60, 335, "3. Sachant B, puis sachant A : ce n'est pas la même chose.", taille=30, d=1.6))
+T.dit("Revois la vidéo autant de fois que tu veux, puis refais l'exercice seul, sans regarder. À bientôt !")

@@ -2,7 +2,7 @@
 """Probabilités, partie B : la formule des probabilités totales (concours 0,505), et C-98 (donneur universel)."""
 from tuto import *
 
-T = Tuto("proba-totales", "Probabilités totales : additionner les cas")
+T = Tuto("proba-totales", "Probabilités totales : additionner les cas", lent=True)
 TUTO = T
 
 T.section("On ne connaît la réussite que cas par cas", "Un système complet découpe le problème en cas incompatibles.")
@@ -60,3 +60,12 @@ T.dit("Probabilité d'être Rhésus négatif : on ne la connaît que groupe par 
       formule("d2", 100, 400, r"=0{,}0585+0{,}0198+0{,}0102+0{,}0602=0{,}1487", taille=26, d=1.8, a=0.6))
 T.dit("Dernière question : parmi les Rhésus négatifs, quelle proportion est du groupe O ? C'est une probabilité sachant Rhésus négatif : le quotient. Environ quarante pour cent. C'est la formule de Bayes, l'objet de la prochaine vidéo. À bientôt !",
       formule("d3", 40, 480, r"\P_{R^-}(O)=\dfrac{\P(O\cap R^-)}{\P(R^-)}=\dfrac{0{,}0602}{0{,}1487}\approx0{,}405", taille=30, cadre="rouge", a=0.5))
+
+# ─── En résumé (version simple) ──────────────────────────────────────────
+T.section("En résumé", "Ce qu'il faut retenir de cette vidéo.")
+T.fait(efface(), duree=0.6)
+T.dit("Récapitulons. Voici ce qu'il faut retenir.", ecrire("rz0", 40, 95, "Ce qu'il faut retenir", couleur="rouge", taille=38, d=1.0))
+T.dit('Couper en cas qui couvrent tout, sans se chevaucher.', ecrire("rz1", 60, 175, '1. Couper en cas qui couvrent tout, sans se chevaucher.', taille=30, d=1.6))
+T.dit('Dans chaque cas : la part du cas, fois la probabilité dans ce cas.', ecrire("rz2", 60, 255, '2. Dans chaque cas : la part du cas, fois la probabilité dans ce cas.', taille=30, d=1.6))
+T.dit('Puis on additionne tous les cas.', ecrire("rz3", 60, 335, '3. Puis on additionne tous les cas.', taille=30, d=1.6))
+T.dit("Revois la vidéo autant de fois que tu veux, puis refais l'exercice seul, sans regarder. À bientôt !")
