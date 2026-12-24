@@ -1,421 +1,453 @@
 WEBVTT
 
 1
-00:00:00.600 --> 00:00:04.115
-Bonjour ! Aujourd'hui, l'exercice C quatre-vingt-quinze :
+00:00:00.600 --> 00:00:01.258
+Bonjour !
 
 2
-00:00:04.115 --> 00:00:06.829
-on tire cinq cartes d'un jeu de trente-deux,
+00:00:02.158 --> 00:00:05.028
+Aujourd'hui, l'exercice C quatre-vingt-quinze :
 
 3
-00:00:06.829 --> 00:00:11.701
-et on calcule la probabilité d'obtenir un full, un brelan, deux paires, des as.
+00:00:05.028 --> 00:00:07.715
+on tire cinq cartes d'un jeu de trente-deux,
 
 4
-00:00:12.051 --> 00:00:15.743
-D'abord, le jeu. Il y a huit hauteurs :
+00:00:07.715 --> 00:00:12.538
+et on calcule la probabilité d'obtenir un full, un brelan, deux paires, des as.
 
 5
-00:00:15.743 --> 00:00:19.907
-sept, huit, neuf, dix, valet, dame, roi, as.
+00:00:13.438 --> 00:00:17.461
+D'abord, le jeu. Il y a huit hauteurs :
 
 6
-00:00:20.257 --> 00:00:26.651
-Et quatre couleurs : pique, cœur, carreau, trèfle. Huit fois quatre : trente-deux cartes.
+00:00:17.461 --> 00:00:21.999
+sept, huit, neuf, dix, valet, dame, roi, as.
 
 7
-00:00:26.651 --> 00:00:31.680
-Les figures, ce sont les valets, les dames et les rois : douze cartes.
+00:00:22.899 --> 00:00:29.873
+Et quatre couleurs : pique, cœur, carreau, trèfle. Huit fois quatre : trente-deux cartes.
 
 8
-00:00:32.030 --> 00:00:34.323
-On tire les cinq cartes en même temps :
+00:00:29.873 --> 00:00:35.357
+Les figures, ce sont les valets, les dames et les rois : douze cartes.
 
 9
-00:00:34.323 --> 00:00:35.734
-l'ordre n'a pas de sens.
+00:00:36.257 --> 00:00:38.757
+On tire les cinq cartes en même temps :
 
 10
-00:00:35.734 --> 00:00:38.966
-Une main, c'est donc une partie à cinq éléments du jeu.
+00:00:38.757 --> 00:00:40.295
+l'ordre n'a pas de sens.
 
 11
-00:00:39.316 --> 00:00:41.792
-L'univers oméga est l'ensemble de ces parties :
+00:00:40.295 --> 00:00:43.821
+Une main, c'est donc une partie à cinq éléments du jeu.
 
 12
-00:00:41.792 --> 00:00:45.585
-il y en a 5 parmi 32, soit deux cent un mille trois cent soixante-seize.
+00:00:44.721 --> 00:00:47.418
+L'univers oméga est l'ensemble de ces parties :
 
 13
-00:00:45.935 --> 00:00:47.579
-Le tirage se fait au hasard :
+00:00:47.418 --> 00:00:51.549
+il y en a 5 parmi 32, soit deux cent un mille trois cent soixante-seize.
 
 14
-00:00:47.579 --> 00:00:49.903
-toutes les mains ont la même probabilité.
+00:00:52.449 --> 00:00:54.241
+Le tirage se fait au hasard :
 
 15
-00:00:49.903 --> 00:00:54.892
-On munit oméga de la probabilité uniforme, et chaque calcul revient à compter des mains.
+00:00:54.241 --> 00:00:56.773
+toutes les mains ont la même probabilité.
 
 16
-00:00:55.842 --> 00:01:00.553
-La méthode : pour compter les mains d'un certain type, on décrit comment en fabriquer une,
+00:00:56.773 --> 00:01:02.209
+On munit oméga de la probabilité uniforme, et chaque calcul revient à compter des mains.
 
 17
-00:01:00.553 --> 00:01:04.113
-par une suite de choix, et on multiplie les nombres de possibilités.
+00:01:03.709 --> 00:01:08.843
+La méthode : pour compter les mains d'un certain type, on décrit comment en fabriquer une,
 
 18
-00:01:04.463 --> 00:01:07.063
-Une seule règle, mais elle est capitale :
+00:01:08.843 --> 00:01:12.723
+par une suite de choix, et on multiplie les nombres de possibilités.
 
 19
-00:01:07.063 --> 00:01:10.361
-chaque main doit être fabriquée exactement une fois.
+00:01:13.623 --> 00:01:16.451
+Une seule règle, mais elle est capitale :
 
 20
-00:01:10.361 --> 00:01:12.073
-Ni zéro fois, ni deux fois.
+00:01:16.451 --> 00:01:20.039
+chaque main doit être fabriquée exactement une fois.
 
 21
-00:01:13.023 --> 00:01:14.443
-Commençons par le full :
+00:01:20.039 --> 00:01:21.902
+Ni zéro fois, ni deux fois.
 
 22
-00:01:14.443 --> 00:01:18.468
-trois cartes d'une même hauteur, et deux cartes d'une autre hauteur.
+00:01:23.402 --> 00:01:24.948
+Commençons par le full :
 
 23
-00:01:18.468 --> 00:01:20.657
-Par exemple, trois rois et deux sept.
+00:01:24.948 --> 00:01:29.327
+trois cartes d'une même hauteur, et deux cartes d'une autre hauteur.
 
 24
-00:01:21.007 --> 00:01:25.014
-Premier choix : la hauteur du brelan. Huit possibilités.
+00:01:29.327 --> 00:01:31.710
+Par exemple, trois rois et deux sept.
 
 25
-00:01:25.364 --> 00:01:31.535
-Deuxième choix : les trois cartes de cette hauteur, parmi les quatre couleurs. Trois parmi quatre :
+00:01:32.610 --> 00:01:36.958
+Premier choix : la hauteur du brelan. Huit possibilités.
 
 26
-00:01:31.535 --> 00:01:32.782
-quatre possibilités.
+00:01:37.858 --> 00:01:44.585
+Deuxième choix : les trois cartes de cette hauteur, parmi les quatre couleurs. Trois parmi quatre :
 
 27
-00:01:33.132 --> 00:01:35.864
-Troisième choix : la hauteur de la paire.
+00:01:44.585 --> 00:01:45.944
+quatre possibilités.
 
 28
-00:01:35.864 --> 00:01:38.929
-Elle doit être différente : sept possibilités.
+00:01:46.844 --> 00:01:49.821
+Troisième choix : la hauteur de la paire.
 
 29
-00:01:39.279 --> 00:01:43.899
-Quatrième choix : les deux cartes de la paire, deux parmi quatre : six possibilités.
+00:01:49.821 --> 00:01:53.161
+Elle doit être différente : sept possibilités.
 
 30
-00:01:44.249 --> 00:01:48.871
-On multiplie : huit fois quatre fois sept fois six, mille trois cent quarante-quatre fulls.
+00:01:54.061 --> 00:01:59.084
+Quatrième choix : les deux cartes de la paire, deux parmi quatre : six possibilités.
 
 31
-00:01:49.221 --> 00:01:54.426
-Et la probabilité : mille trois cent quarante-quatre sur deux cent un mille trois cent soixante-seize,
+00:01:59.984 --> 00:02:05.010
+On multiplie : huit fois quatre fois sept fois six, mille trois cent quarante-quatre fulls.
 
 32
-00:01:54.426 --> 00:01:57.181
-c'est-à-dire six huit-cent-quatre-vingt-dix-neuvièmes.
+00:02:05.910 --> 00:02:10.984
+Et la probabilité : mille trois cent quarante-quatre sur deux cent un mille trois cent soixante-seize,
 
 33
-00:01:57.181 --> 00:01:58.304
-Moins de un pour cent.
+00:02:10.984 --> 00:02:13.670
+c'est-à-dire six huit-cent-quatre-vingt-dix-neuvièmes.
 
 34
-00:01:59.254 --> 00:02:00.667
-Le brelan, maintenant :
+00:02:14.570 --> 00:02:15.646
+Moins de un pour cent.
 
 35
-00:02:00.667 --> 00:02:05.645
-trois cartes d'une même hauteur, et deux cartes isolées, de deux autres hauteurs,
+00:02:17.146 --> 00:02:18.500
+Le brelan, maintenant :
 
 36
-00:02:05.645 --> 00:02:07.120
-différentes entre elles.
+00:02:18.500 --> 00:02:23.266
+trois cartes d'une même hauteur, et deux cartes isolées, de deux autres hauteurs,
 
 37
-00:02:07.120 --> 00:02:09.701
-Par exemple trois neuf, un valet et un as.
+00:02:23.266 --> 00:02:24.678
+différentes entre elles.
 
 38
-00:02:10.051 --> 00:02:12.188
-Les deux premiers choix sont ceux du full :
+00:02:25.578 --> 00:02:28.379
+Par exemple trois neuf, un valet et un as.
 
 39
-00:02:12.188 --> 00:02:15.070
-huit hauteurs, puis quatre façons de prendre trois cartes.
+00:02:29.279 --> 00:02:31.602
+Les deux premiers choix sont ceux du full :
 
 40
-00:02:15.420 --> 00:02:17.788
-Ensuite, la tentation, c'est de dire :
+00:02:31.602 --> 00:02:34.735
+huit hauteurs, puis quatre façons de prendre trois cartes.
 
 41
-00:02:17.788 --> 00:02:22.961
-sept choix pour la hauteur de la quatrième carte, puis six choix pour la cinquième.
+00:02:35.635 --> 00:02:38.214
+Ensuite, la tentation, c'est de dire :
 
 42
-00:02:22.961 --> 00:02:24.394
-Attention, c'est faux !
+00:02:38.214 --> 00:02:43.849
+sept choix pour la hauteur de la quatrième carte, puis six choix pour la cinquième.
 
 43
-00:02:24.744 --> 00:02:30.326
-Regarde : choisir le valet puis l'as, ou l'as puis le valet, ça donne exactement la même main.
+00:02:43.849 --> 00:02:45.410
+Attention, c'est faux !
 
 44
-00:02:30.326 --> 00:02:32.701
-Chaque brelan serait fabriqué deux fois.
+00:02:46.310 --> 00:02:52.391
+Regarde : choisir le valet puis l'as, ou l'as puis le valet, ça donne exactement la même main.
 
 45
-00:02:33.051 --> 00:02:35.204
-Les deux cartes isolées jouent le même rôle :
+00:02:52.391 --> 00:02:54.979
+Chaque brelan serait fabriqué deux fois.
 
 46
-00:02:35.204 --> 00:02:39.032
-on choisit leurs deux hauteurs en même temps, deux parmi sept, soit vingt-et-un.
+00:02:55.879 --> 00:02:58.226
+Les deux cartes isolées jouent le même rôle :
 
 47
-00:02:39.382 --> 00:02:41.929
-Puis une couleur pour chacune de ces deux cartes :
+00:02:58.226 --> 00:03:02.397
+on choisit leurs deux hauteurs en même temps, deux parmi sept, soit vingt-et-un.
 
 48
-00:02:41.929 --> 00:02:43.254
-quatre fois quatre, seize.
+00:03:03.297 --> 00:03:06.076
+Puis une couleur pour chacune de ces deux cartes :
 
 49
-00:02:43.604 --> 00:02:48.703
-Total : huit fois quatre fois vingt-et-un fois seize, dix mille sept cent cinquante-deux brelans.
+00:03:06.076 --> 00:03:07.521
+quatre fois quatre, seize.
 
 50
-00:02:48.703 --> 00:02:52.435
-La probabilité vaut quarante-huit huit-cent-quatre-vingt-dix-neuvièmes,
+00:03:08.421 --> 00:03:13.582
+Total : huit fois quatre fois vingt-et-un fois seize, dix mille sept cent cinquante-deux brelans.
 
 51
-00:02:52.435 --> 00:02:53.644
-environ cinq pour cent.
+00:03:14.482 --> 00:03:18.067
+La probabilité vaut quarante-huit huit-cent-quatre-vingt-dix-neuvièmes,
 
 52
-00:03:04.794 --> 00:03:09.434
-Correction. Pour deux paires, par exemple deux dames, deux huit et un as :
+00:03:18.067 --> 00:03:19.229
+environ cinq pour cent.
 
 53
-00:03:09.434 --> 00:03:11.691
-les deux paires jouent le même rôle.
+00:03:30.929 --> 00:03:35.813
+Correction. Pour deux paires, par exemple deux dames, deux huit et un as :
 
 54
-00:03:11.691 --> 00:03:14.199
-Leurs hauteurs se choisissent ensemble :
+00:03:35.813 --> 00:03:38.190
+les deux paires jouent le même rôle.
 
 55
-00:03:14.199 --> 00:03:15.955
-deux parmi huit, vingt-huit.
+00:03:39.090 --> 00:03:41.351
+Leurs hauteurs se choisissent ensemble :
 
 56
-00:03:16.305 --> 00:03:18.795
-Puis deux cartes pour chaque paire :
+00:03:41.351 --> 00:03:42.934
+deux parmi huit, vingt-huit.
 
 57
-00:03:18.795 --> 00:03:20.801
-deux parmi quatre, deux fois.
+00:03:43.834 --> 00:03:46.546
+Puis deux cartes pour chaque paire :
 
 58
-00:03:20.801 --> 00:03:22.531
-Six fois six, trente-six.
+00:03:46.546 --> 00:03:48.730
+deux parmi quatre, deux fois.
 
 59
-00:03:22.881 --> 00:03:24.209
-Enfin la cinquième carte :
+00:03:48.730 --> 00:03:50.613
+Six fois six, trente-six.
 
 60
-00:03:24.209 --> 00:03:27.632
-une hauteur parmi les six qui restent, et une couleur parmi quatre.
+00:03:51.513 --> 00:03:52.959
+Enfin la cinquième carte :
 
 61
-00:03:27.982 --> 00:03:30.709
-Total : vingt-huit fois trente-six fois vingt-quatre,
+00:03:52.959 --> 00:03:56.685
+une hauteur parmi les six qui restent, et une couleur parmi quatre.
 
 62
-00:03:30.709 --> 00:03:33.951
-vingt-quatre mille cent quatre-vingt-douze mains. Probabilité :
+00:03:57.585 --> 00:04:00.086
+Total : vingt-huit fois trente-six fois vingt-quatre,
 
 63
-00:03:33.951 --> 00:03:37.657
-cent huit huit-cent-quatre-vingt-dix-neuvièmes, environ douze pour cent.
+00:04:00.086 --> 00:04:02.397
+vingt-quatre mille cent quatre-vingt-douze mains.
 
 64
-00:03:38.607 --> 00:03:40.623
-Passons aux as. Exactement deux as :
+00:04:03.297 --> 00:04:08.000
+Probabilité : cent huit huit-cent-quatre-vingt-dix-neuvièmes, environ douze pour cent.
 
 65
-00:03:40.623 --> 00:03:42.639
-on choisit deux as parmi les quatre,
+00:04:09.500 --> 00:04:11.695
+Passons aux as. Exactement deux as :
 
 66
-00:03:42.639 --> 00:03:46.111
-puis trois cartes parmi les vingt-huit qui ne sont pas des as.
+00:04:11.695 --> 00:04:13.890
+on choisit deux as parmi les quatre,
 
 67
-00:03:46.461 --> 00:03:48.482
-Et maintenant, au moins deux as.
+00:04:13.890 --> 00:04:17.669
+puis trois cartes parmi les vingt-huit qui ne sont pas des as.
 
 68
-00:03:48.482 --> 00:03:50.251
-Beaucoup d'élèves écrivent :
+00:04:18.569 --> 00:04:20.772
+Et maintenant, au moins deux as.
 
 69
-00:03:50.251 --> 00:03:55.241
-je choisis deux as, puis trois cartes quelconques parmi les trente qui restent.
+00:04:20.772 --> 00:04:22.699
+Beaucoup d'élèves écrivent :
 
 70
-00:03:55.241 --> 00:03:57.009
-C'est faux, voyons pourquoi.
+00:04:22.699 --> 00:04:28.137
+je choisis deux as, puis trois cartes quelconques parmi les trente qui restent.
 
 71
-00:03:57.359 --> 00:03:59.057
-Prenons une main avec trois as :
+00:04:28.137 --> 00:04:30.064
+C'est faux, voyons pourquoi.
 
 72
-00:03:59.057 --> 00:04:01.127
-as de pique, as de cœur, as de carreau.
+00:04:30.964 --> 00:04:32.813
+Prenons une main avec trois as :
 
 73
-00:04:01.477 --> 00:04:05.515
-Cette main est fabriquée une première fois si on choisit d'abord l'as de pique et l'as de cœur,
+00:04:32.813 --> 00:04:35.067
+as de pique, as de cœur, as de carreau.
 
 74
-00:04:05.865 --> 00:04:07.673
-une deuxième fois avec pique et carreau,
+00:04:35.967 --> 00:04:40.335
+Cette main est fabriquée une première fois si on choisit d'abord l'as de pique et l'as de cœur,
 
 75
-00:04:08.023 --> 00:04:10.440
-et une troisième fois avec cœur et carreau.
+00:04:41.235 --> 00:04:43.187
+une deuxième fois avec pique et carreau,
 
 76
-00:04:10.440 --> 00:04:12.069
-Elle est comptée trois fois :
+00:04:44.087 --> 00:04:46.722
+et une troisième fois avec cœur et carreau.
 
 77
-00:04:12.069 --> 00:04:13.980
-la règle d'or n'est pas respectée.
+00:04:46.722 --> 00:04:48.499
+Elle est comptée trois fois :
 
 78
-00:04:14.330 --> 00:04:16.859
-La bonne méthode, c'est le contraire.
+00:04:48.499 --> 00:04:50.582
+la règle d'or n'est pas respectée.
 
 79
-00:04:16.859 --> 00:04:21.166
-Le contraire de « au moins deux as », c'est « au plus un as » :
+00:04:51.482 --> 00:04:54.065
+La bonne méthode, c'est le contraire.
 
 80
-00:04:21.166 --> 00:04:23.217
-aucun as, ou exactement un as.
+00:04:54.065 --> 00:04:58.462
+Le contraire de « au moins deux as », c'est « au plus un as » :
 
 81
-00:04:23.217 --> 00:04:26.089
-Deux cas incompatibles, faciles à compter.
+00:04:58.462 --> 00:05:00.556
+aucun as, ou exactement un as.
 
 82
-00:04:26.439 --> 00:04:31.533
-Aucun as : cinq cartes parmi vingt-huit, quatre-vingt-dix-huit mille deux cent quatre-vingts.
+00:05:01.456 --> 00:05:04.177
+Deux cas incompatibles, faciles à compter.
 
 83
-00:04:31.533 --> 00:04:36.409
-Exactement un as : quatre fois quatre parmi vingt-huit, quatre-vingt-un mille neuf cents.
+00:05:05.077 --> 00:05:09.723
+Aucun as : cinq cartes parmi vingt-huit, quatre-vingt-dix-huit mille deux cent quatre-vingts.
 
 84
-00:04:36.759 --> 00:04:38.702
-On retire ces deux nombres au total :
+00:05:10.623 --> 00:05:15.841
+Exactement un as : quatre fois quatre parmi vingt-huit, quatre-vingt-un mille neuf cents.
 
 85
-00:04:38.702 --> 00:04:41.223
-vingt-et-un mille cent quatre-vingt-seize mains.
+00:05:16.741 --> 00:05:18.857
+On retire ces deux nombres au total :
 
 86
-00:04:41.223 --> 00:04:44.164
-La probabilité est d'environ dix virgule cinq pour cent.
+00:05:18.857 --> 00:05:21.603
+vingt-et-un mille cent quatre-vingt-seize mains.
 
 87
-00:04:44.514 --> 00:04:46.955
-Pour vérifier, on peut compter directement :
+00:05:21.603 --> 00:05:24.807
+La probabilité est d'environ dix virgule cinq pour cent.
 
 88
-00:04:46.955 --> 00:04:48.342
-deux, trois ou quatre as.
+00:05:25.707 --> 00:05:28.437
+Pour vérifier, on peut compter directement :
 
 89
-00:04:48.342 --> 00:04:53.003
-Dix-neuf mille six cent cinquante-six, plus mille cinq cent douze, plus vingt-huit :
+00:05:28.437 --> 00:05:29.989
+deux, trois ou quatre as.
 
 90
-00:04:53.003 --> 00:04:55.999
-on retrouve vingt-et-un mille cent quatre-vingt-seize.
+00:05:30.889 --> 00:05:35.274
+Dix-neuf mille six cent cinquante-six, plus mille cinq cent douze, plus vingt-huit :
 
 91
-00:05:07.149 --> 00:05:09.757
-Correction. Le contraire est « aucune figure » :
+00:05:35.274 --> 00:05:38.094
+on retrouve vingt-et-un mille cent quatre-vingt-seize.
 
 92
-00:05:09.757 --> 00:05:15.028
-les cinq cartes sont prises parmi les vingt cartes qui ne sont pas des figures, cinq parmi vingt.
+00:05:49.794 --> 00:05:52.639
+Correction. Le contraire est « aucune figure » :
 
 93
-00:05:15.378 --> 00:05:19.141
-Donc la probabilité d'au moins une figure vaut 1 moins quinze mille cinq cent quatre sur
+00:05:52.639 --> 00:05:58.388
+les cinq cartes sont prises parmi les vingt cartes qui ne sont pas des figures, cinq parmi vingt.
 
 94
-00:05:19.141 --> 00:05:21.108
-deux cent un mille trois cent soixante-seize :
+00:05:59.288 --> 00:06:03.388
+Donc la probabilité d'au moins une figure vaut 1 moins quinze mille cinq cent quatre sur
 
 95
-00:05:21.108 --> 00:05:22.690
-environ quatre-vingt-douze pour cent.
+00:06:03.388 --> 00:06:05.531
+deux cent un mille trois cent soixante-seize :
 
 96
-00:05:23.640 --> 00:05:24.513
-Récapitulons.
+00:06:05.531 --> 00:06:07.255
+environ quatre-vingt-douze pour cent.
 
 97
-00:05:24.863 --> 00:05:29.572
-Tirage simultané : une main est une partie, oméga a 5 parmi 32 éléments,
+00:06:08.755 --> 00:06:09.687
+Récapitulons.
 
 98
-00:05:29.572 --> 00:05:32.122
-et on justifie la probabilité uniforme.
+00:06:10.587 --> 00:06:15.714
+Tirage simultané : une main est une partie, oméga a 5 parmi 32 éléments,
 
 99
-00:05:32.472 --> 00:05:35.999
-On compte en fabriquant la main par une suite de choix, et on multiplie.
+00:06:15.714 --> 00:06:18.491
+et on justifie la probabilité uniforme.
 
 100
-00:05:36.349 --> 00:05:38.546
-Quand plusieurs éléments jouent le même rôle,
+00:06:19.391 --> 00:06:23.225
+On compte en fabriquant la main par une suite de choix, et on multiplie.
 
 101
-00:05:38.546 --> 00:05:42.647
-comme les deux cartes isolées du brelan ou les deux paires, on les choisit ensemble,
+00:06:24.125 --> 00:06:26.518
+Quand plusieurs éléments jouent le même rôle,
 
 102
-00:05:42.647 --> 00:05:44.062
-avec un coefficient binomial.
+00:06:26.518 --> 00:06:30.985
+comme les deux cartes isolées du brelan ou les deux paires, on les choisit ensemble,
 
 103
-00:05:44.412 --> 00:05:46.951
-Et pour les « au moins », on passe par le contraire.
+00:06:30.985 --> 00:06:32.528
+avec un coefficient binomial.
 
 104
-00:05:47.301 --> 00:05:48.596
-Le meilleur contrôle :
+00:06:33.428 --> 00:06:36.188
+Et pour les « au moins », on passe par le contraire.
 
 105
-00:05:48.596 --> 00:05:53.778
+00:06:37.088 --> 00:06:38.498
+Le meilleur contrôle :
+
+106
+00:06:38.498 --> 00:06:44.140
 compter de deux façons différentes, et vérifier qu'on trouve le même nombre. À bientôt !
+
+107
+00:06:45.641 --> 00:06:49.272
+Récapitulons. Voici ce qu'il faut retenir.
+
+108
+00:06:50.172 --> 00:06:53.196
+Une main, c'est un groupe de cinq cartes, sans ordre.
+
+109
+00:06:54.096 --> 00:06:58.030
+Pour compter : fabriquer la main choix par choix, et multiplier.
+
+110
+00:06:58.930 --> 00:07:00.863
+Deux cartes qui jouent le même rôle :
+
+111
+00:07:00.863 --> 00:07:02.012
+on choisit sans ordre.
+
+112
+00:07:02.912 --> 00:07:05.217
+Pour au moins : passer par le contraire.
+
+113
+00:07:06.117 --> 00:07:12.980
+Revois la vidéo autant de fois que tu veux, puis refais l'exercice seul, sans regarder. À bientôt !

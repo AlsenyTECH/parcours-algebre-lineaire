@@ -1,225 +1,245 @@
 WEBVTT
 
 1
-00:00:00.600 --> 00:00:03.283
+00:00:00.600 --> 00:00:03.658
 Bonjour ! Un professeur connaît ses élèves.
 
 2
-00:00:03.283 --> 00:00:09.022
+00:00:03.658 --> 00:00:10.200
 Un élève qui travaille régulièrement réussit le concours avec probabilité zéro virgule sept.
 
 3
-00:00:09.022 --> 00:00:12.702
+00:00:11.100 --> 00:00:14.996
 Un élève qui travaille plus ou moins : zéro virgule quatre.
 
 4
-00:00:12.702 --> 00:00:15.697
+00:00:14.996 --> 00:00:18.166
 Un élève qui ne travaille pas : zéro virgule un.
 
 5
-00:00:16.047 --> 00:00:20.725
+00:00:19.066 --> 00:00:23.859
 Dans la classe, la moitié travaille régulièrement, trente-cinq pour cent plus ou moins,
 
 6
-00:00:20.725 --> 00:00:22.285
+00:00:23.859 --> 00:00:25.456
 quinze pour cent pas du tout.
 
 7
-00:00:22.285 --> 00:00:25.726
+00:00:26.356 --> 00:00:29.468
 Quelle est la probabilité qu'un élève pris au hasard réussisse ?
 
 8
-00:00:26.076 --> 00:00:27.798
+00:00:30.368 --> 00:00:32.456
 On nomme les événements.
 
 9
-00:00:27.798 --> 00:00:29.448
+00:00:32.456 --> 00:00:34.457
 T un, T deux, T trois :
 
 10
-00:00:29.448 --> 00:00:34.973
+00:00:34.457 --> 00:00:41.155
 l'élève travaille régulièrement, moyennement, pas du tout. Et R : il réussit.
 
 11
-00:00:34.973 --> 00:00:38.130
+00:00:42.055 --> 00:00:44.382
 Les trois cas T forment un système complet :
 
 12
-00:00:38.130 --> 00:00:41.000
+00:00:44.382 --> 00:00:46.497
 chaque élève est dans un cas et un seul.
 
 13
-00:00:41.350 --> 00:00:46.829
+00:00:47.397 --> 00:00:53.366
 Dessinons l'arbre. Au premier niveau, les trois cas, avec leurs probabilités.
 
 14
-00:00:46.829 --> 00:00:51.384
+00:00:53.366 --> 00:00:58.328
 Au second niveau, sachant chaque cas, la probabilité de réussir.
 
 15
-00:00:51.734 --> 00:00:54.008
+00:00:59.228 --> 00:01:01.489
 Chaque chemin qui mène à R est un cas :
 
 16
-00:00:54.008 --> 00:00:56.866
+00:01:01.489 --> 00:01:04.330
 travailler régulièrement et réussir, par exemple.
 
 17
-00:00:56.866 --> 00:01:00.307
+00:01:05.230 --> 00:01:08.733
 Sa probabilité s'obtient en multipliant le long du chemin :
 
 18
-00:01:00.307 --> 00:01:04.214
+00:01:08.733 --> 00:01:12.711
 zéro virgule cinq fois zéro virgule sept, zéro virgule trente-cinq.
 
 19
-00:01:04.564 --> 00:01:09.707
+00:01:13.611 --> 00:01:19.206
 De même, zéro virgule trente-cinq fois zéro virgule quatre, zéro virgule quatorze.
 
 20
-00:01:09.707 --> 00:01:14.098
+00:01:19.206 --> 00:01:23.982
 Et zéro virgule quinze fois zéro virgule un, zéro virgule zéro quinze.
 
 21
-00:01:14.448 --> 00:01:17.292
+00:01:24.882 --> 00:01:27.981
 Ces trois cas ne peuvent pas arriver en même temps :
 
 22
-00:01:17.292 --> 00:01:21.996
+00:01:27.981 --> 00:01:33.108
 un élève ne travaille pas à la fois régulièrement et pas du tout. Donc on additionne :
 
 23
-00:01:21.996 --> 00:01:23.527
+00:01:33.108 --> 00:01:34.778
 zéro virgule cinq cent cinq.
 
 24
-00:01:24.477 --> 00:01:26.880
+00:01:36.278 --> 00:01:38.493
 C'est la formule des probabilités totales.
 
 25
-00:01:26.880 --> 00:01:31.743
+00:01:39.393 --> 00:01:44.372
 Si A un, jusqu'à A n, est un système complet d'événements de probabilités non nulles,
 
 26
-00:01:31.743 --> 00:01:36.663
+00:01:44.372 --> 00:01:49.408
 alors pour tout événement E, P de E est la somme des P de A i fois P de E sachant A i.
 
 27
-00:01:37.013 --> 00:01:41.167
+00:01:50.308 --> 00:01:54.879
 Pourquoi c'est vrai ? Deux idées déjà connues. Première idée :
 
 28
-00:01:41.167 --> 00:01:46.259
+00:01:54.879 --> 00:02:00.482
 le système complet découpe E en morceaux, E inter A un, jusqu'à E inter A n.
 
 29
-00:01:46.259 --> 00:01:51.150
+00:02:01.382 --> 00:02:05.560
 Ils sont incompatibles deux à deux, et leur réunion, c'est E tout entier.
 
 30
-00:01:51.500 --> 00:01:55.993
+00:02:06.460 --> 00:02:11.487
 Deuxième idée : chaque morceau se calcule par la formule de conditionnement.
 
 31
-00:01:55.993 --> 00:01:59.305
+00:02:11.487 --> 00:02:15.191
 P de E inter A i égale P de A i fois P de E sachant A i.
 
 32
-00:01:59.305 --> 00:02:02.498
+00:02:16.091 --> 00:02:18.862
 C'est pour ça qu'il faut des probabilités non nulles :
 
 33
-00:02:02.498 --> 00:02:04.922
+00:02:18.862 --> 00:02:20.966
 pour pouvoir conditionner par chaque A i.
 
 34
-00:02:05.272 --> 00:02:07.104
+00:02:21.866 --> 00:02:23.785
 Sur un arbre, la règle devient :
 
 35
-00:02:07.104 --> 00:02:09.451
+00:02:23.785 --> 00:02:26.243
 on additionne les chemins qui mènent à E.
 
 36
-00:02:09.451 --> 00:02:15.633
+00:02:27.143 --> 00:02:33.016
 On a le droit d'additionner, car deux chemins différents passent par des cas différents, donc incompatibles.
 
 37
-00:02:15.983 --> 00:02:18.571
+00:02:33.916 --> 00:02:36.552
 Et sur la copie, écris toujours la phrase :
 
 38
-00:02:18.571 --> 00:02:23.507
+00:02:36.552 --> 00:02:41.580
 A un, jusqu'à A n, est un système complet d'événements de probabilités non nulles,
 
 39
-00:02:23.507 --> 00:02:26.216
+00:02:41.580 --> 00:02:44.340
 donc par la formule des probabilités totales.
 
 40
-00:02:26.216 --> 00:02:27.661
+00:02:45.240 --> 00:02:46.652
 Ce sont les hypothèses :
 
 41
-00:02:27.661 --> 00:02:29.166
+00:02:46.652 --> 00:02:48.124
 le correcteur les attend.
 
 42
-00:02:30.116 --> 00:02:34.650
+00:02:49.624 --> 00:02:53.986
 Dans la population française, voici la proportion de chaque groupe sanguin,
 
 43
-00:02:34.650 --> 00:02:37.915
+00:02:53.986 --> 00:02:57.127
 et la proportion de Rhésus négatif dans chaque groupe.
 
 44
-00:02:37.915 --> 00:02:41.120
+00:02:58.027 --> 00:03:01.500
 Un donneur universel est du groupe O, Rhésus négatif.
 
 45
-00:02:41.470 --> 00:02:43.800
+00:03:02.400 --> 00:03:04.833
 Probabilité d'être donneur universel :
 
 46
-00:02:43.800 --> 00:02:45.395
+00:03:04.833 --> 00:03:06.498
 c'est O et Rhésus négatif.
 
 47
-00:02:45.395 --> 00:02:47.112
+00:03:07.398 --> 00:03:09.061
 Formule de conditionnement :
 
 48
-00:02:47.112 --> 00:02:52.508
+00:03:09.061 --> 00:03:14.287
 zéro virgule quarante-trois fois zéro virgule quatorze, zéro virgule zéro six zéro deux.
 
 49
-00:02:52.858 --> 00:02:55.046
+00:03:15.187 --> 00:03:17.435
 Probabilité d'être Rhésus négatif :
 
 50
-00:02:55.046 --> 00:02:57.483
+00:03:17.435 --> 00:03:19.941
 on ne la connaît que groupe par groupe.
 
 51
-00:02:57.483 --> 00:03:01.795
+00:03:19.941 --> 00:03:24.373
 Les quatre groupes forment un système complet : probabilités totales.
 
 52
-00:03:01.795 --> 00:03:04.482
+00:03:25.273 --> 00:03:27.713
 On trouve zéro virgule un quatre huit sept.
 
 53
-00:03:04.832 --> 00:03:10.483
+00:03:28.613 --> 00:03:34.038
 Dernière question : parmi les Rhésus négatifs, quelle proportion est du groupe O ?
 
 54
-00:03:10.483 --> 00:03:14.549
+00:03:34.038 --> 00:03:37.941
 C'est une probabilité sachant Rhésus négatif : le quotient.
 
 55
-00:03:14.549 --> 00:03:16.410
+00:03:38.841 --> 00:03:40.936
 Environ quarante pour cent.
 
 56
-00:03:16.410 --> 00:03:21.165
+00:03:40.936 --> 00:03:46.290
 C'est la formule de Bayes, l'objet de la prochaine vidéo. À bientôt !
+
+57
+00:03:47.790 --> 00:03:51.421
+Récapitulons. Voici ce qu'il faut retenir.
+
+58
+00:03:52.321 --> 00:03:55.186
+Couper en cas qui couvrent tout, sans se chevaucher.
+
+59
+00:03:56.086 --> 00:04:00.259
+Dans chaque cas : la part du cas, fois la probabilité dans ce cas.
+
+60
+00:04:01.159 --> 00:04:02.754
+Puis on additionne tous les cas.
+
+61
+00:04:03.654 --> 00:04:10.518
+Revois la vidéo autant de fois que tu veux, puis refais l'exercice seul, sans regarder. À bientôt !

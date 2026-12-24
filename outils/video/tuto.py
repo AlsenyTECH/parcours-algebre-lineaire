@@ -338,11 +338,18 @@ def produire(tuto, kokoro_dir, narration=None, edge=None):
     morceaux.append(np.zeros(int(1.5 * hz), dtype=np.float32))
     actions.sort(key=lambda g: g["debut"])
 
-    tmp = tempfile.mkdtemp()
+    # dossier stable : une capture interrompue (machine redémarrée) reprend au dernier morceau fini
+    tmp = os.path.join(os.path.expanduser("~"), ".rendu-tuto", tuto.nom)
+    os.makedirs(tmp, exist_ok=True)
     wav = os.path.join(tmp, "voix.wav")
     sf.write(wav, np.concatenate(morceaux), hz)
     plan = os.path.join(tmp, "plan.json")
-    json.dump({"titre": tuto.titre, "beats": beats, "actions": actions, "total": total, "ips": IPS}, open(plan, "w"))
+    contenu = json.dumps({"titre": tuto.titre, "beats": beats, "actions": actions, "total": total, "ips": IPS})
+    if not os.path.exists(plan) or open(plan).read() != contenu:
+        for f in os.listdir(tmp):
+            if f.startswith("morceau-"):
+                os.remove(os.path.join(tmp, f))
+        open(plan, "w").write(contenu)
     muet = os.path.join(tmp, "muet.mp4")
     print("voix : %d min %02d ; capture des images…" % (int(total) // 60, int(total) % 60), flush=True)
     subprocess.run(["node", os.path.join(ICI, "capturer.js"), plan, muet], check=True)

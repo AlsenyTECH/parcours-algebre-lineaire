@@ -22,17 +22,28 @@ const fs = require('fs'), path = require('path');
     }
     await b.close(); return;
   }
-  const ff = spawn('ffmpeg', ['-v', 'error', '-y', '-f', 'image2pipe', '-framerate', String(plan.ips), '-c:v', 'mjpeg', '-i', '-',
-    '-c:v', 'libx264', '-preset', 'medium', '-crf', '27', '-tune', 'stillimage', '-pix_fmt', 'yuv420p', '-r', String(plan.ips), process.argv[3]],
-    { stdio: ['pipe', 'inherit', 'inherit'] });
-  const n = Math.ceil(plan.total * plan.ips);
-  for (let k = 0; k < n; k++) {
-    await p.evaluate(t => rendre(t), k / plan.ips);
-    const img = await p.screenshot({ type: 'jpeg', quality: 90 });
-    if (!ff.stdin.write(img)) await new Promise(r => ff.stdin.once('drain', r));
-    if (k % 1200 === 0) console.log('  image', k, '/', n);
+  // Par morceaux de 1 200 images (1 min) : un morceau déjà fini n'est pas refait, puis on recolle.
+  const n = Math.ceil(plan.total * plan.ips), M = 1200, dir = path.dirname(process.argv[3]);
+  const liste = [];
+  for (let m0 = 0, q = 0; m0 < n; m0 += M, q++) {
+    const f = path.join(dir, 'morceau-' + String(q).padStart(3, '0') + '.mp4');
+    liste.push("file '" + f + "'");
+    if (fs.existsSync(f)) continue;
+    const ff = spawn('ffmpeg', ['-v', 'error', '-y', '-f', 'image2pipe', '-framerate', String(plan.ips), '-c:v', 'mjpeg', '-i', '-',
+      '-c:v', 'libx264', '-preset', 'medium', '-crf', '27', '-tune', 'stillimage', '-pix_fmt', 'yuv420p', '-r', String(plan.ips), '-f', 'mp4', f + '.part'],
+      { stdio: ['pipe', 'inherit', 'inherit'] });
+    for (let k = m0; k < Math.min(n, m0 + M); k++) {
+      await p.evaluate(t => rendre(t), k / plan.ips);
+      const img = await p.screenshot({ type: 'jpeg', quality: 90 });
+      if (!ff.stdin.write(img)) await new Promise(r => ff.stdin.once('drain', r));
+    }
+    ff.stdin.end();
+    await new Promise(r => ff.on('close', r));
+    fs.renameSync(f + '.part', f);
+    console.log('  image', Math.min(n, m0 + M), '/', n);
   }
-  ff.stdin.end();
-  await new Promise(r => ff.on('close', r));
+  fs.writeFileSync(path.join(dir, 'liste.txt'), liste.join('\n') + '\n');
+  await new Promise((ok, ko) => spawn('ffmpeg', ['-v', 'error', '-y', '-f', 'concat', '-safe', '0', '-i', path.join(dir, 'liste.txt'), '-c', 'copy', process.argv[3]],
+    { stdio: 'inherit' }).on('close', c => c ? ko(new Error('concat')) : ok()));
   await b.close();
 })();
