@@ -2,7 +2,7 @@
 """Probabilités, étape 3 : traduire avec des événements briques (C-92) et reconnaître un système complet."""
 from tuto import *
 
-T = Tuto("proba-pile-face", "Lancers répétés : événements briques et systèmes complets")
+T = Tuto("proba-pile-face", "Lancers répétés : événements briques et systèmes complets", lent=True)
 TUTO = T
 
 # ─── Les briques ───────────────────────────────────────────────────────────
@@ -85,3 +85,13 @@ T.dit("Correction : non ! Pile puis face réalise les deux : ils ne sont pas inc
       ecrire("k4", 40, 460, "Non : P F réalise les deux, ils ne sont pas incompatibles.", couleur="vert", taille=30, d=2.0))
 T.dit("À retenir : pour tout donne une intersection, il existe donne une réunion, et un système complet, c'est exactement un événement réalisé à chaque fois. À bientôt !",
       ecrire("k5", 40, 530, "pour tout → $\\cap$ ;  il existe → $\\cup$ ;  système complet : exactement un.", couleur="rouge", taille=28, d=2.4))
+
+# ─── En résumé (version simple) ──────────────────────────────────────────
+T.section("En résumé", "Ce qu'il faut retenir de cette vidéo.")
+T.fait(efface(), duree=0.6)
+T.dit("Récapitulons. Voici ce qu'il faut retenir.", ecrire("rz0", 40, 95, "Ce qu'il faut retenir", couleur="rouge", taille=38, d=1.0))
+T.dit("Pour tous les lancers : c'est une intersection.", ecrire("rz1", 60, 175, '1. « pour tous les lancers » : $\\cap$.', taille=32, d=1.6))
+T.dit("Pour au moins un lancer : c'est une réunion.", ecrire("rz2", 60, 255, '2. « pour au moins un lancer » : $\\cup$.', taille=32, d=1.6))
+T.dit('« exactement un » : dire aussi que les autres sont des faces.', ecrire("rz3", 60, 335, '3. « exactement un » : dire aussi que les autres sont des faces.', taille=32, d=1.6))
+T.dit('Système complet : à chaque fois, un seul événement est réalisé.', ecrire("rz4", 60, 415, '4. Système complet : à chaque fois, un seul événement est réalisé.', taille=32, d=1.6))
+T.dit("Revois la vidéo autant de fois que tu veux, puis refais l'exercice seul, sans regarder. À bientôt !")

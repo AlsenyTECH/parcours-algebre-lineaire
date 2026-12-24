@@ -2,7 +2,7 @@
 """Probabilités, étape 6 : l'urne sans remise, avec ou sans ordre (pourquoi on trouve la même probabilité), et le réflexe « au moins un »."""
 from tuto import *
 
-T = Tuto("proba-urne", "Compter avec ou sans ordre : la même probabilité")
+T = Tuto("proba-urne", "Compter avec ou sans ordre : la même probabilité", lent=True)
 TUTO = T
 
 # ─── Le modèle avec ordre ──────────────────────────────────────────────────
@@ -71,3 +71,12 @@ T.dit("Pourquoi le contraire marche si bien ? Parce que au moins un est une réu
       ecrire("a5", 40, 435, "« aucun » : intersection, on multiplie les choix.", couleur="vert", taille=30, d=1.8, a=0.45))
 T.dit("Et attention à l'erreur : un demi plus un demi égale un. On ne peut pas additionner, car premier pair et second pair ne sont pas incompatibles : deux, quatre réalise les deux. À bientôt !",
       ecrire("a6", 40, 510, "Piège : $\\frac12+\\frac12=1$ ? Non, pas incompatibles !", couleur="rouge", taille=30, d=2.0))
+
+# ─── En résumé (version simple) ──────────────────────────────────────────
+T.section("En résumé", "Ce qu'il faut retenir de cette vidéo.")
+T.fait(efface(), duree=0.6)
+T.dit("Récapitulons. Voici ce qu'il faut retenir.", ecrire("rz0", 40, 95, "Ce qu'il faut retenir", couleur="rouge", taille=38, d=1.0))
+T.dit('Décrire un résultat, puis compter les cas possibles.', ecrire("rz1", 60, 175, '1. Décrire un résultat, puis compter les cas possibles.', taille=32, d=1.6))
+T.dit('Avec ou sans ordre : même réponse, si on compte pareil en haut et en bas.', ecrire("rz2", 60, 255, '2. Avec ou sans ordre : même réponse, si on compte pareil en haut et en bas.', taille=32, d=1.6))
+T.dit('Pour au moins un : passer par le contraire, aucun.', ecrire("rz3", 60, 335, '3. « Au moins un » : passer par le contraire « aucun ».', taille=32, d=1.6))
+T.dit("Revois la vidéo autant de fois que tu veux, puis refais l'exercice seul, sans regarder. À bientôt !")

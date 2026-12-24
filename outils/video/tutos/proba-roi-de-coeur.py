@@ -2,7 +2,7 @@
 """Probabilités, étape 8 : tirages successifs avec remise (exercice C-96, le piège du roi de cœur)."""
 from tuto import *
 
-T = Tuto("proba-roi-de-coeur", "Tirages avec remise : le piège du roi de cœur")
+T = Tuto("proba-roi-de-coeur", "Tirages avec remise : le piège du roi de cœur", lent=True)
 TUTO = T
 
 # ─── Le modèle ─────────────────────────────────────────────────────────────
@@ -153,3 +153,12 @@ T.dit("Et avec remise, n'oublie pas qu'une même carte peut sortir plusieurs foi
       ecrire("z4", 60, 325, "Avec remise, une carte peut sortir deux fois !", d=1.8))
 T.dit("Le contrôle : on peut faire compter un ordinateur sur les trente-trois millions de listes, on retrouve bien trois cent huit mille sept cents. À bientôt !",
       ecrire("z5", 40, 400, "Contrôle par ordinateur :  $308\\,700$  listes.", cadre="rouge", taille=32))
+
+# ─── En résumé (version simple) ──────────────────────────────────────────
+T.section("En résumé", "Ce qu'il faut retenir de cette vidéo.")
+T.fait(efface(), duree=0.6)
+T.dit("Récapitulons. Voici ce qu'il faut retenir.", ecrire("rz0", 40, 95, "Ce qu'il faut retenir", couleur="rouge", taille=38, d=1.0))
+T.dit('Avec remise : une liste, et une carte peut revenir.', ecrire("rz1", 60, 175, '1. Avec remise : une liste, et une carte peut revenir.', taille=32, d=1.6))
+T.dit("D'abord les places, puis les cartes.", ecrire("rz2", 60, 255, "2. D'abord les places, puis les cartes.", taille=32, d=1.6))
+T.dit('Une carte dans deux familles (roi de cœur) : faire des cas.', ecrire("rz3", 60, 335, '3. Une carte dans deux familles (roi de cœur) : faire des cas.', taille=32, d=1.6))
+T.dit("Revois la vidéo autant de fois que tu veux, puis refais l'exercice seul, sans regarder. À bientôt !")

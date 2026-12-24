@@ -2,7 +2,7 @@
 """Probabilités, test d'entrée : d'où viennent les trois formules de dénombrement (listes, arrangements, combinaisons)."""
 from tuto import *
 
-T = Tuto("proba-denombrer", "Dénombrer : d'où viennent les formules")
+T = Tuto("proba-denombrer", "Dénombrer : d'où viennent les formules", lent=True)
 TUTO = T
 
 # ─── Le principe ───────────────────────────────────────────────────────────
@@ -106,3 +106,13 @@ T.dit("Ordre et répétitions : n puissance p. Ordre sans répétition : les arr
       cellule("ft", 1, 3, fond="jaune", a=0.3), cellule("ft", 2, 3, fond="jaune", a=0.55), cellule("ft", 3, 3, fond="jaune", a=0.8))
 T.dit("Et derrière les trois, la même idée : une suite de choix, on multiplie ; et si on a compté chaque objet plusieurs fois, on divise. À bientôt !",
       ecrire("f2", 40, 500, "Suite de choix : on multiplie. Compté plusieurs fois : on divise.", cadre="vert", taille=30, a=0.2))
+
+# ─── En résumé (version simple) ──────────────────────────────────────────
+T.section("En résumé", "Ce qu'il faut retenir de cette vidéo.")
+T.fait(efface(), duree=0.6)
+T.dit("Récapitulons. Voici ce qu'il faut retenir.", ecrire("rz0", 40, 95, "Ce qu'il faut retenir", couleur="rouge", taille=38, d=1.0))
+T.dit('Une suite de choix : on multiplie.', ecrire("rz1", 60, 175, '1. Une suite de choix : on multiplie.', taille=32, d=1.6))
+T.dit("Si l'ordre compte et qu'on peut répéter : n fois n fois n, autant de fois qu'il y a de places.", ecrire("rz2", 60, 255, "2. L'ordre compte et on peut répéter : $n\\times n\\times\\dots$ ($n^p$).", taille=32, d=1.6))
+T.dit("Si l'ordre compte, sans répéter : n, puis n moins un, puis n moins deux, et ainsi de suite.", ecrire("rz3", 60, 335, "3. L'ordre compte, sans répéter : $n\\times(n-1)\\times\\dots$", taille=32, d=1.6))
+T.dit("L'ordre ne compte pas : on divise par le nombre de rangements.", ecrire("rz4", 60, 415, "4. L'ordre ne compte pas : on divise par le nombre de rangements.", taille=32, d=1.6))
+T.dit("Revois la vidéo autant de fois que tu veux, puis refais l'exercice seul, sans regarder. À bientôt !")

@@ -95,8 +95,10 @@ def efface(ids="tout", garder=(), a=0.0, d=0.5):
 
 
 class Tuto:
-    def __init__(self, nom, titre):
+    def __init__(self, nom, titre, lent=False):
+        """lent=True : rythme « très simple » (voix plus lente, vrais temps de pause entre les répliques)."""
         self.nom, self.titre = nom, titre
+        self.lent = lent
         self.repliques = []
         self._section = ""
         self._note = ""
@@ -110,9 +112,26 @@ class Tuto:
         """Le bandeau vert du bas : l'idée à retenir du moment."""
         self._note = texte
 
-    def dit(self, texte, *gestes, apres=0.35):
-        self.repliques.append({"type": "voix", "texte": texte, "gestes": list(gestes),
-                               "section": self._section, "note": self._note, "apres": apres})
+    def dit(self, texte, *gestes, apres=None):
+        if apres is None:
+            apres = 0.9 if self.lent else 0.35
+        morceaux = [texte]
+        if self.lent and len(texte) > 170:
+            # rythme simple : une phrase (ou deux courtes) à la fois, avec un vrai temps de pause entre elles ;
+            # les gestes accompagnent le premier morceau.
+            phrases = re.split(r"(?<=[.!?])\s+", texte)
+            morceaux, cur = [], ""
+            for ph in phrases:
+                if cur and len(cur) + len(ph) > 150:
+                    morceaux.append(cur)
+                    cur = ph
+                else:
+                    cur = (cur + " " + ph).strip()
+            if cur:
+                morceaux.append(cur)
+        for k, m in enumerate(morceaux):
+            self.repliques.append({"type": "voix", "texte": m, "gestes": list(gestes) if k == 0 else [],
+                                   "section": self._section, "note": self._note, "apres": apres})
 
     def fait(self, *gestes, duree=1.0):
         self.repliques.append({"type": "silence", "texte": "", "gestes": list(gestes),
@@ -238,7 +257,7 @@ def decouper_narration(son, textes, synth, hz=24000):
     return pistes
 
 
-def voix_edge(nom="fr-FR-HenriNeural", hz=24000):
+def voix_edge(nom="fr-FR-HenriNeural", hz=24000, rate="-4%"):
     """Voix neuronale Microsoft (edge-tts, gratuite, sans clé). Chaque réplique est mise en cache
     (outils/video/.cache-voix), si bien qu'une vidéo refaite garde exactement la même voix."""
     import asyncio
@@ -252,12 +271,12 @@ def voix_edge(nom="fr-FR-HenriNeural", hz=24000):
     proxy = os.environ.get("HTTPS_PROXY") or os.environ.get("https_proxy")
 
     def dire(texte):
-        cle = hashlib.sha1((nom + "|" + texte).encode()).hexdigest()[:16]
+        cle = hashlib.sha1((nom + "|" + texte + ("" if rate == "-4%" else "|" + rate)).encode()).hexdigest()[:16]
         mp3 = os.path.join(cache, cle + ".mp3")
         if not os.path.exists(mp3) or os.path.getsize(mp3) == 0:
             for essai in range(4):
                 try:
-                    asyncio.run(edge_tts.Communicate(texte, nom, rate="-4%", proxy=proxy).save(mp3 + ".tmp"))
+                    asyncio.run(edge_tts.Communicate(texte, nom, rate=rate, proxy=proxy).save(mp3 + ".tmp"))
                     os.replace(mp3 + ".tmp", mp3)
                     break
                 except Exception as e:
@@ -278,7 +297,7 @@ def produire(tuto, kokoro_dir, narration=None, edge=None):
     import soundfile as sf
     hz = 24000
     if edge and not narration:
-        dire = voix_edge(edge, hz)
+        dire = voix_edge(edge, hz, rate="-12%" if getattr(tuto, "lent", False) else "-4%")
         kokoro = None
     else:
         from kokoro_onnx import Kokoro
