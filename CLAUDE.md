@@ -4,10 +4,10 @@ Site statique (GitHub Pages), une page HTML par parcours, sans build. Sera conve
 
 ## Format d'une page
 - Une `<section class="lesson" id="…" data-part="…" data-title="…">` par étape ; l'en-tête porte « Étape k sur N » (à renuméroter quand on ajoute des étapes).
-- Blocs : `.retenir` (à connaître), `.copie` (rédaction manuscrite), `.prof` (mot du prof), `.exo` + `<details class="tex2jax_ignore">` (corrections), `.chrono` (évaluations 15 min).
+- Blocs : `.retenir` (à connaître), `.prof.pas` (« Pas à pas, en mots simples », juste après `</summary>` : correction expliquée simplement, avec un petit exemple concret, avant la rédaction « Sur la copie »), `.copie` (rédaction manuscrite), `.prof` (mot du prof), `.exo` + `<details class="tex2jax_ignore">` (corrections), `.chrono` (évaluations 15 min).
 - Vidéos : `videos/<nom>.mp4` + `.vtt`, dans un `<figure class="video">`.
 - Ajouter une étape : mettre à jour aussi la liste `steps` du parcours dans `index.html` (progression de la page d'accueil).
-- Exercices de la fiche cités par leur numéro (C-xx). Le cours suit les fiches de S. Pellerin, rédigé avec nos propres mots.
+- Exercices de la fiche cités par leur numéro (C-xx). Un exercice coupé entre deux étapes commence par « Exercice coupé en deux » et dit où est l'autre moitié (texte, pas de lien : la plateforme sépare les étapes). Le cours suit les fiches de S. Pellerin, rédigé avec nos propres mots.
 
 ## Statuts (brouillon → vérifié → publié)
 | Parcours | Partie | Statut | Vidéos |
@@ -34,6 +34,7 @@ Partie A : toutes faites (9). Partie B : 5 faites. Alseny veut, pour chaque nouv
 - Narration avec la voix d'Alseny (ElevenLabs, voix « ma voix 1 ») : `python3 tuto.py tutos/X.py --texte` donne le texte à lire, un paragraphe par réplique ; on le génère d'un seul tenant, puis `KOKORO_DIR=… python3 tuto.py tutos/X.py --voix narration.mp3` cale l'animation (alignement DTW sur une lecture Kokoro de référence, `pip install librosa kokoro-onnx soundfile`).
 - Crédits ElevenLabs épuisés (21/12/2026) : voix gratuite par défaut, `python3 tuto.py tutos/X.py --edge` (Microsoft fr-FR-HenriNeural via edge-tts, `pip install edge-tts`, hôte speech.platform.bing.com autorisé ; répliques mises en cache dans `.cache-voix/`).
 - Sans `--voix` ni `--edge` : Kokoro (ff_siwis), en dernier recours.
+- Mode simple (demandé par Alseny le 24/12/2026) : `Tuto(nom, titre, lent=True)` : voix plus lente (-12 %), pauses plus longues, longues répliques coupées en phrases ; finir par une section « En résumé » (3 ou 4 points). Toutes les vidéos des probabilités l'utilisent, sauf proba-regles et proba-uniforme, gardées avec la voix d'Alseny (son choix du 24/12/2026).
 - Code dans le tableau : texte entre accents graves dans `ecrire` (police à chasse fixe).
 - `--brouillon DOSSIER` (en 2e argument, seul : `tuto.py tutos/X.py --brouillon DOSSIER`, sinon le rendu complet démarre) : une image par réplique pour contrôler la mise en page (texte à gauche jusqu'à x≈740, figures à droite).
 - Ne pas versionner `node_modules/` (`npm install` dans `outils/video`).
