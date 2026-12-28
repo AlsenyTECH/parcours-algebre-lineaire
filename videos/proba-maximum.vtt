@@ -1,0 +1,173 @@
+WEBVTT
+
+1
+00:00:00.600 --> 00:00:07.158
+Bonjour ! On lance deux dés équilibrés, et on note Y le plus grand des deux résultats.
+
+2
+00:00:07.158 --> 00:00:12.801
+Si les deux dés donnent le même nombre, c'est ce nombre. Y va de un à six.
+
+3
+00:00:13.701 --> 00:00:16.972
+Combien de couples ont un maximum égal à quatre ?
+
+4
+00:00:16.972 --> 00:00:19.442
+Il faut un quatre, et rien au-dessus.
+
+5
+00:00:20.342 --> 00:00:23.607
+Le blanc vaut quatre, ou le rouge vaut quatre, ou les deux :
+
+6
+00:00:23.607 --> 00:00:27.634
+il y a des cas, et le couple quatre quatre risque d'être compté deux fois.
+
+7
+00:00:28.534 --> 00:00:30.198
+Il y a une méthode plus sûre :
+
+8
+00:00:30.198 --> 00:00:34.081
+compter d'abord les couples dont le maximum est inférieur ou égal à k.
+
+9
+00:00:35.581 --> 00:00:40.607
+Le plus grand des deux est inférieur ou égal à k exactement quand les deux dés sont
+
+10
+00:00:40.607 --> 00:00:42.060
+inférieurs ou égaux à k.
+
+11
+00:00:42.060 --> 00:00:44.543
+Si l'un dépassait k, le plus grand aussi.
+
+12
+00:00:45.443 --> 00:00:47.341
+Plus de cas à distinguer :
+
+13
+00:00:47.341 --> 00:00:50.626
+k choix pour le blanc, k choix pour le rouge.
+
+14
+00:00:50.626 --> 00:00:53.473
+Cela fait k fois k, k au carré couples.
+
+15
+00:00:54.373 --> 00:00:57.961
+Dans le tableau, c'est un carré de côté k, en haut à gauche.
+
+16
+00:00:58.861 --> 00:01:01.884
+Par exemple, Y inférieur ou égal à trois :
+
+17
+00:01:01.884 --> 00:01:04.906
+un carré de trois sur trois, neuf couples.
+
+18
+00:01:04.906 --> 00:01:07.857
+La probabilité vaut neuf trente-sixièmes.
+
+19
+00:01:08.757 --> 00:01:10.768
+Maintenant, Y égale quatre.
+
+20
+00:01:10.768 --> 00:01:15.832
+Prenons le carré de côté quatre, et retirons le carré de côté trois.
+
+21
+00:01:16.732 --> 00:01:18.541
+Il reste une bande en forme de L :
+
+22
+00:01:18.541 --> 00:01:21.682
+ce sont exactement les couples dont le maximum vaut quatre.
+
+23
+00:01:22.582 --> 00:01:29.291
+En probabilités : la probabilité que Y égale k, c'est la probabilité que Y soit inférieur ou égal à k,
+
+24
+00:01:29.291 --> 00:01:32.843
+moins celle que Y soit inférieur ou égal à k moins un.
+
+25
+00:01:33.743 --> 00:01:35.602
+Pourquoi a-t-on le droit ?
+
+26
+00:01:35.602 --> 00:01:42.249
+Parce que Y inférieur ou égal à k, c'est Y inférieur ou égal à k moins un, ou bien Y égale k.
+
+27
+00:01:43.149 --> 00:01:45.255
+Deux paquets qui ne se chevauchent pas :
+
+28
+00:01:45.255 --> 00:01:47.045
+leurs probabilités s'additionnent.
+
+29
+00:01:47.945 --> 00:01:51.281
+Pour quatre : seize moins neuf, sept couples.
+
+30
+00:01:51.281 --> 00:01:54.321
+La probabilité vaut sept trente-sixièmes.
+
+31
+00:01:54.321 --> 00:01:57.732
+Compte les cases orange : il y en a bien sept.
+
+32
+00:01:59.232 --> 00:02:04.215
+En général : k au carré moins k moins un au carré, ça fait deux k moins un.
+
+33
+00:02:04.215 --> 00:02:08.866
+Donc la probabilité que Y égale k vaut deux k moins un sur trente-six.
+
+34
+00:02:09.766 --> 00:02:15.770
+En trente-sixièmes : un, trois, cinq, sept, neuf, onze. Et le contrôle :
+
+35
+00:02:15.770 --> 00:02:21.440
+la somme des six premiers nombres impairs fait trente-six. Total un.
+
+36
+00:02:22.340 --> 00:02:28.660
+Retiens la méthode : pour un maximum, on calcule d'abord la probabilité d'être inférieur ou égal à k,
+
+37
+00:02:28.660 --> 00:02:29.599
+puis on retire.
+
+38
+00:02:30.499 --> 00:02:33.991
+Pour un minimum, on fait pareil avec supérieur ou égal à k.
+
+39
+00:02:35.491 --> 00:02:39.123
+Récapitulons. Voici ce qu'il faut retenir.
+
+40
+00:02:40.023 --> 00:02:44.775
+Le maximum est inférieur ou égal à k quand les deux dés le sont : k au carré couples.
+
+41
+00:02:45.675 --> 00:02:48.554
+Pour Y égale k, on retire le carré d'avant.
+
+42
+00:02:49.454 --> 00:02:52.107
+Pour deux dés : deux k moins un sur trente-six.
+
+43
+00:02:53.007 --> 00:02:59.870
+Revois la vidéo autant de fois que tu veux, puis refais l'exercice seul, sans regarder. À bientôt !
