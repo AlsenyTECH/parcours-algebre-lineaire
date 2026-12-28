@@ -1,0 +1,145 @@
+WEBVTT
+
+1
+00:00:00.600 --> 00:00:06.940
+Bonjour ! On lance deux dés équilibrés, un blanc et un rouge, et on note X la somme.
+
+2
+00:00:06.940 --> 00:00:12.751
+Il y a trente-six couples, tous de même probabilité, et X va de deux à douze.
+
+3
+00:00:13.651 --> 00:00:16.445
+Pour ne rien oublier, on fait un tableau.
+
+4
+00:00:16.445 --> 00:00:21.624
+Le dé blanc en ligne, le dé rouge en colonne, et dans chaque case, la somme.
+
+5
+00:00:22.524 --> 00:00:25.796
+Regarde : une même somme se lit en diagonale.
+
+6
+00:00:25.796 --> 00:00:29.067
+Le deux n'apparaît qu'une fois, dans le coin.
+
+7
+00:00:29.067 --> 00:00:32.921
+Le sept occupe toute la grande diagonale : six cases.
+
+8
+00:00:33.821 --> 00:00:38.557
+Pour avoir la probabilité d'une somme, on compte ses cases et on divise par trente-six.
+
+9
+00:00:39.457 --> 00:00:43.031
+Par exemple, la somme quatre occupe trois cases :
+
+10
+00:00:43.031 --> 00:00:45.218
+un trois, deux deux, trois un.
+
+11
+00:00:45.218 --> 00:00:46.823
+Trois trente-sixièmes.
+
+12
+00:00:47.723 --> 00:00:50.670
+Pourquoi le sept a-t-il le plus de cases ?
+
+13
+00:00:50.670 --> 00:00:54.671
+Pour faire sept, le dé blanc peut donner n'importe quoi :
+
+14
+00:00:54.671 --> 00:00:56.215
+un, deux, jusqu'à six.
+
+15
+00:00:57.115 --> 00:01:00.892
+Le rouge n'a qu'à donner sept moins ce nombre, et c'est toujours possible.
+
+16
+00:01:01.792 --> 00:01:06.253
+Pour faire deux, au contraire, il faut un et un : un seul couple.
+
+17
+00:01:06.253 --> 00:01:11.812
+Plus on s'éloigne de sept, plus le dé blanc est coincé, et moins il y a de cases.
+
+18
+00:01:13.312 --> 00:01:16.023
+En comptant chaque diagonale, on obtient la loi.
+
+19
+00:01:16.923 --> 00:01:24.750
+En trente-sixièmes : un, deux, trois, quatre, cinq, six pour les sommes de deux à sept, puis cinq, quatre,
+
+20
+00:01:24.750 --> 00:01:26.965
+trois, deux, un jusqu'à douze.
+
+21
+00:01:27.865 --> 00:01:32.176
+En bâtons, ça monte jusqu'à sept, puis ça redescend, comme un toit.
+
+22
+00:01:33.076 --> 00:01:38.775
+Contrôle : un plus deux plus trois, et cetera, jusqu'à un, ça fait trente-six.
+
+23
+00:01:38.775 --> 00:01:41.624
+La somme des probabilités fait bien un.
+
+24
+00:01:43.124 --> 00:01:48.705
+Quelle est la probabilité que la somme soit entre quatre et sept ? On additionne :
+
+25
+00:01:48.705 --> 00:01:54.218
+trois, plus quatre, plus cinq, plus six, dix-huit trente-sixièmes, c'est un demi.
+
+26
+00:01:55.118 --> 00:02:00.786
+Et un piège à éviter. Les trente-six couples sont équiprobables, mais les onze sommes ne le sont pas.
+
+27
+00:02:00.786 --> 00:02:04.096
+Écrire que la probabilité de sept vaut un onzième est faux.
+
+28
+00:02:04.996 --> 00:02:10.629
+On ne fait favorables sur possibles qu'avec des issues équiprobables, ici les couples.
+
+29
+00:02:10.629 --> 00:02:14.035
+La bonne réponse est six sur trente-six, un sixième.
+
+30
+00:02:15.535 --> 00:02:19.167
+Récapitulons. Voici ce qu'il faut retenir.
+
+31
+00:02:20.067 --> 00:02:22.910
+Pour deux dés, on fait le tableau des trente-six couples.
+
+32
+00:02:23.810 --> 00:02:27.124
+Chaque somme se lit sur une diagonale : on compte ses cases.
+
+33
+00:02:28.024 --> 00:02:30.802
+Sept est la somme la plus probable, un sixième.
+
+34
+00:02:31.702 --> 00:02:33.624
+Les sommes ne sont pas équiprobables :
+
+35
+00:02:33.624 --> 00:02:35.192
+on compte toujours les couples.
+
+36
+00:02:36.092 --> 00:02:42.955
+Revois la vidéo autant de fois que tu veux, puis refais l'exercice seul, sans regarder. À bientôt !

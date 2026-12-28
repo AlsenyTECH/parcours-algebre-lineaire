@@ -1,0 +1,181 @@
+WEBVTT
+
+1
+00:00:00.600 --> 00:00:03.857
+Bonjour ! Quand on a une variable aléatoire X,
+
+2
+00:00:03.857 --> 00:00:07.681
+on peut fabriquer d'autres variables à partir d'elle :
+
+3
+00:00:07.681 --> 00:00:10.584
+X plus un, X au carré, deux X plus trois.
+
+4
+00:00:11.484 --> 00:00:14.193
+On applique une fonction u au nombre donné par X.
+
+5
+00:00:15.093 --> 00:00:20.892
+Question : si on connaît la loi de X, comment trouver la loi de u de X, sans revenir aux issues ?
+
+6
+00:00:22.392 --> 00:00:26.479
+Prenons X qui vaut moins deux, moins un, zéro, un ou deux,
+
+7
+00:00:26.479 --> 00:00:29.792
+chaque valeur avec la probabilité un cinquième.
+
+8
+00:00:29.792 --> 00:00:32.541
+Cherchons la loi de Y égale X au carré.
+
+9
+00:00:33.441 --> 00:00:37.625
+Première étape : on transforme chaque valeur.
+
+10
+00:00:37.625 --> 00:00:46.553
+Moins deux au carré, quatre. Moins un donne un. Zéro donne zéro. Un donne un. Deux donne quatre.
+
+11
+00:00:47.453 --> 00:00:50.743
+Les valeurs de Y sont donc zéro, un et quatre.
+
+12
+00:00:50.743 --> 00:00:53.818
+Cinq valeurs au départ, trois à l'arrivée :
+
+13
+00:00:53.818 --> 00:00:55.820
+certaines se sont rejointes.
+
+14
+00:00:56.720 --> 00:00:58.744
+Deuxième étape : on regroupe.
+
+15
+00:00:58.744 --> 00:01:00.907
+Un vient de moins un et de un :
+
+16
+00:01:00.907 --> 00:01:03.070
+on additionne, deux cinquièmes.
+
+17
+00:01:03.070 --> 00:01:06.978
+Quatre vient de moins deux et de deux : deux cinquièmes.
+
+18
+00:01:07.878 --> 00:01:10.522
+Zéro vient de zéro seul : un cinquième.
+
+19
+00:01:11.422 --> 00:01:15.894
+Contrôle : un cinquième plus deux cinquièmes plus deux cinquièmes, ça fait un.
+
+20
+00:01:17.394 --> 00:01:18.805
+Pourquoi additionner ?
+
+21
+00:01:18.805 --> 00:01:21.947
+Y vaut un exactement quand X vaut moins un ou un.
+
+22
+00:01:22.847 --> 00:01:28.401
+Le paquet Y égale un, c'est donc la réunion des paquets X égale moins un et X égale un.
+
+23
+00:01:28.401 --> 00:01:31.083
+Ils ne se chevauchent pas : on additionne.
+
+24
+00:01:31.983 --> 00:01:36.008
+En général, pour chaque valeur y, on cherche tous les x qui donnent y,
+
+25
+00:01:36.008 --> 00:01:38.078
+et on additionne leurs probabilités.
+
+26
+00:01:38.978 --> 00:01:41.629
+Le seul piège : oublier un antécédent.
+
+27
+00:01:41.629 --> 00:01:45.047
+Avec un carré, pense toujours au nombre négatif :
+
+28
+00:01:45.047 --> 00:01:47.279
+moins un au carré fait aussi un.
+
+29
+00:01:48.779 --> 00:01:55.294
+Autre exemple : le gain X d'un jeu vaut moins quatre, moins un ou deux, avec les probabilités un quart,
+
+30
+00:01:55.294 --> 00:01:56.432
+un demi, un quart.
+
+31
+00:01:57.332 --> 00:02:00.452
+Le joueur double son gain puis reçoit trois euros :
+
+32
+00:02:00.452 --> 00:02:02.042
+Y égale deux X plus trois.
+
+33
+00:02:02.942 --> 00:02:07.812
+On transforme : moins quatre donne moins cinq, moins un donne un, deux donne sept.
+
+34
+00:02:08.712 --> 00:02:10.549
+Trois valeurs différentes :
+
+35
+00:02:10.549 --> 00:02:13.543
+aucune ne se rejoint, donc rien à regrouper.
+
+36
+00:02:13.543 --> 00:02:15.720
+On garde les mêmes probabilités.
+
+37
+00:02:16.620 --> 00:02:20.566
+C'est toujours comme ça avec a X plus b, quand a n'est pas nul :
+
+38
+00:02:20.566 --> 00:02:23.340
+deux valeurs différentes restent différentes.
+
+39
+00:02:23.340 --> 00:02:26.669
+La loi est la même, seule la ligne des valeurs change.
+
+40
+00:02:28.169 --> 00:02:31.801
+Récapitulons. Voici ce qu'il faut retenir.
+
+41
+00:02:32.701 --> 00:02:34.103
+Pour la loi de u de X :
+
+42
+00:02:34.103 --> 00:02:35.809
+on transforme chaque valeur.
+
+43
+00:02:36.709 --> 00:02:39.715
+Puis on regroupe celles qui se rejoignent, en additionnant.
+
+44
+00:02:40.615 --> 00:02:44.077
+Ne pas oublier d'antécédent, comme moins un pour X au carré.
+
+45
+00:02:44.977 --> 00:02:51.841
+Revois la vidéo autant de fois que tu veux, puis refais l'exercice seul, sans regarder. À bientôt !

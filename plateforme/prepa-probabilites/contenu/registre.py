@@ -28,7 +28,17 @@ PARTIES = [
         E('eval-b-cours', 'Évaluation de partie B : cours et démonstrations', 15, "", statut="publie", acces='inscrit'),
         E('eval-b-exos', 'Évaluation de partie B : exercices', 15, "", statut="publie", acces='inscrit'),
     ], cle='partie-b'),
-    Partie(4, 'Pour finir', "", [
+    Partie(4, 'Variables aléatoires finies', "", [
+        E('ct', "Test d'entrée : les outils des parties A et B", 8, "", statut="publie", acces='inscrit'),
+        E('c1', 'Variable aléatoire : un nombre attaché à chaque issue', 20, "", statut="publie", acces='inscrit'),
+        E('c2', "La loi d'une variable aléatoire", 25, "", statut="publie", acces='inscrit'),
+        E('c3', 'Deux dés : la loi de la somme et celle du maximum', 30, "", statut="publie", acces='inscrit'),
+        E('c4', 'La loi de u(X) : regrouper les valeurs', 25, "", statut="publie", acces='inscrit'),
+        E('c5', "Deux problèmes : un jeu qui s'arrête, le plus petit numéro", 40, "", statut="publie", acces='inscrit'),
+        E('eval-c-cours', 'Évaluation de partie C : cours et démonstrations', 15, "", statut="publie", acces='inscrit'),
+        E('eval-c-exos', 'Évaluation de partie C : exercices', 15, "", statut="publie", acces='inscrit'),
+    ], cle='partie-c'),
+    Partie(5, 'Pour finir', "", [
         E('copie', 'Ce que le correcteur attend', 6, "", statut="publie", acces='inscrit'),
     ], cle='pour-finir'),
 ]
